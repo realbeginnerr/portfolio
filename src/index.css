@@ -255,5 +255,3 @@ nav a.nav-cta, nav a.nav-cta.active { color: var(--colors-on-primary); text-deco
 }
 /* Phones use a shorter section rhythm; the gap above the footer stays. */
 @media (max-width: 767px) { :root { --spacing-section: var(--spacing-cta); } }
-/* A single education card, centered at reading width. */
-.about-education { max-width: var(--layout-reading-content-max); margin-inline: auto; text-align: center; }
