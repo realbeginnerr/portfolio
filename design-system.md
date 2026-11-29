@@ -2,15 +2,15 @@
 
 > 적용 대상: React + Vite + TypeScript 기반 개인 UX/UI·UI 디자인 포트폴리오. GitHub Pages 정적 배포 예정.
 >
-> 이 문서는 첨부된 T's Recipe 디자인 시스템을 포트폴리오 용도로 개정한 초안이다. 기존 컬러·타이포그래피·간격·기본 UI 토큰은 유지한다. 디자인 방향 및 콘텐츠 정책은 새로운 목적에 맞게 변경한다.
+> 공통 디자인 문서를 먼저 적용하고, 이 문서는 포트폴리오 전용 값과 승인 예외만 담는다.
 
 ## 1. 문서 운영 원칙
 
+- 공통 기준(모든 프로젝트 공용 원본): [공통 디자인 규칙](../.claude/references/design-common.md), [디자인 원칙](../.claude/references/design-principles.md), [검수표](../.claude/references/design-checklist.md). 여기에 있는 규칙은 다시 적지 않으며, 둘이 다르면 이 문서의 승인 예외를 따른다.
 - 이 Markdown 파일 하나가 사이트의 디자인 기준이다. 설명과 하단 YAML 토큰을 함께 사용한다. 별도 토큰 YAML은 필요하지 않다.
 - Carbon Design System을 컴포넌트 정의·접근성·일반 UX 패턴의 기본 기준으로 삼고, 이 문서에 명시된 사이트별 커스텀 정책을 우선한다. Carbon 전체 내용을 중복 기록하지 않는다.
 - `{colors.primary}` 등의 참조는 이 문서 내 YAML을 가리키며 화면에 문자열로 출력하지 않는다. `extends`는 원본 토큰을 상속한 뒤 지정된 속성만 덮어쓴다.
 - 모든 컴포넌트를 화면마다 사용하는 것은 아니다. 사용자 과업과 콘텐츠에 필요한 패턴만 사용한다.
-- 이미 승인된 콘텐츠, 프로젝트 성과 수치, 이미지, 링크 및 섹션 순서는 디자인 수정만을 이유로 임의 변경하지 않는다. 실제로 확인되지 않은 성과·고객사·테스트 결과를 만들어내지 않는다.
 - 이 문서는 시각·상호작용 규칙이며 실제 콘텐츠 원본이나 프로젝트 데이터 저장소를 대체하지 않는다.
 
 ## 2. 사이트 목적과 시각적 방향
@@ -26,11 +26,12 @@
 ## 3. 정보 구조 및 페이지
 
 - **Home (`/`):** 전문성 소개, 대표 프로젝트, 일하는 방식/핵심 역량, 문의 CTA. 확정되지 않은 카피나 프로젝트 성과를 임의로 기입하지 않는다.
-- **Work (`/work`):** 프로젝트 목록. UX/UI와 UI 디자인 유형을 명확하게 구분한다. 프로젝트 수가 적은 초기에는 검색·복잡한 정렬·무한 스크롤을 만들지 않는다.
+- **Work (`/work`):** 프로젝트 목록. UX/UI와 UI 디자인 유형을 명확하게 구분한다. 유형 필터(전체 / UX/UI / UI Design)와 정렬(추천순 / 최신순 / 오래된순)을 제공한다. 검색·무한 스크롤은 만들지 않는다.
 - **Project Detail (`/work/:slug`):** 프로젝트별 상세. 모든 프로젝트는 고유 URL을 가진다.
 - **About (`/about`):** 소개, 전문 분야, 경력, 업무 방식, 이력서 다운로드 또는 열람(실제 파일이 제공된 경우에만).
 - **Contact (`/contact`):** 문의 방법과 프로젝트 상담 유도. 실제 연락처·이메일·링크가 제공된 경우에만 노출한다.
-- 메뉴는 Home / Work / About / Contact를 기본으로 하며 한국어/영어 표시 전환을 지원한다. 이 구조는 초기 기본안이며 실제 디자인 확정 시 변경 가능하다.
+- 한국어 메뉴는 홈 / 작업물 / 내소개 / 고민 보내기(Instagram 새 탭), 영어 메뉴는 Home / Work / About / Contact로 한다. 한국어 화면에서는 '프로젝트' 대신 '작업물'(행위를 뜻하면 '작업')을 쓴다.
+- 상세 이미지를 누르면 원본을 새 탭에서 연다.
 
 ### UX/UI 케이스 스터디
 
@@ -54,14 +55,18 @@
 - 본문 컨테이너는 수정 전과 동일하게 최대 1120px로 제한하고 가운데 정렬한다. 실제 너비는 `min(1120px, calc(100% - 32px))`로, 좁은 화면에서 좌우 16px 여백을 유지한다. 본문 컨테이너에 가로 패딩을 추가해 콘텐츠 너비를 중복 축소하지 않는다. 헤더·푸터의 gutter는 모바일 16px, 태블릿 24px, 데스크톱 32px을 유지한다.
 - 브레이크포인트는 YAML `layout`에 따른다: 모바일 768px 미만, 데스크톱 1024px 이상, 와이드 1440px 초과.
 - 긴 본문은 `reading-content-max`를, 상세 페이지는 `project-detail-content-max`를 사용할 수 있다. 이미지나 갤러리는 필요에 따라 더 넓게 배치한다.
-- 섹션 간격은 `spacing.section`을 한 번만 적용하고 인접 섹션의 패딩으로 중복 계산하지 않는다.
+- 히어로의 제목·설명·버튼은 가운데 정렬한다.
+- 히어로 배경은 화면 전체 너비를 채우고 내용은 1120px 컨테이너를 유지한다. `public/images/hero-background.jpg`를 `cover`로 깔고 `surface-dark` 88% 오버레이를 씌운다(2026-11-29 대표님 지시). 제목 `on-dark`, 설명 `on-dark-soft`, 주 버튼 `button-primary-on-dark`(흰색), 보조 버튼 `button-secondary-on-dark`에 `on-dark-soft` 테두리, 포커스 테두리 `on-dark`. 이미지는 장식이며 경로는 Vite base를 따른다.
+- 섹션은 구분선 없이 배경색으로 나눈다. 흰색(`canvas`) → 연한 띠(`surface-band`, 화면 전체 너비) → 흰색 순서로 번갈아 놓고, 각 섹션의 위아래 여백은 PC·태블릿 `spacing.section`(128px), 모바일 `spacing.cta`(64px)다. 모든 페이지에서 마지막 요소와 푸터 사이는 `spacing.section-end`(160px)다(2026-11-29 대표님).
 - Home의 제공 서비스·대표 프로젝트·업무 접근 방식·경력과 전문성 영역은 제목을 위에, 설명 카피를 아래에 배치하고 두 요소 모두 가운데 정렬한다. 제목과 카피 사이 간격은 `spacing.md`(16px), 카피 최대 너비는 `layout.reading-content-max`(760px)를 사용하며 모든 화면 크기에서 동일한 정렬을 유지한다.
 - 헤더는 기본 64px, 데스크톱에서 메뉴와 언어 전환을 표시하고 모바일에서는 접이식 메뉴를 제공한다. Escape로 닫을 경우 메뉴 버튼으로 포커스를 복귀시킨다.
+- 헤더의 "고민 보내기"(영어 "Contact")는 가장 중요한 메뉴라 `button-primary`로 표시한다. 모바일에서는 이 버튼을 "메뉴" 버튼 옆에 항상 보이고 접히는 메뉴 안에는 넣지 않는다. 언어 전환은 테두리·배경 없는 텍스트 버튼이며 선택된 언어는 `ink` 색, 굵기 700, 2px 밑줄로 표시한다(2026-11-29 대표님).
 - 대표 프로젝트 그리드는 모바일(768px 미만) 1열, 태블릿(768px 이상 1024px 미만) 2열, PC(1024px 이상) 3열로 표시한다. PC에서는 대표 프로젝트 카드 3개가 한 줄에 들어가 한눈에 비교할 수 있도록 한다.
 - 업무 접근 방식 카드는 모바일 1열, 태블릿 2열, PC(1024px 이상) 4열로 표시해 네 단계를 한 줄에서 비교할 수 있도록 한다. 카드 배경은 기존 연한 녹색 `colors.surface-sage`(#DEE3E1), 패딩은 `spacing.lg`, 모서리는 `rounded.lg`를 사용한다.
-- 제공 서비스 및 경력과 전문성 카드도 업무 접근 방식 카드와 동일한 `colors.surface-sage`(#DEE3E1) 배경, `spacing.lg` 패딩, `rounded.lg` 모서리를 사용한다. 기존 열 배치는 유지한다.
+- 배경이 있는 카드(제공 서비스, 경력과 전문성, 내소개, 작업물 정보)의 안쪽 여백은 PC·태블릿 `spacing.xxl`(48px), 모바일 `spacing.xl`(32px)이고 작업물 정보 카드의 좌우는 `spacing.xl`이다. 배경은 `surface-sage`, 모서리는 `rounded.lg`다. 예외: Home "업무 접근 방식" 카드는 `spacing.lg`(24px)를 유지한다(2026-11-29 대표님). 제공 서비스의 "상세 보기"는 카드 아래에 맞춘다. 카드 안 텍스트 링크는 글자 높이만 차지하고 누르는 영역은 40px로 넓힌다. 카드 사이 간격은 `spacing.md`(16px), 배경 상자가 없는 작업물 카드 목록은 `spacing.lg`(24px)다.
+- About은 소개(가운데 정렬)·경력과 작업 경험·작업 진행 프로세스·교육·문의 섹션으로 구성한다(2026-11-29 대표님). 본문 섹션은 공통 1120px 컨테이너와 가운데 정렬된 제목·설명, 번갈아 놓는 배경색을 사용한다. 카드는 데스크톱·태블릿 2열, 모바일 1열이며 위의 카드 여백을 따른다. 작업 진행 프로세스는 번호가 있는 진행 다이어그램으로 1024px 이상은 가로 한 줄, 그 아래는 세로로 놓는다. 하단 문의는 홈과 같은 가운데 정렬된 `cta-band-primary`로 표시한다.
+- 경력과 전문성 카드의 내용은 카드 내부에서 수평·수직 가운데 정렬한다. 하단 문의 CTA 카드(고민만 적어주세요. 어떻게 개선하면 좋을지 정리해드릴게요.)의 제목·카피·버튼도 가운데 정렬한다.
 - 이미지는 원본 종횡비를 보존한다. 화면이 잘려 중요한 정보가 사라지지 않도록 프로젝트 썸네일과 상세 이미지에 서로 다른 `object-fit` 정책을 적용할 수 있다.
-- 이미지 위 텍스트를 배치할 때는 실제 대비를 확인한다. 일반 텍스트 최소 4.5:1, 큰 텍스트 최소 3:1을 목표로 한다.
 - 고해상도 이미지에 적절한 포맷·반응형 크기·지연 로딩을 적용한다. 첫 화면의 핵심 이미지는 우선 로딩한다.
 
 ## 5. 컬러·타이포그래피·언어
@@ -73,7 +78,7 @@
 - 하나의 텍스트 요소에 숫자와 영문이 섞여 있어도 해당 요소의 주 언어 토큰을 사용한다. 독립된 언어별 문구에는 명시적인 `lang`을 지정한다.
 - 숫자 비교 표나 프로젝트 성과 지표에는 필요한 경우 `typography.numeric`과 `tabular-nums`를 적용한다. 모든 숫자를 별도 폰트로 바꾸지 않는다.
 - 한국어·영어 콘텐츠는 각각 관리하고 전환 시 동일 프로젝트와 가능하면 동일 페이지 맥락을 유지한다. 미번역 문구를 번역된 것처럼 표시하지 않는다.
-- UI 카피의 기본 Voice/Tone은 Carbon Content Guidelines를 따른다. 한국어 설명형 UI 카피는 해요체를 기본으로 하되 프로젝트 본문과 이력서는 편집 목적에 맞는 일관된 문체를 사용할 수 있다. 짧은 버튼·메뉴·라벨은 간결한 명사나 동사형으로 쓴다.
+- 문장은 해요체로 쓴다. 승인 예외: Home 히어로 제목 "손님이 왜 그냥 나가는지 살펴봅니다"(2026-11-29 대표님). 짧은 버튼·메뉴·라벨은 간결한 명사나 동사형으로 쓴다.
 - 목록과 표의 짧은 구에는 온점을 쓰지 않고 완전한 문장에는 온점을 쓴다. 같은 목록에서는 가능한 한 통일한다.
 
 ## 6. 컴포넌트·인터랙션
@@ -82,9 +87,11 @@
 
 - 기본 UI 패턴과 접근성은 Carbon을 따르고 이 문서의 토큰 및 커스텀 규칙을 우선한다.
 - 버튼·입력의 `box-sizing: border-box`를 적용하고 지정 높이에는 테두리를 포함한다. 여러 줄 콘텐츠는 잘라내지 않고 높이가 늘어나도록 한다.
+- 메뉴·브랜드·푸터 링크를 포함한 독립 링크와 컨트롤의 클릭 영역 높이는 40px 이상으로 한다.
+- `surface-sage` 배경 위의 본문은 대비 4.5:1을 위해 `body-strong`을 사용한다.
 - 기본·활성·비활성·포커스 상태를 제공한다. 기존 정책대로 hover 시 색·크기·그림자를 임의로 변경하지 않는다.
 - 키보드 포커스에는 `interaction.focus-ring`을 사용한다. 링크는 기본적으로 밑줄로 구분하되, 내비게이션·프로젝트 카드 전체 링크처럼 별도 시각적 단서가 있는 경우 예외를 적용한다.
-- 클릭 가능한 프로젝트 카드는 전체 카드 링크를 사용할 수 있다. 키보드 접근과 명확한 포커스 상태를 제공하며 중첩 링크를 만들지 않는다.
+- 프로젝트 카드는 전체 카드 링크로 상세 화면을 연다. 키보드 접근과 명확한 포커스 상태를 제공하며 중첩 링크를 만들지 않는다. 상세 정보가 없는 항목은 숨긴다. 공통 상세 템플릿은 프로젝트 제목·소개, 실제 메타데이터, 순서별 이미지·이미지 그룹·텍스트 블록, 이전/Work 목록/다음 탐색, 문의 CTA로 구성한다. 첫 프로젝트의 이전 링크와 마지막 프로젝트의 다음 링크는 숨기고 공개 프로젝트만 탐색한다. 상세 이미지의 원본 비율과 전체 영역을 보존하며 작은 이미지는 확대하지 않는다. 브라우저 뒤로가기·앞으로가기에서는 방문 기록별 스크롤 위치를 복원하며, 새 페이지로 이동할 때는 맨 위에서 시작한다.
 - 모션은 의미 있는 피드백과 전환에만 사용하고 `prefers-reduced-motion`을 존중한다. 불필요한 자동 재생이나 시차 스크롤을 기본값으로 설정하지 않는다.
 
 ### 프로젝트 카드와 미디어
@@ -92,46 +99,26 @@
 - 카드에는 대표 이미지, 프로젝트명, 유형(UX/UI 또는 UI Design), 필요한 범위에서 역할·설명·기간을 표시한다. 없는 정보는 채우지 않는다.
 - 대표 이미지는 프로젝트의 실제 산출물을 중심으로 구성한다. 썸네일에 지나치게 많은 텍스트를 겹치지 않는다.
 - 상세 페이지의 긴 이미지, 리서치 도표, 전후 비교 화면은 작은 카드보다 충분히 넓게 표시한다.
-- 이미지 누락 시 레이아웃을 유지하면서 적절한 대체 설명을 표시한다. 허위 이미지나 임의 프로젝트 결과물을 삽입하지 않는다.
+- 작업물 카드 썸네일은 검정 3%를 덮어(`brightness(0.97)`) 흰 작업물도 배경과 구분한다. 상세 이미지에는 적용하지 않는다(2026-11-29 대표님).
+- 이미지를 불러오지 못하면 레이아웃을 유지하고 안내 문구를 표시한다.
 
-### Data Table
+### Filter Chip / 정렬
 
-- 구조·기본 동작은 Carbon Data Table을 따른다. 기존 사이트 커스텀 정책을 유지한다.
-- Table은 가용 너비 전체를 채우며 모든 Column은 기본 **Fill**, 즉 별도 너비가 없는 열끼리 남은 공간을 균등 분배한다. 특정 열만 명시적으로 커스텀 너비를 지정할 수 있다.
-- Column Header·Text·Name·Status·Category·Number는 기본 왼쪽 정렬, Icon·Checkbox·Controls는 가운데 정렬한다. 숫자 오른쪽 정렬은 명시된 경우에만 적용한다.
-- 긴 텍스트는 기본 줄바꿈하며 말줄임표는 별도 지정한 경우에만 사용한다. 숫자는 읽기 전용 표시에서 천 단위 쉼표를 사용한다.
-- Table이 가용 폭을 넘는 경우 페이지 전체가 아닌 Table 영역 내부에서 가로 스크롤한다.
-- 기본 헤더는 `surface-soft`, 본문은 `canvas`, 교대 행은 `table-row-alternate`; 행 최소 높이 56px, 셀 패딩 10px 14px을 사용한다. 합계행은 필요한 경우에만 사용한다.
+- Work의 프로젝트 유형 필터는 Filter Chip(하나만 선택), 정렬은 Select를 사용한다. 두 컨트롤의 높이는 40px로 맞춘다. 선택 칩은 `primary` 글자색과 2px 두께로 보이는 테두리로 표시한다.
+- 필터·정렬 값은 주소에 남기며, 바꿀 때 스크롤 위치를 유지한다. 결과가 없으면 안내 문구와 '전체 보기'를 표시한다.
+- 필터가 가로 영역을 넘으면 한 줄 가로 스크롤한다.
 
-### Input / Select / Dropdown / Menu
-
-- Input·Select·Dropdown의 텍스트·숫자 정렬과 줄바꿈은 Data Table의 Text & Number 규칙을 준용한다.
-- 한 줄 Input의 긴 값은 내부 가로 탐색을 허용하고 Select·Dropdown의 긴 항목은 줄바꿈한다.
-- 숫자 `type=number` 입력에는 천 단위 쉼표를 삽입하지 않는다.
-- Select·Dropdown·Menu의 정의와 기본 열림 위치는 Carbon을 따른다. 서로 다른 목적에 맞게 구분한다.
-- 열린 Dropdown·Menu의 기본 너비는 해당 trigger와 동일하게 한다. 단, 좁은 화면에서는 뷰포트를 넘지 않도록 한다.
-
-### Filter Chip / Content Switcher
-
-- 프로젝트 유형 필터가 실제로 필요할 때만 Filter Chip을 사용한다. 선택 상태를 명확히 표시한다.
-- 필터가 가로 영역을 넘으면 한 줄 가로 스크롤을 유지하고, 숨겨진 방향에만 탐색 버튼을 표시한다. 모바일 스와이프를 지원하며 오른쪽 숨김 영역에는 fade를 적용한다.
-- Content Switcher의 구조·상태·동작·접근성은 Carbon을 따르되 컬러·글꼴·패딩·높이·모서리는 이 사이트 토큰을 사용한다. 단순 프로젝트 수가 적을 때는 불필요한 그리드/리스트 전환을 만들지 않는다.
-
-### 상태·오류·폼
+### 상태·페이지별 배치
 
 - Empty State와 Error State를 구분한다. 예: '표시할 프로젝트가 없어요.' / '프로젝트를 불러오지 못했어요.'
-- 입력 오류는 해당 필드 가까이 표시하고, 문의 전송 실패는 기존 입력값을 보존한 채 재시도 가능하도록 한다.
-- GitHub Pages는 정적 호스팅이므로 문의 폼을 구현하려면 별도 처리 서비스가 필요하다. 서비스가 정해지기 전에는 전송 성공 기능을 가정하지 않는다. 이메일 링크 방식도 가능하다.
-- 전송 결과, 로딩, 이미지 실패, 네트워크 실패 상태를 구현한 기능 범위 안에서 정의한다.
+- 작업물 정보 카드는 PC(1024px 이상)에서 항목 수만큼 같은 너비로 한 줄에, 태블릿은 2열(홀수 마지막 칸은 전체 폭), 모바일은 1열로 놓는다.
+- Work와 Contact의 페이지 제목·안내 카피는 위아래로 배치하고 가운데 정렬한다. Contact의 연락 방법도 제목과 같은 가운데 축에 맞춘다. Contact 이메일 복사 버튼은 `button-secondary`, 연락 링크는 `text-link`, 연락 방법 제목은 언어별 `title-md` 토큰을 적용한다. 복사 중 비활성 상태와 성공·실패 안내를 제공한다.
 
-## 7. 구현 및 QA
+## 7. 구현 및 확인
 
-- React 컴포넌트는 역할 단위로 분리하고 공통 토큰은 CSS 변수 등으로 일관되게 반영한다. 이 문서에 없는 규칙을 Carbon에서 참조하되 임의로 컴포넌트 UI를 복제하지 않는다.
-- `design-system.md`를 VS Code에서 직접 열어 확인·수정할 수 있어야 한다. 수정한 Markdown이 자동으로 CSS를 변경하는 것은 아니므로 구현 코드에 토큰을 반영하고 변경 시 동기화 여부를 확인한다.
-- GitHub Pages에서 직접 URL 접근·새로고침 시 SPA 라우팅 오류가 발생하지 않도록 배포 방식을 결정한다. HashRouter 또는 정적 호스팅용 fallback 설정 중 하나를 선택한다.
-- 실제 저장소 이름이 확정되면 Vite `base`와 이미지·내부 링크 경로를 설정한다.
-- 배포 전 모바일·태블릿·데스크톱, 한영 전환, 키보드 탐색, WCAG 대비, 이미지 대체 텍스트, 문의 링크, 내부 링크 및 배포 경로를 검사한다.
-- 자동화 시 Playwright 주요 흐름/시각적 회귀, axe-core 접근성 검사, 토큰·CSS 규칙 검사 등을 PR 및 정기 점검에 적용할 수 있다.
+- 토큰을 고치면 `node scripts/sync-design-tokens.mjs`를 실행해 CSS에 반영한다.
+- 주소는 HashRouter를 쓴다.
+- 자동 검사: `npm run build`, `node scripts/test-work-and-analytics.mjs`, `node scripts/test-project-details.mjs`. 화면 검수는 공통 검수표를 따른다.
 
 ## 8. 통합 디자인 토큰
 
@@ -156,8 +143,8 @@ colors:
   hairline-soft: "#E5EAE9"
   canvas: "#FFFFFF"
   surface-soft: "#F6F5F1"
+  surface-band: "#F4F6F5"
   surface-card: "#E9EBE8"
-  table-row-alternate: "#FAFAF8"
   surface-sage: "#DEE3E1"
   surface-dark: "#0D1F19"
   surface-dark-elevated: "#132D23"
@@ -357,7 +344,8 @@ spacing:
   lg: 24px
   xl: 32px
   xxl: 48px
-  section: 96px
+  section: 128px
+  section-end: 160px
   cta: 64px
 font-substitutions:
   display:
@@ -393,21 +381,6 @@ interaction:
   focus-border: "{colors.primary}"
   hover: unchanged
 components:
-  data-table:
-    headerBackgroundColor: "{colors.surface-soft}"
-    headerTextColor: "{colors.body}"
-    rowBackgroundColor: "{colors.canvas}"
-    alternateRowBackgroundColor: "{colors.table-row-alternate}"
-    borderColor: "{colors.hairline-soft}"
-    borderWidth: 1px
-    rowMinHeight: 56px
-    cellPadding: 10px 14px
-    fontSize: 14px
-    headerFontWeight: 500
-    totalBackgroundColor: "{colors.surface-soft}"
-    totalTextColor: "{colors.ink}"
-    totalFontSize: 15px
-    totalFontWeight: 700
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
@@ -434,6 +407,11 @@ components:
     rounded: "{rounded.md}"
     padding: 0 20px
     height: 40px
+  button-primary-on-dark:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    height: 40px
   button-secondary-on-dark:
     backgroundColor: "{colors.surface-dark-elevated}"
     textColor: "{colors.on-dark}"
@@ -449,11 +427,6 @@ components:
     typography:
       en: "{typography.button}"
       ko: "{typography-kr.button}"
-  button-icon-circular:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.full}"
-    size: 40px
   text-link:
     backgroundColor: transparent
     textColor: "{colors.primary}"
@@ -468,33 +441,12 @@ components:
       ko: "{typography-kr.nav-link}"
     height: 64px
   hero-band:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.surface-dark}"
+    textColor: "{colors.on-dark}"
     typography:
       en: "{typography.display-xl}"
       ko: "{typography-kr.display-xl}"
     paddingBlock: "{spacing.section}"
-  callout-card-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    typography:
-      en: "{typography.title-md}"
-      ko: "{typography-kr.title-md}"
-    rounded: "{rounded.lg}"
-    padding: 32px
-  text-input:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography:
-      en: "{typography.body-md}"
-      ko: "{typography-kr.body-md}"
-    rounded: "{rounded.md}"
-    padding: 0 14px
-    height: 40px
-  text-input-focused:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
   badge-pill:
     backgroundColor: "{colors.surface-card}"
     textColor: "{colors.ink}"
@@ -503,26 +455,9 @@ components:
       ko: "{typography-kr.caption}"
     rounded: "{rounded.pill}"
     padding: 4px 12px
-  badge-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    typography:
-      en: "{typography.caption-uppercase}"
-      ko: "{typography-kr.caption-uppercase}"
-    rounded: "{rounded.pill}"
-    padding: 4px 12px
   cta-band-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    typography:
-      en: "{typography.display-sm}"
-      ko: "{typography-kr.display-sm}"
-    rounded: "{rounded.lg}"
-    paddingBlock: "{spacing.cta}"
-    paddingInline: "{layout.gutter-desktop}"
-  cta-band-dark:
-    backgroundColor: "{colors.surface-dark}"
-    textColor: "{colors.on-dark}"
     typography:
       en: "{typography.display-sm}"
       ko: "{typography-kr.display-sm}"

@@ -2,41 +2,57 @@
   "translations": {
     "ko": {
       "home": {
-        "eyebrow": "Freelance UX/UI Designer",
-        "title": "비즈니스 문제를 사용자 경험으로 풀어내는 디자이너",
-        "lead": "전환율, 리텐션, 사용성 개선을 목표로 리서치, 문제 정의, 인터페이스 설계, 테스트를 연결합니다. 디자인을 보기 좋은 화면이 아니라 의사결정과 실행을 돕는 도구로 다룹니다.",
-        "viewWork": "대표 프로젝트 보기",
-        "contact": "프로젝트 문의",
+        "eyebrow": "UX/UI Designer",
+        "title": "손님이 왜 그냥 나가는지 살펴봅니다",
+        "lead": "상세페이지, 홈페이지, 앱에서 손님이 떠나는 지점을 찾고 개선해서 구매로 이어지게 해요.",
+        "viewWork": "대표 작업물 보기",
+        "contact": "고민 보내기",
         "servicesTitle": "제공 서비스",
-        "servicesBody": "프로젝트 범위에 따라 문제 진단부터 최종 UI 산출물까지 유연하게 협업합니다.",
-        "selectedTitle": "대표 프로젝트",
-        "selectedBody": "UX/UI 프로젝트는 문제 해결 흐름을, UI 디자인 프로젝트는 최종 화면의 완성도를 중심으로 보여줍니다.",
+        "servicesBody": "작업 범위에 따라 문제 진단부터 최종 UI 산출물까지 유연하게 협업해요.",
+        "selectedTitle": "대표 작업물",
+        "selectedBody": "UX/UI 작업물은 문제 해결 흐름을, UI 디자인 작업물은 최종 화면의 완성도를 중심으로 보여줘요.",
         "processTitle": "업무 접근 방식",
-        "processBody": "모든 프로젝트에 같은 절차를 강제로 적용하지 않고, 예산과 일정, 목표에 맞춰 필요한 단계를 선택합니다.",
+        "processBody": "모든 작업에 같은 절차를 강제로 적용하지 않고, 예산과 일정, 목표에 맞춰 필요한 단계를 선택해요.",
         "expertiseTitle": "경력과 전문성",
-        "expertiseBody": "10년 이상 UX/UI 디자인과 교육, 멘토링 경험을 바탕으로 비전문가도 이해할 수 있는 언어로 문제와 해결안을 정리합니다.",
-        "ctaTitle": "프로젝트를 함께 정리해볼까요?",
-        "ctaBody": "웹사이트, 서비스 화면, 상세페이지, 사용성 개선 프로젝트를 문의할 수 있습니다."
+        "expertiseBody": "UX/UI 디자인 실무 9년과 교육, 멘토링 경험을 바탕으로 비전문가도 이해할 수 있는 언어로 문제와 해결안을 정리해요.",
+        "ctaTitle": "고민만 적어주세요. 어떻게 개선하면 좋을지 정리해드릴게요.",
+        "ctaBody": "상세페이지 디자인, 웹사이트, 앱 사용성 개선 등"
       },
       "footer": {
         "role": "전환율, 리텐션, 사용성 개선을 돕는 UX/UI 디자이너"
       },
       "notFound": {
-        "title": "페이지를 찾을 수 없습니다.",
-        "body": "주소를 확인하거나 Work 목록으로 돌아가 주세요.",
-        "cta": "Work 보기"
+        "title": "페이지를 찾을 수 없어요.",
+        "body": "주소를 확인하거나 작업물 목록으로 돌아가 주세요.",
+        "cta": "작업물 보기"
       },
       "work": {
-        "detail": "상세 보기"
+        "detail": "상세 보기",
+        "filterLabel": "작업물 유형",
+        "sortLabel": "정렬",
+        "types": {
+          "all": "전체",
+          "uxui": "UX/UI",
+          "ui": "UI Design"
+        },
+        "sorts": {
+          "recommended": "추천순",
+          "newest": "최신순",
+          "oldest": "오래된순"
+        },
+        "resultCount": "작업물 {count}개",
+        "empty": "조건에 맞는 작업물이 없어요.",
+        "showAll": "전체 보기",
+        "listHeading": "작업물 목록"
       }
     },
     "en": {
       "home": {
-        "eyebrow": "Freelance UX/UI Designer",
-        "title": "Designing user experiences that solve business problems",
-        "lead": "I connect research, problem definition, interface design, and testing to improve conversion, retention, and usability. I treat design as a practical tool for better decisions and execution.",
+        "eyebrow": "UX/UI Designer",
+        "title": "I look into why visitors leave without buying",
+        "lead": "I find where customers drop off on product pages, websites, and apps, then improve those points to lead them to purchase.",
         "viewWork": "View selected work",
-        "contact": "Start a project",
+        "contact": "Send your concern",
         "servicesTitle": "Services",
         "servicesBody": "Depending on scope, I can support anything from problem diagnosis to polished UI deliverables.",
         "selectedTitle": "Selected Work",
@@ -44,9 +60,9 @@
         "processTitle": "How I Work",
         "processBody": "The process is flexible. I choose the right level of discovery, definition, design, and validation for each budget, timeline, and goal.",
         "expertiseTitle": "Experience & Expertise",
-        "expertiseBody": "With 10+ years of UX/UI design, teaching, and mentoring experience, I explain design decisions in a language decision makers can act on.",
-        "ctaTitle": "Have a project to clarify?",
-        "ctaBody": "Send a request for websites, product interfaces, detail pages, or usability improvement projects."
+        "expertiseBody": "With nine years of UX/UI design practice, plus teaching and mentoring experience, I explain design decisions in a language decision makers can act on.",
+        "ctaTitle": "Just tell me what’s bothering you. I’ll outline how to improve it.",
+        "ctaBody": "Product page design, websites, app usability improvements, and more"
       },
       "footer": {
         "role": "A UX/UI designer who improves conversion, retention, and usability."
@@ -57,7 +73,23 @@
         "cta": "View Work"
       },
       "work": {
-        "detail": "View details"
+        "detail": "View details",
+        "filterLabel": "Project type",
+        "sortLabel": "Sort",
+        "types": {
+          "all": "All",
+          "uxui": "UX/UI",
+          "ui": "UI Design"
+        },
+        "sorts": {
+          "recommended": "Recommended",
+          "newest": "Newest",
+          "oldest": "Oldest"
+        },
+        "resultCount": "Projects shown: {count}",
+        "empty": "No projects match this filter.",
+        "showAll": "Show all",
+        "listHeading": "Project list"
       }
     }
   },
@@ -69,7 +101,7 @@
         "en": "UX/UI Design"
       },
       "problem": {
-        "ko": "사용자가 어디서 이탈하는지, 어떤 흐름이 의사결정을 막는지 정리합니다.",
+        "ko": "사용자가 어디서 이탈하는지, 어떤 흐름이 의사결정을 막는지 정리해요.",
         "en": "Clarifies where users drop off and which flows block decisions."
       },
       "scope": {
@@ -102,7 +134,7 @@
         "en": "UI Design"
       },
       "problem": {
-        "ko": "웹사이트, 랜딩페이지, 상세페이지의 정보 우선순위와 시각적 완성도를 개선합니다.",
+        "ko": "웹사이트, 랜딩페이지, 상세페이지의 정보 우선순위와 시각적 완성도를 개선해요.",
         "en": "Improves hierarchy and visual quality for websites, landing pages, and product detail pages."
       },
       "scope": {
@@ -127,51 +159,122 @@
   ],
   "projects": [
     {
-      "id": "airbnb-experience",
-      "type": "uxui",
+      "id": "tower-heater-detail-page",
+      "type": "ui",
       "published": true,
-      "featured": true,
+      "featured": false,
       "order": 1,
       "year": "2026",
+      "cover": "/images/projects/tower-heater-detail-page/cover.jpg",
       "title": {
-        "ko": "Airbnb Experience 여정 개선",
-        "en": "Airbnb Experience Journey Improvement"
+        "ko": "상세 페이지 디자인 - 온풍기",
+        "en": "Detail Page Design - Tower Heater"
       },
       "summary": {
-        "ko": "체험 선택 과정에서 동선, 비교 기준, 안전 정보를 더 쉽게 판단하도록 돕는 UX 개선안",
-        "en": "A UX proposal that helps travelers judge route fit, comparison criteria, and safety signals faster."
+        "ko": "사용 장면, 리모컨, 크기, 색상, 주의사항을 차례로 보여주는 가전 상세페이지",
+        "en": "An appliance product page showing use scenes, remote control, size, colors, and cautions"
       }
     },
     {
-      "id": "ts-recipe",
+      "id": "airbnb-experience-conversion",
       "type": "uxui",
       "published": true,
       "featured": true,
       "order": 2,
       "year": "2026",
+      "cover": "/images/projects/airbnb-experience-conversion/cover.jpg",
       "title": {
-        "ko": "T's Recipe 식단 기록 UX",
-        "en": "T's Recipe Meal Planning UX"
+        "ko": "모바일 앱 사용성 개선 - 에어비앤비",
+        "en": "Mobile App Usability Improvement - Airbnb"
       },
       "summary": {
-        "ko": "재료량을 조절하며 탄단지와 칼로리를 확인할 수 있는 개인용 레시피 작업 화면",
-        "en": "A personal recipe workspace for adjusting ingredients and checking macros and calories."
+        "ko": "체험 상품을 고를 때 내 여행 루트와의 거리를 지도에서 바로 확인하도록 돕는 개인 UX 작업",
+        "en": "A personal UX project that shows how far an experience is from your travel route, right on the map"
       }
     },
     {
-      "id": "portfolio-website",
+      "id": "marketing-agency-website",
+      "type": "ui",
+      "published": true,
+      "featured": false,
+      "order": 3,
+      "year": "2024",
+      "cover": "/images/projects/marketing-agency-website/cover.jpg",
+      "title": {
+        "ko": "웹사이트 디자인 - 마케팅 회사",
+        "en": "Website Design - Marketing Agency"
+      },
+      "summary": {
+        "ko": "서비스 소개부터 진행 절차, 문의까지 이어지는 마케팅 대행사 웹사이트 UI",
+        "en": "A marketing agency UI leading from services to process and inquiry"
+      }
+    },
+    {
+      "id": "used-car-website",
       "type": "ui",
       "published": true,
       "featured": true,
-      "order": 3,
-      "year": "2026",
+      "order": 4,
+      "year": "2024",
+      "cover": "/images/projects/used-car-website/cover.jpg",
       "title": {
-        "ko": "프리랜서 포트폴리오 웹사이트",
-        "en": "Freelance Portfolio Website"
+        "ko": "웹사이트 디자인 - 중고차",
+        "en": "Website Design - Used Cars"
       },
       "summary": {
-        "ko": "기업 의사결정자가 전문성과 협업 가능성을 빠르게 판단할 수 있도록 구성한 포트폴리오 웹사이트",
-        "en": "A portfolio website structured for business decision makers to judge expertise and project fit quickly."
+        "ko": "차량 검색, 인기 순위, 지역별 매물로 구성한 중고차 거래 웹사이트 UI",
+        "en": "A used car marketplace UI with vehicle search, rankings, and local listings"
+      }
+    },
+    {
+      "id": "soymilk-detail-page",
+      "type": "ui",
+      "published": true,
+      "featured": true,
+      "order": 5,
+      "year": "2024",
+      "cover": "/images/projects/soymilk-detail-page/cover.jpg",
+      "title": {
+        "ko": "상세 페이지 디자인 - 두유",
+        "en": "Detail Page Design - Soy Milk"
+      },
+      "summary": {
+        "ko": "구매 고민에서 제품 특징, 맛 종류, 상품 정보로 이어지는 식품 상세페이지",
+        "en": "A food product page moving from purchase concerns to features, flavors, and product information"
+      }
+    },
+    {
+      "id": "loan-consulting-website",
+      "type": "ui",
+      "published": true,
+      "featured": false,
+      "order": 6,
+      "year": "2024",
+      "cover": "/images/projects/loan-consulting-website/cover.jpg",
+      "title": {
+        "ko": "웹사이트 디자인 - 금융 서비스",
+        "en": "Website Design - Financial Service"
+      },
+      "summary": {
+        "ko": "대출 조건과 고지 내용을 표로 정리하고 상담 신청으로 연결하는 웹사이트 UI",
+        "en": "A UI that organizes loan terms and disclosures in tables and leads to a consultation request"
+      }
+    },
+    {
+      "id": "detective-office-website",
+      "type": "ui",
+      "published": true,
+      "featured": false,
+      "order": 7,
+      "year": "2024",
+      "cover": "/images/projects/detective-office-website/cover.jpg",
+      "title": {
+        "ko": "웹사이트 디자인 - 탐정사무소",
+        "en": "Website Design - Detective Office"
+      },
+      "summary": {
+        "ko": "전문 분야, 선택 이유, 업무 절차, 상담 신청으로 구성한 탐정사무소 웹사이트 UI",
+        "en": "A detective office UI covering specialties, reasons to choose, process, and consultation"
       }
     }
   ]

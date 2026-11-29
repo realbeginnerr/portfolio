@@ -12,8 +12,8 @@
   --colors-hairline-soft: #E5EAE9;
   --colors-canvas: #FFFFFF;
   --colors-surface-soft: #F6F5F1;
+  --colors-surface-band: #F4F6F5;
   --colors-surface-card: #E9EBE8;
-  --colors-table-row-alternate: #FAFAF8;
   --colors-surface-sage: #DEE3E1;
   --colors-surface-dark: #0D1F19;
   --colors-surface-dark-elevated: #132D23;
@@ -40,7 +40,8 @@
   --spacing-lg: 24px;
   --spacing-xl: 32px;
   --spacing-xxl: 48px;
-  --spacing-section: 96px;
+  --spacing-section: 128px;
+  --spacing-section-end: 160px;
   --spacing-cta: 64px;
   --layout-content-max: 1120px;
   --layout-gutter-mobile: 16px;
