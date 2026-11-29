@@ -24,6 +24,7 @@ export default function Home({ language }: { language: Language }) {
       <section className="page section">
         <div className="section-head"><h2>{home.selectedTitle}</h2><p>{home.selectedBody}</p></div>
         <div className="grid projects">{featured.map(project => <ProjectCard key={project.id} project={project} language={language} location="home" />)}</div>
+        <div className="more"><Link className="button secondary" to="/work">{home.more}</Link></div>
       </section>
       <section className="page section band">
         <div className="section-head"><h2>{home.servicesTitle}</h2><p>{home.servicesBody}</p></div>
