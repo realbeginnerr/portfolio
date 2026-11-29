@@ -24,10 +24,7 @@ export default function Contact({ language }: { language: Language }) {
 
   return (
     <section aria-labelledby="contact-title" lang={language}>
-      <div className="page-heading">
-        <h1 id="contact-title">{text.title}</h1>
-        <p>{text.introduction}</p>
-      </div>
+      <h1 className="visually-hidden" id="contact-title">{text.title}</h1>
       <div className="contact-method">
         <h2 className="contact-method-title" lang="en">Email</h2>
         <a className="text-link contact-link" href={`mailto:${contactDetails.email}`} onClick={() => trackContact('email')} aria-label={`${text.emailLabel}: ${contactDetails.email}`}>{contactDetails.email}</a>{' '}

@@ -131,8 +131,6 @@ img { max-width: 100%; height: auto; }
   .site-footer { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.page-heading { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--spacing-md); margin-bottom: var(--spacing-xxl); }
-.page-heading p { max-width: var(--layout-reading-content-max); margin: 0; }
 .project-detail-title { font-family: var(--type-display-md-font-family); font-size: var(--type-display-md-font-size); font-weight: var(--type-display-md-font-weight); line-height: var(--type-display-md-line-height); letter-spacing: var(--type-display-md-letter-spacing); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .contact-method + .contact-method { margin-top: var(--spacing-xl); }
@@ -221,9 +219,9 @@ main .cta-band:last-child { margin-bottom: var(--spacing-section-end); }
 @media (max-width: 767px) { :root { --card-padding: var(--spacing-xl); } }
 /* A 3% black cover (brightness 97%) shows where white thumbnails end on the white page. */
 img.thumb { filter: brightness(0.97); }
-/* Hero and the About introduction are centered. */
-.hero-content, .about-introduction { text-align: center; }
-.hero .lead, .about-introduction .lead { margin-inline: auto; }
+/* The hero is centered. */
+.hero-content { text-align: center; }
+.hero .lead { margin-inline: auto; }
 .hero .actions { margin-inline: auto; }
 /* Collaboration flow as a progress diagram: vertical on narrow screens, one row on desktop. */
 .progress-steps { list-style: none; margin: 0 auto; padding: 0; width: max-content; max-width: 100%; counter-reset: flow; }
@@ -257,3 +255,5 @@ nav a.nav-cta, nav a.nav-cta.active { color: var(--colors-on-primary); text-deco
 }
 /* Phones use a shorter section rhythm; the gap above the footer stays. */
 @media (max-width: 767px) { :root { --spacing-section: var(--spacing-cta); } }
+/* A single education card, centered at reading width. */
+.about-education { max-width: var(--layout-reading-content-max); margin-inline: auto; text-align: center; }

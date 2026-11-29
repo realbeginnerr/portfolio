@@ -7,7 +7,6 @@
 export const contactContent = {
   ko: {
     title: '고민 보내기',
-    introduction: '작업 및 협업 문의는 이메일 또는 Instagram DM으로 연락해 주세요.',
     emailLabel: '이메일로 문의하기',
     copy: '이메일 주소 복사',
     copying: '복사 중',
@@ -18,7 +17,6 @@ export const contactContent = {
   },
   en: {
     title: 'Contact',
-    introduction: 'For project inquiries and collaborations, please reach out via email or Instagram DM.',
     emailLabel: 'Send a project inquiry by email',
     copy: 'Copy email address',
     copying: 'Copying',

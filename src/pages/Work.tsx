@@ -24,10 +24,7 @@ export default function Work({ language }: { language: Language }) {
 
   return (
     <section className="page">
-      <div className="page-heading">
-        <h1>{language === 'ko' ? '작업물' : 'Work'}</h1>
-        <p>{portfolio.translations[language].home.selectedBody}</p>
-      </div>
+      <h1 className="visually-hidden">{language === 'ko' ? '작업물' : 'Work'}</h1>
       <div className="work-toolbar">
         <div className="filter-chips" role="group" aria-label={text.filterLabel}>
           {workTypes.map(value => <button key={value} type="button" className="filter-chip" aria-pressed={type === value}
