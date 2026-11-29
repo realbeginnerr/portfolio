@@ -21,7 +21,7 @@ export default function ProjectCard({ project, language, location }: { project: 
         <span className="tag">{[project.category, project.year].filter(Boolean).join(' · ')}</span>
         <h3>{project.title[language]}</h3>
         <p>{project.summary[language]}</p>
-        <span className="text-link">{portfolio.translations[language].work.detail}</span>
+        {location === 'work' && <span className="text-link">{portfolio.translations[language].work.detail}</span>}
       </div>
     </Link>
   )
