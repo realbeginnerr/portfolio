@@ -8,11 +8,9 @@
         "viewWork": "대표 작업물 보기",
         "contact": "고민 보내기",
         "servicesTitle": "제공 서비스",
-        "servicesBody": "작업 범위에 따라 문제 진단부터 최종 UI 산출물까지 유연하게 협업해요.",
+        "servicesBody": "필요한 것만 골라서 맡겨 주세요.",
         "selectedTitle": "대표 작업물",
         "selectedBody": "UX/UI 작업물은 문제 해결 흐름을, UI 디자인 작업물은 최종 화면의 완성도를 중심으로 보여줘요.",
-        "processTitle": "업무 접근 방식",
-        "processBody": "모든 작업에 같은 절차를 강제로 적용하지 않고, 예산과 일정, 목표에 맞춰 필요한 단계를 선택해요.",
         "ctaTitle": "고민만 적어주세요. 어떻게 개선하면 좋을지 정리해드릴게요.",
         "ctaBody": "상세페이지 디자인, 웹사이트, 앱 사용성 개선 등"
       },
@@ -34,7 +32,6 @@
           "ui": "UI Design"
         },
         "sorts": {
-          "recommended": "추천순",
           "newest": "최신순",
           "oldest": "오래된순"
         },
@@ -52,11 +49,9 @@
         "viewWork": "View selected work",
         "contact": "Send your concern",
         "servicesTitle": "Services",
-        "servicesBody": "Depending on scope, I can support anything from problem diagnosis to polished UI deliverables.",
+        "servicesBody": "Pick only what you need.",
         "selectedTitle": "Selected Work",
         "selectedBody": "UX/UI projects emphasize problem solving. UI design projects emphasize the quality of the final visual output.",
-        "processTitle": "How I Work",
-        "processBody": "The process is flexible. I choose the right level of discovery, definition, design, and validation for each budget, timeline, and goal.",
         "ctaTitle": "Just tell me what’s bothering you. I’ll outline how to improve it.",
         "ctaBody": "Product page design, websites, app usability improvements, and more"
       },
@@ -78,7 +73,6 @@
           "ui": "UI Design"
         },
         "sorts": {
-          "recommended": "Recommended",
           "newest": "Newest",
           "oldest": "Oldest"
         },
@@ -92,15 +86,18 @@
   "services": [
     {
       "ko": "상세페이지 디자인",
-      "en": "Product Page Design"
+      "en": "Product Page Design",
+      "image": "/images/services/detail-page.jpg"
     },
     {
       "ko": "웹사이트 제작",
-      "en": "Website Creation"
+      "en": "Website Creation",
+      "image": "/images/services/website.jpg"
     },
     {
       "ko": "모바일 앱 제작",
-      "en": "Mobile App Creation"
+      "en": "Mobile App Creation",
+      "image": "/images/services/mobile-app.jpg"
     }
   ],
   "projects": [
@@ -113,7 +110,7 @@
       "year": "2026",
       "cover": "/images/projects/tower-heater-detail-page/cover.jpg",
       "title": {
-        "ko": "상세 페이지 디자인 - 온풍기",
+        "ko": "상세페이지 디자인 - 온풍기",
         "en": "Detail Page Design - Tower Heater"
       },
       "summary": {
@@ -181,7 +178,7 @@
       "year": "2024",
       "cover": "/images/projects/soymilk-detail-page/cover.jpg",
       "title": {
-        "ko": "상세 페이지 디자인 - 두유",
+        "ko": "상세페이지 디자인 - 두유",
         "en": "Detail Page Design - Soy Milk"
       },
       "summary": {

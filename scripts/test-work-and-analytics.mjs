@@ -15,16 +15,16 @@ try {
     { id: 'c', type: 'uxui', year: '2026', displayOrder: 3, detail: { endDate: '2026-04' } },
   ];
   const ids = (type, sort) => listProjects(items, type, sort).map(item => item.id).join('');
-  assert.equal(ids('all', 'recommended'), 'abc');
   assert.equal(ids('all', 'newest'), 'cab');
   assert.equal(ids('all', 'oldest'), 'bac');
   assert.equal(ids('uxui', 'newest'), 'ca');
-  assert.equal(ids('ui', 'recommended'), 'b');
+  assert.equal(ids('ui', 'newest'), 'b');
   const undated = [{ id: 'n', type: 'ui', displayOrder: 0, detail: {} }, ...items];
   for (const sort of ['newest', 'oldest']) assert.equal(listProjects(undated, 'all', sort).at(-1).id, 'n');
   assert.equal(parseWorkType('bad'), 'all');
   assert.equal(parseWorkType(null), 'all');
-  assert.equal(parseWorkSort('bad'), 'recommended');
+  assert.equal(parseWorkSort('bad'), 'newest');
+  assert.equal(parseWorkSort('recommended'), 'newest');
   assert.equal(items.map(item => item.id).join(''), 'abc');
 
   const { createAnalytics } = await import('../.work-check-analytics.mjs');

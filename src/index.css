@@ -100,16 +100,15 @@ img.thumb { display: block; width: 100%; height: auto; padding: 0; object-fit: c
 .notice { padding: var(--spacing-xl); background: var(--colors-primary); color: var(--colors-on-primary); border-radius: var(--rounded-lg); }
 .notice p { font: inherit; letter-spacing: inherit; }
 .notice p:last-child { margin-bottom: 0; }
-.process { counter-reset: step; }
-.process .card, .services .card { padding: var(--spacing-lg); border: 0; border-radius: var(--rounded-lg); background: var(--colors-surface-sage); }
+.services .card { padding: var(--spacing-lg); border: 0; border-radius: var(--rounded-lg); background: var(--colors-surface-sage); }
 /* Wider card padding everywhere except the Home process cards. */
-.services .card { padding: var(--card-padding); }
 /* Card links take only the text height; the pseudo-element keeps a 40px click area. */
 .card .text-link { position: relative; min-height: 0; }
 .card .text-link::after { content: ""; position: absolute; inset: 50% 0 auto; height: 40px; transform: translateY(-50%); }
-.services .card { display: flex; align-items: center; justify-content: center; text-align: center; }
-.services .card h3 { margin: 0; }
-.process .card::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; margin-bottom: var(--spacing-lg); color: var(--colors-body-strong); }
+/* Service cards: edge-to-edge thumbnail with the name below. */
+.services .card { padding: 0; overflow: hidden; text-align: center; }
+.services .card img.thumb { border-radius: 0; }
+.services .card h3 { margin: 0; padding: var(--spacing-xl) var(--spacing-md); }
 .cta-band { text-align: center; width: min(var(--layout-content-max), calc(100% - var(--layout-gutter-mobile) * 2)); margin-bottom: var(--spacing-section); padding: var(--spacing-cta) var(--gutter); border-radius: var(--rounded-lg); background: var(--colors-primary); color: var(--colors-on-primary); }
 .cta-band h2 { color: inherit; font-family: var(--type-display-sm-font-family); font-size: var(--type-display-sm-font-size); font-weight: var(--type-display-sm-font-weight); line-height: var(--type-display-sm-line-height); letter-spacing: var(--type-display-sm-letter-spacing); margin-bottom: var(--spacing-lg); }
 .cta-band .button { margin-top: var(--spacing-md); }
@@ -120,7 +119,7 @@ img.thumb { display: block; width: 100%; height: auto; padding: 0; object-fit: c
 .site-footer > div:last-child { flex-wrap: wrap; }
 img { max-width: 100%; height: auto; }
 @media (min-width: 768px) { :root { --gutter: var(--layout-gutter-tablet); } }
-@media (min-width: 1024px) { :root { --gutter: var(--layout-gutter-desktop); } .grid.projects { grid-template-columns: repeat(var(--layout-project-columns-desktop), minmax(0, 1fr)); } .grid.process { grid-template-columns: repeat(var(--layout-process-columns-desktop), minmax(0, 1fr)); } }
+@media (min-width: 1024px) { :root { --gutter: var(--layout-gutter-desktop); } .grid.projects { grid-template-columns: repeat(var(--layout-project-columns-desktop), minmax(0, 1fr)); } }
 @media (max-width: 767px) {
   .menu-toggle { display: inline-flex; align-items: center; }
   .header-controls { display: none; position: absolute; top: 64px; left: 0; right: 0; padding: var(--spacing-lg) var(--gutter); border-bottom: 1px solid var(--colors-hairline); background: var(--colors-canvas); align-items: stretch; flex-direction: column; }
@@ -195,7 +194,7 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 1023px) { .project-metadata { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } .project-metadata > div:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 767px) { .project-metadata, .project-image-group { grid-template-columns: 1fr !important; } .project-navigation { flex-direction: column; align-items: stretch; } }
 /* Body text on the sage surface needs body-strong to reach 4.5:1 contrast. */
-.services .card, .process .card, .about-cards .card, .project-metadata > div { color: var(--colors-body-strong); }
+.services .card, .about-cards .card, .project-metadata > div { color: var(--colors-body-strong); }
 /* Separate list items and term/description pairs; grid lists already use the grid gap. */
 :not(.grid) > li + li { margin-top: var(--spacing-xs); }
 dl > div > dt { margin-bottom: var(--spacing-xxs); }

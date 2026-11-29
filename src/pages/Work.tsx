@@ -18,7 +18,7 @@ export default function Work({ language }: { language: Language }) {
     const values = { type, sort, ...next }
     const query = new URLSearchParams()
     if (values.type !== 'all') query.set('type', values.type)
-    if (values.sort !== 'recommended') query.set('sort', values.sort)
+    if (values.sort !== 'newest') query.set('sort', values.sort)
     setParams(query, { replace: true, state: { keepScroll: true } })
   }
 

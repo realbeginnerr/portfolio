@@ -123,7 +123,7 @@ HashRouter URL을 직접 방문하거나 새로고침할 수 있지만, 서버 �
 
 ## Work 필터와 정렬
 
-주소 쿼리로 상태를 보관합니다: `/#/work?type=uxui|ui&sort=newest|oldest`. 기본값(전체, 추천순)은 생략합니다.
+주소 쿼리로 상태를 보관합니다: `/#/work?type=uxui|ui&sort=newest|oldest`. 기본값(전체, 최신순)은 생략합니다.
 최신순·오래된순은 `endDate`(없으면 `year`) 기준입니다. 로직은 `src/utils/workList.ts`에 있습니다.
 
 ## Amplitude
