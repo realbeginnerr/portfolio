@@ -4,7 +4,7 @@
       "home": {
         "eyebrow": "UX/UI Designer",
         "title": "손님이 왜 그냥 나가는지 살펴봅니다",
-        "lead": "상세페이지, 홈페이지, 앱에서 손님이 떠나는 지점을 찾고 개선해서 구매로 이어지게 해요.",
+        "lead": "상세페이지, 웹사이트, 앱에서 손님이 떠나는 지점을 찾고 개선해서 구매로 이어지게 해요.",
         "viewWork": "대표 작업물 보기",
         "contact": "고민 보내기",
         "servicesTitle": "제공 서비스",
@@ -13,8 +13,6 @@
         "selectedBody": "UX/UI 작업물은 문제 해결 흐름을, UI 디자인 작업물은 최종 화면의 완성도를 중심으로 보여줘요.",
         "processTitle": "업무 접근 방식",
         "processBody": "모든 작업에 같은 절차를 강제로 적용하지 않고, 예산과 일정, 목표에 맞춰 필요한 단계를 선택해요.",
-        "expertiseTitle": "경력과 전문성",
-        "expertiseBody": "UX/UI 디자인 실무 9년과 교육, 멘토링 경험을 바탕으로 비전문가도 이해할 수 있는 언어로 문제와 해결안을 정리해요.",
         "ctaTitle": "고민만 적어주세요. 어떻게 개선하면 좋을지 정리해드릴게요.",
         "ctaBody": "상세페이지 디자인, 웹사이트, 앱 사용성 개선 등"
       },
@@ -59,8 +57,6 @@
         "selectedBody": "UX/UI projects emphasize problem solving. UI design projects emphasize the quality of the final visual output.",
         "processTitle": "How I Work",
         "processBody": "The process is flexible. I choose the right level of discovery, definition, design, and validation for each budget, timeline, and goal.",
-        "expertiseTitle": "Experience & Expertise",
-        "expertiseBody": "With nine years of UX/UI design practice, plus teaching and mentoring experience, I explain design decisions in a language decision makers can act on.",
         "ctaTitle": "Just tell me what’s bothering you. I’ll outline how to improve it.",
         "ctaBody": "Product page design, websites, app usability improvements, and more"
       },
@@ -95,66 +91,16 @@
   },
   "services": [
     {
-      "type": "uxui",
-      "title": {
-        "ko": "UX/UI Design",
-        "en": "UX/UI Design"
-      },
-      "problem": {
-        "ko": "사용자가 어디서 이탈하는지, 어떤 흐름이 의사결정을 막는지 정리해요.",
-        "en": "Clarifies where users drop off and which flows block decisions."
-      },
-      "scope": {
-        "ko": [
-          "UX 리서치",
-          "문제 정의",
-          "사용자 흐름 및 정보 구조",
-          "와이어프레임",
-          "프로토타입",
-          "사용성 테스트"
-        ],
-        "en": [
-          "UX research",
-          "Problem definition",
-          "User flows and IA",
-          "Wireframes",
-          "Prototypes",
-          "Usability testing"
-        ]
-      },
-      "deliverable": {
-        "ko": "문제-해결안-검증 근거가 연결된 UX/UI 설계안",
-        "en": "UX/UI solutions connected to problems, decisions, and validation evidence"
-      }
+      "ko": "상세페이지 디자인",
+      "en": "Product Page Design"
     },
     {
-      "type": "ui",
-      "title": {
-        "ko": "UI Design",
-        "en": "UI Design"
-      },
-      "problem": {
-        "ko": "웹사이트, 랜딩페이지, 상세페이지의 정보 우선순위와 시각적 완성도를 개선해요.",
-        "en": "Improves hierarchy and visual quality for websites, landing pages, and product detail pages."
-      },
-      "scope": {
-        "ko": [
-          "웹사이트 UI",
-          "상품 상세페이지",
-          "랜딩페이지",
-          "디지털 인터페이스 개선"
-        ],
-        "en": [
-          "Website UI",
-          "Product detail pages",
-          "Landing pages",
-          "Interface refinement"
-        ]
-      },
-      "deliverable": {
-        "ko": "실제 제작과 적용을 고려한 최종 화면 디자인",
-        "en": "Production-aware final screen design"
-      }
+      "ko": "웹사이트 제작",
+      "en": "Website Creation"
+    },
+    {
+      "ko": "모바일 앱 제작",
+      "en": "Mobile App Creation"
     }
   ],
   "projects": [

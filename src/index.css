@@ -101,18 +101,14 @@ img.thumb { display: block; width: 100%; height: auto; padding: 0; object-fit: c
 .notice p { font: inherit; letter-spacing: inherit; }
 .notice p:last-child { margin-bottom: 0; }
 .process { counter-reset: step; }
-.process .card, .expertise .card, .services .card { padding: var(--spacing-lg); border: 0; border-radius: var(--rounded-lg); background: var(--colors-surface-sage); }
+.process .card, .services .card { padding: var(--spacing-lg); border: 0; border-radius: var(--rounded-lg); background: var(--colors-surface-sage); }
 /* Wider card padding everywhere except the Home process cards. */
-.expertise .card, .services .card { padding: var(--card-padding); }
+.services .card { padding: var(--card-padding); }
 /* Card links take only the text height; the pseudo-element keeps a 40px click area. */
 .card .text-link { position: relative; min-height: 0; }
 .card .text-link::after { content: ""; position: absolute; inset: 50% 0 auto; height: 40px; transform: translateY(-50%); }
-/* Service cards share a row height, so their links line up at the bottom. */
-.services .card { display: flex; flex-direction: column; align-items: flex-start; }
-.services .card .text-link { margin-top: auto; }
-.services .card ul { margin: 0 0 var(--spacing-lg); }
-.expertise .card { display: flex; align-items: center; justify-content: center; text-align: center; }
-.expertise .card h3 { margin: 0; }
+.services .card { display: flex; align-items: center; justify-content: center; text-align: center; }
+.services .card h3 { margin: 0; }
 .process .card::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; margin-bottom: var(--spacing-lg); color: var(--colors-body-strong); }
 .cta-band { text-align: center; width: min(var(--layout-content-max), calc(100% - var(--layout-gutter-mobile) * 2)); margin-bottom: var(--spacing-section); padding: var(--spacing-cta) var(--gutter); border-radius: var(--rounded-lg); background: var(--colors-primary); color: var(--colors-on-primary); }
 .cta-band h2 { color: inherit; font-family: var(--type-display-sm-font-family); font-size: var(--type-display-sm-font-size); font-weight: var(--type-display-sm-font-weight); line-height: var(--type-display-sm-line-height); letter-spacing: var(--type-display-sm-letter-spacing); margin-bottom: var(--spacing-lg); }
@@ -199,7 +195,7 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 1023px) { .project-metadata { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } .project-metadata > div:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 767px) { .project-metadata, .project-image-group { grid-template-columns: 1fr !important; } .project-navigation { flex-direction: column; align-items: stretch; } }
 /* Body text on the sage surface needs body-strong to reach 4.5:1 contrast. */
-.services .card, .process .card, .expertise .card, .about-cards .card, .project-metadata > div { color: var(--colors-body-strong); }
+.services .card, .process .card, .about-cards .card, .project-metadata > div { color: var(--colors-body-strong); }
 /* Separate list items and term/description pairs; grid lists already use the grid gap. */
 :not(.grid) > li + li { margin-top: var(--spacing-xs); }
 dl > div > dt { margin-bottom: var(--spacing-xxs); }
@@ -251,8 +247,9 @@ img.thumb { filter: brightness(0.97); }
 .project-navigation.band { padding-block: var(--spacing-section); margin-bottom: 0; border-top: 0; }
 /* Header: the inquiry link is the one primary button; the language switch is plain text. */
 nav a.nav-cta, nav a.nav-cta.active { color: var(--colors-on-primary); text-decoration: none; }
-.language-switch button, .language-switch button.active, .language-switch button:active { min-width: 40px; padding: 0 var(--spacing-xxs); border: 0; background: transparent; color: var(--colors-body); }
-.language-switch button.active { color: var(--colors-ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.language-switch { gap: 0; }
+.language-switch button, .language-switch button.active, .language-switch button:active { min-width: var(--spacing-xl); padding: 0; border: 0; background: transparent; color: var(--colors-body); }
+.language-switch button.active { color: var(--colors-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .header-cta { display: none; }
 @media (max-width: 767px) {
   .header-cta { display: inline-flex; margin-left: auto; white-space: nowrap; }

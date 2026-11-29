@@ -26,23 +26,16 @@ export default function Home({ language }: { language: Language }) {
         </div>
       </section>
       <section className="page section">
-        <div className="section-head"><h2>{home.servicesTitle}</h2><p>{home.servicesBody}</p></div>
-        <div className="grid services">{portfolio.services.map(service => <article className="card" key={service.type}>
-          <span className="tag" lang="en">{service.title[language]}</span><h3>{service.problem[language]}</h3><p>{service.deliverable[language]}</p>
-          <ul>{service.scope[language].map(item => <li key={item}>{item}</li>)}</ul><Link className="text-link" to={`/work?type=${service.type}`}>{text.work.detail}</Link>
-        </article>)}</div>
-      </section>
-      <section className="page section band">
         <div className="section-head"><h2>{home.selectedTitle}</h2><p>{home.selectedBody}</p></div>
         <div className="grid projects">{featured.map(project => <ProjectCard key={project.id} project={project} language={language} location="home" />)}</div>
+      </section>
+      <section className="page section band">
+        <div className="section-head"><h2>{home.servicesTitle}</h2><p>{home.servicesBody}</p></div>
+        <div className="grid three services">{portfolio.services.map(service => <article className="card" key={service.en}><h3>{service[language]}</h3></article>)}</div>
       </section>
       <section className="page section">
         <div className="section-head"><h2>{home.processTitle}</h2><p>{home.processBody}</p></div>
         <div className="grid process">{['Discover', 'Define', 'Design', 'Validate'].map((step, index) => <article className="card" key={step}><h3 lang="en">{step}</h3><p>{process[language][index]}</p></article>)}</div>
-      </section>
-      <section className="page section band">
-        <div className="section-head"><h2>{home.expertiseTitle}</h2><p>{home.expertiseBody}</p></div>
-        <div className="grid three expertise">{['9 years UX/UI design', 'Teaching & mentoring', 'Figma · GA · Amplitude · Mixpanel · GTM'].map(item => <article className="card" key={item}><h3 lang="en">{item}</h3></article>)}</div>
       </section>
       <section className="page section cta-band"><h2>{home.ctaTitle}</h2><p>{home.ctaBody}</p>{inquiryButton('home_cta')}</section>
     </>
