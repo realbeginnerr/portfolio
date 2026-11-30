@@ -10,16 +10,16 @@ try {
   }
   const { listProjects, parseWorkType, parseWorkSort } = await import('../.work-check-list.mjs');
   const items = [
-    { id: 'a', type: 'uxui', year: '2026', displayOrder: 1, detail: { endDate: '2026-03' } },
-    { id: 'b', type: 'ui', year: '2025', displayOrder: 2, detail: {} },
-    { id: 'c', type: 'uxui', year: '2026', displayOrder: 3, detail: { endDate: '2026-04' } },
+    { id: 'a', kind: 'app', year: '2026', displayOrder: 1, detail: { endDate: '2026-03' } },
+    { id: 'b', kind: 'web', year: '2025', displayOrder: 2, detail: {} },
+    { id: 'c', kind: 'app', year: '2026', displayOrder: 3, detail: { endDate: '2026-04' } },
   ];
   const ids = (type, sort) => listProjects(items, type, sort).map(item => item.id).join('');
   assert.equal(ids('all', 'newest'), 'cab');
   assert.equal(ids('all', 'oldest'), 'bac');
-  assert.equal(ids('uxui', 'newest'), 'ca');
-  assert.equal(ids('ui', 'newest'), 'b');
-  const undated = [{ id: 'n', type: 'ui', displayOrder: 0, detail: {} }, ...items];
+  assert.equal(ids('app', 'newest'), 'ca');
+  assert.equal(ids('web', 'newest'), 'b');
+  const undated = [{ id: 'n', kind: 'web', displayOrder: 0, detail: {} }, ...items];
   for (const sort of ['newest', 'oldest']) assert.equal(listProjects(undated, 'all', sort).at(-1).id, 'n');
   assert.equal(parseWorkType('bad'), 'all');
   assert.equal(parseWorkType(null), 'all');

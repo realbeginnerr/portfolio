@@ -1,8 +1,7 @@
 ﻿import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
 import type { Language } from '../App'
 import { aboutContent } from '../data/about'
-import InquiryLink from '../components/InquiryLink'
+import CtaBand from '../components/CtaBand'
 
 export default function About({ language }: { language: Language }) {
   const content = aboutContent[language]
@@ -25,7 +24,7 @@ export default function About({ language }: { language: Language }) {
 
   return (
     <article className="about-page" lang={language}>
-      <h1 className="visually-hidden">{language === 'ko' ? '내소개' : 'About'}</h1>
+      <h1 className="visually-hidden">{language === 'ko' ? '디자이너' : 'About'}</h1>
       <section className="page section about-section" aria-labelledby="about-experience">
         <div className="section-head"><h2 id="about-experience">{content.headings[0]}</h2><p>{content.experience.summary}</p></div>
         <div className="grid about-cards">{content.experience.careers.map(career => <div className="card" key={career.title}><h3>{career.title}</h3><p>{career.body}</p></div>)}
@@ -42,11 +41,7 @@ export default function About({ language }: { language: Language }) {
         <ol className="progress-steps">{content.collaboration.flow.map(step => <li key={step}>{step}</li>)}</ol>
       </section>
 
-      <section className="page cta-band about-contact" aria-labelledby="about-contact">
-        <h2 id="about-contact">{content.cta.title}</h2><p>{content.cta.body}</p>
-        <div className="actions"><InquiryLink className="button secondary" language={language} location="about" label={content.cta.contact} /><Link className="button secondary" to="/work">{content.cta.work}</Link></div>
-        {content.email && <p><a href={`mailto:${content.email}`}>{content.email}</a></p>}
-      </section>
+      <CtaBand language={language} location="about" />
     </article>
   )
 }

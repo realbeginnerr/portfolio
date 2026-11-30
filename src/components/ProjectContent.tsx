@@ -1,17 +1,68 @@
-﻿import { useState } from 'react'
+﻿import { useLayoutEffect, useRef, useState } from 'react'
 import type { Language } from '../App'
 import type { ContentBlock, ProjectImage } from '../data/projects'
 import { assetUrl, safeHref } from '../utils/project'
 
-function Image({ image, language, eager }: { image: ProjectImage; language: Language; eager: boolean }) {
+const viewerText = {
+  ko: { title: '이미지 크게 보기', previous: '이전', next: '다음', close: '닫기', original: '원본 새 탭' },
+  en: { title: 'Image viewer', previous: 'Previous', next: 'Next', close: 'Close', original: 'Open original' },
+}
+
+// Full-screen viewer over every image of the project, in page order.
+function Viewer({ images, index, language, onMove, onClose }: { images: ProjectImage[]; index: number; language: Language; onMove: (index: number) => void; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  const text = viewerText[language]
+  const image = images[index]
+  const alt = image.altText[language] ?? ''
+  // Slides that are wide enough fit the screen; long pages keep a readable width and scroll.
+  const fits = image.originalWidth > 0 && image.originalHeight <= image.originalWidth * 1.2
+  const move = (step: number) => { if (images[index + step]) onMove(index + step) }
+  useLayoutEffect(() => {
+    const dialog = ref.current
+    dialog?.showModal()
+    dialog?.querySelector('button')?.focus()
+    document.documentElement.style.overflow = 'hidden'
+    return () => { document.documentElement.style.overflow = ''; dialog?.close() }
+  }, [])
+  return <dialog ref={ref} className="viewer" aria-label={text.title}
+    onCancel={event => { event.preventDefault(); onClose() }}
+    onClose={() => { if (!ref.current?.open) onClose() }}
+    onKeyDown={event => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) }
+      if (event.key === 'ArrowRight') { event.preventDefault(); move(1) }
+    }}>
+    <div className="viewer-bar">
+      <div>
+        <a href={assetUrl(image.imageUrl)} target="_blank" rel="noopener noreferrer">{text.original}</a>
+        <button type="button" className="button secondary" onClick={onClose}>{text.close}</button>
+      </div>
+    </div>
+    <div className="viewer-stage" key={image.imageUrl} tabIndex={0}>
+      <img className={fits ? 'fits' : undefined} src={assetUrl(image.imageUrl)} alt={image.decorative ? '' : alt} />
+    </div>
+    {images.length > 1 && <div className="viewer-controls">
+      <button type="button" className="button secondary" aria-disabled={index === 0} aria-label={text.previous} onClick={() => move(-1)}>←</button>
+      <p role="status">{index + 1} / {images.length}</p>
+      <button type="button" className="button secondary" aria-disabled={index === images.length - 1} aria-label={text.next} onClick={() => move(1)}>→</button>
+    </div>}
+  </dialog>
+}
+
+function Image({ image, language, eager, onOpen }: { image: ProjectImage; language: Language; eager: boolean; onOpen: () => void }) {
   const [failed, setFailed] = useState(false)
   const alt = image.altText[language]
   if (!image.decorative && !alt) return null
   if (failed) return <p role="status">{language === 'ko' ? '이미지를 불러오지 못했어요.' : 'Unable to load this image.'} {alt}</p>
   const dimensions = image.originalWidth > 0 && image.originalHeight > 0
   return <figure className="project-image">
-    <a href={assetUrl(image.imageUrl)} target="_blank" rel="noopener noreferrer"
-      aria-label={`${language === 'ko' ? '이미지 크게 보기 (새 탭)' : 'Open full-size image (new tab)'}: ${alt ?? ''}`}><img src={assetUrl(image.imageUrl)} alt={image.decorative ? '' : alt}
+    <a href={assetUrl(image.imageUrl)} target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"
+      onClick={event => {
+        // A plain click opens the viewer; modified clicks keep the browser's new-tab behaviour.
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        onOpen()
+      }}
+      aria-label={`${viewerText[language].title}: ${alt ?? ''}`}><img src={assetUrl(image.imageUrl)} alt={image.decorative ? '' : alt}
       width={dimensions ? image.originalWidth : undefined} height={dimensions ? image.originalHeight : undefined}
       loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async"
       srcSet={image.srcSet} sizes={image.sizes} onError={() => setFailed(true)} /></a>
@@ -21,12 +72,16 @@ function Image({ image, language, eager }: { image: ProjectImage; language: Lang
 
 export default function ProjectContent({ blocks, language }: { blocks: ContentBlock[]; language: Language }) {
   const sorted = [...blocks].sort((a, b) => a.order - b.order)
+  const images = sorted.flatMap(block => block.type === 'image' ? [block] : block.type === 'imageGroup' ? block.images : [])
+    .filter(image => image.decorative || image.altText[language])
+  const [open, setOpen] = useState<number | null>(null)
+  const openImage = (image: ProjectImage) => () => setOpen(images.indexOf(image))
   return <div className="project-blocks">
-    {sorted.some(block => block.type !== 'text') && <p className="project-image-hint">{language === 'ko' ? '이미지를 누르면 크게 볼 수 있어요.' : 'Select an image to view it full size.'}</p>}
+    {open !== null && images[open] && <Viewer images={images} index={open} language={language} onMove={setOpen} onClose={() => setOpen(null)} />}
     {sorted.map((block, index) => {
-    if (block.type === 'image') return <Image key={`${block.id}:${block.imageUrl}`} image={block} language={language} eager={index === 0} />
+    if (block.type === 'image') return <Image key={`${block.id}:${block.imageUrl}`} image={block} language={language} eager={index === 0} onOpen={openImage(block)} />
     if (block.type === 'imageGroup') return <div key={block.id} className="project-image-group" style={{ gridTemplateColumns: `repeat(${Math.max(1, Math.floor(block.columns ?? 2))}, minmax(0, 1fr))` }}>
-      {block.images.map((image, imageIndex) => <Image key={`${block.id}:${imageIndex}:${image.imageUrl}`} image={image} language={language} eager={index === 0} />)}
+      {block.images.map((image, imageIndex) => <Image key={`${block.id}:${imageIndex}:${image.imageUrl}`} image={image} language={language} eager={index === 0} onOpen={openImage(image)} />)}
     </div>
     const body = block.body[language]
     if (!body && !block.heading?.[language]) return null

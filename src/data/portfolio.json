@@ -3,16 +3,16 @@
     "ko": {
       "home": {
         "eyebrow": "UX/UI Designer",
-        "title": "고객이 왜 그냥 나가는지 살펴봅니다",
-        "lead": "상세페이지, 웹사이트, 앱에서 고객이 떠나는 지점을 찾고 개선해서 구매로 이어지게 해요.",
+        "title": "디자인 비용을 쓰셨다면,\n그 비용이 매출로 돌아와야 합니다.\n그걸 목표로 디자인합니다.",
+        "lead": "상세페이지, 웹사이트, 앱에서 고객이 떠나는 지점을 찾고 개선해서 구매로 이어지게 합니다.",
         "more": "더보기",
         "viewWork": "작업물 보기",
-        "contact": "고민 보내기",
+        "contact": "문의하기",
         "servicesTitle": "제공 서비스",
-        "servicesBody": "필요한 것만 골라서 맡겨 주세요.",
+        "servicesBody": "이 외에 필요한 작업이 있다면 알려주세요",
         "selectedTitle": "작업물",
-        "selectedBody": "UX/UI 작업물은 문제 해결 흐름을, UI 디자인 작업물은 최종 화면의 완성도를 중심으로 보여줘요.",
-        "ctaTitle": "고민만 적어주세요. 어떻게 개선하면 좋을지 정리해드릴게요.",
+        "selectedBody": "상세페이지, 웹/앱 디자인, 사용성 개선 등",
+        "ctaTitle": "어떤 도움이 필요하신지 편하게 알려주세요.",
         "ctaBody": "상세페이지 디자인, 웹사이트, 앱 사용성 개선 등"
       },
       "footer": {
@@ -29,8 +29,9 @@
         "sortLabel": "정렬",
         "types": {
           "all": "전체",
-          "uxui": "UX/UI",
-          "ui": "UI Design"
+          "detail": "상세페이지",
+          "web": "웹/앱",
+          "app": "사용성 개선"
         },
         "sorts": {
           "newest": "최신순",
@@ -45,16 +46,16 @@
     "en": {
       "home": {
         "eyebrow": "UX/UI Designer",
-        "title": "I look into why visitors leave without buying",
-        "lead": "I find where customers drop off on product pages, websites, and apps, then improve those points to lead them to purchase.",
+        "title": "If you've paid for design,\nit should pay you back in sales.\nThat's what I design for.",
+        "lead": "I find where customers drop off on product pages, websites, and apps, and fix those points to turn visits into purchases.",
         "more": "See more",
         "viewWork": "View work",
-        "contact": "Send your concern",
+        "contact": "Get in touch",
         "servicesTitle": "Services",
-        "servicesBody": "Pick only what you need.",
+        "servicesBody": "Need something else? Let me know",
         "selectedTitle": "Work",
-        "selectedBody": "UX/UI projects emphasize problem solving. UI design projects emphasize the quality of the final visual output.",
-        "ctaTitle": "Just tell me what’s bothering you. I’ll outline how to improve it.",
+        "selectedBody": "Product pages, web and app design, usability improvements, and more",
+        "ctaTitle": "Tell me what kind of help you need.",
         "ctaBody": "Product page design, websites, app usability improvements, and more"
       },
       "footer": {
@@ -71,8 +72,9 @@
         "sortLabel": "Sort",
         "types": {
           "all": "All",
-          "uxui": "UX/UI",
-          "ui": "UI Design"
+          "detail": "Product pages",
+          "web": "Web & app",
+          "app": "Usability"
         },
         "sorts": {
           "newest": "Newest",
@@ -92,13 +94,13 @@
       "image": "/images/services/detail-page.jpg"
     },
     {
-      "ko": "웹사이트 제작",
-      "en": "Website Creation",
+      "ko": "웹사이트/모바일앱 제작",
+      "en": "Website & Mobile App Design",
       "image": "/images/services/website.jpg"
     },
     {
-      "ko": "모바일 앱 제작",
-      "en": "Mobile App Creation",
+      "ko": "사용성 개선",
+      "en": "Usability Improvement",
       "image": "/images/services/mobile-app.jpg"
     }
   ],
@@ -106,6 +108,7 @@
     {
       "id": "tower-heater-detail-page",
       "type": "ui",
+      "kind": "detail",
       "published": true,
       "featured": false,
       "order": 1,
@@ -123,6 +126,7 @@
     {
       "id": "airbnb-experience-conversion",
       "type": "uxui",
+      "kind": "app",
       "published": true,
       "featured": true,
       "order": 2,
@@ -140,6 +144,7 @@
     {
       "id": "marketing-agency-website",
       "type": "ui",
+      "kind": "web",
       "published": true,
       "featured": false,
       "order": 3,
@@ -157,6 +162,7 @@
     {
       "id": "used-car-website",
       "type": "ui",
+      "kind": "web",
       "published": true,
       "featured": true,
       "order": 4,
@@ -174,6 +180,7 @@
     {
       "id": "soymilk-detail-page",
       "type": "ui",
+      "kind": "detail",
       "published": true,
       "featured": true,
       "order": 5,
@@ -191,6 +198,7 @@
     {
       "id": "loan-consulting-website",
       "type": "ui",
+      "kind": "web",
       "published": true,
       "featured": false,
       "order": 6,
@@ -208,6 +216,7 @@
     {
       "id": "detective-office-website",
       "type": "ui",
+      "kind": "web",
       "published": true,
       "featured": false,
       "order": 7,

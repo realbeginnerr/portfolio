@@ -10,6 +10,7 @@
   --colors-muted-soft: #ACB5B2;
   --colors-hairline: #CBD4D2;
   --colors-hairline-soft: #E5EAE9;
+  --colors-image-border: #DDE3E2;
   --colors-canvas: #FFFFFF;
   --colors-surface-soft: #F6F5F1;
   --colors-surface-band: #F4F6F5;
@@ -21,6 +22,7 @@
   --colors-on-primary: #FFFFFF;
   --colors-on-dark: #FFFFFF;
   --colors-on-dark-soft: #B7DBBF;
+  --colors-on-dark-tint: #E1F1E5;
   --colors-accent-green: #4AA660;
   --colors-accent-amber: #F8C166;
   --colors-success: #4AA660;
@@ -42,6 +44,9 @@
   --spacing-xxl: 48px;
   --spacing-section: 128px;
   --spacing-section-end: 160px;
+  --spacing-detail-end: 300px;
+  --spacing-detail-end-tablet: 200px;
+  --spacing-detail-end-mobile: 144px;
   --spacing-cta: 64px;
   --layout-content-max: 1120px;
   --layout-gutter-mobile: 16px;
@@ -55,6 +60,7 @@
   --layout-project-columns-desktop: 3;
   --layout-process-columns-desktop: 4;
   --layout-project-detail-content-max: 1200px;
+  --layout-project-detail-side: 320px;
   --layout-reading-content-max: 760px;
   --focus-ring: 0 0 0 3px rgba(37, 90, 70, 0.15);
 }

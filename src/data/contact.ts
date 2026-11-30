@@ -6,7 +6,7 @@
 
 export const contactContent = {
   ko: {
-    title: '고민 보내기',
+    title: '문의하기',
     emailLabel: '이메일로 문의하기',
     copy: '이메일 주소 복사',
     copying: '복사 중',

@@ -23,7 +23,7 @@ export default function Work({ language }: { language: Language }) {
   }
 
   return (
-    <section className="page">
+    <section className="page work-page">
       <h1 className="visually-hidden">{language === 'ko' ? '작업물' : 'Work'}</h1>
       <div className="work-toolbar">
         <div className="filter-chips" role="group" aria-label={text.filterLabel}>
@@ -33,8 +33,7 @@ export default function Work({ language }: { language: Language }) {
           </button>)}
         </div>
         <label className="sort-control">
-          <span>{text.sortLabel}</span>
-          <select value={sort} onChange={event => { select({ sort: event.target.value }); track('work_sorted', { sort: event.target.value, language }) }}>
+          <select aria-label={text.sortLabel} value={sort} onChange={event => { select({ sort: event.target.value }); track('work_sorted', { sort: event.target.value, language }) }}>
             {workSorts.map(value => <option key={value} value={value}>{text.sorts[value]}</option>)}
           </select>
         </label>

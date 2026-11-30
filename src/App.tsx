@@ -14,7 +14,7 @@ import usePageScrollRestoration from './hooks/usePageScrollRestoration'
 export type Language = 'ko' | 'en'
 
 const menu = {
-  ko: { home: '홈', work: '작업물', about: '내소개', contact: '고민 보내기' },
+  ko: { home: '홈', work: '작업물', about: '디자이너', contact: '문의하기' },
   en: { home: 'Home', work: 'Work', about: 'About', contact: 'Contact' },
 }
 
@@ -70,9 +70,11 @@ export default function App() {
         <button ref={menuButton} className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="header-controls" onClick={() => setMenuOpen(!menuOpen)}>{language === 'ko' ? (menuOpen ? '메뉴 닫기' : '메뉴') : (menuOpen ? 'Close menu' : 'Menu')}</button>
         <div id="header-controls" className={`header-controls ${menuOpen ? 'is-open' : ''}`}>
         <nav onClick={() => setMenuOpen(false)} aria-label={language === 'ko' ? '주 메뉴' : 'Primary navigation'}>
+          <div className="nav-links">
           <NavLink to="/" end>{menu[language].home}</NavLink>
           <NavLink to="/work">{menu[language].work}</NavLink>
           <NavLink to="/about">{menu[language].about}</NavLink>
+          </div>
           {language === 'ko'
             ? <InquiryLink className="button nav-cta" language={language} location="header" label={menu.ko.contact} />
             : <NavLink className="button nav-cta" to="/contact">{menu.en.contact}</NavLink>}
@@ -95,10 +97,8 @@ export default function App() {
         </Routes>
       </main>
       <footer className="site-footer">
-        <div><strong>Jungmin Jo</strong><p>{text.footer.role}</p>{language === 'ko' && <p><a href={`mailto:${contactDetails.email}`} onClick={() => track('contact_clicked', { method: 'email', location: 'footer', language })}>{contactDetails.email}</a></p>}<p lang="en">© 2026 Jungmin Jo</p></div>
-        <div><Link to="/work">{menu[language].work}</Link>{language === 'ko'
-          ? <InquiryLink language={language} location="footer" label={menu.ko.contact} />
-          : <Link to="/contact">{menu.en.contact}</Link>}</div>
+        <p className="footer-brand"><strong>Jungmin Jo</strong><span>{text.footer.role}</span>{language === 'ko' && <a href={`mailto:${contactDetails.email}`} onClick={() => track('contact_clicked', { method: 'email', location: 'footer', language })}>{contactDetails.email}</a>}</p>
+        <p lang="en">© 2026 Jungmin Jo</p>
       </footer>
     </>
   )
