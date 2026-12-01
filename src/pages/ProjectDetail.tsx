@@ -4,6 +4,7 @@ import portfolio from '../data/portfolio.json'
 import { publishedProjects } from '../data/projects'
 import ProjectContent from '../components/ProjectContent'
 import CtaBand from '../components/CtaBand'
+import SiteLink from '../components/SiteLink'
 import useProjectMetadata from '../hooks/useProjectMetadata'
 import { durationMonths } from '../utils/project'
 
@@ -29,7 +30,10 @@ export default function ProjectDetail({ language }: { language: Language }) {
   return <article className="project-detail" lang={language}>
     <div className="project-layout">
     <header className="project-header">
-      <span className="tag" lang={language}>{portfolio.translations[language].work.types[project.kind as 'detail' | 'web' | 'app']}</span>
+      <div className="tag-row">
+        <span className="tag" lang={language}>{portfolio.translations[language].work.types[project.kind as 'detail' | 'web' | 'app']}</span>
+        <SiteLink url={project.siteUrl} title={project.title[language]} language={language} />
+      </div>
       <h1>{project.title[language]}</h1>
       {hasInformation && <>
         {detail.isTemporaryInformation && <p>{language === 'ko' ? '레이아웃 확인용 임시 데이터이며, 실제 작업 기간·팀·기여도·사용 도구가 아니에요.' : 'Temporary data for layout preview, not actual project dates, team, contributions, or tools.'}</p>}

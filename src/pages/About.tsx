@@ -1,10 +1,15 @@
 ﻿import { useEffect } from 'react'
 import type { Language } from '../App'
 import { aboutContent } from '../data/about'
+import { profile } from '../data/profile'
 import CtaBand from '../components/CtaBand'
+import InquiryLink from '../components/InquiryLink'
+import { contactDetails } from '../data/contact'
+import { track } from '../analytics'
 
 export default function About({ language }: { language: Language }) {
   const content = aboutContent[language]
+  const info = profile[language]
 
   useEffect(() => {
     const previousTitle = document.title
@@ -27,12 +32,34 @@ export default function About({ language }: { language: Language }) {
       <h1 className="visually-hidden">{language === 'ko' ? '디자이너' : 'About'}</h1>
       <section className="page section about-section" aria-labelledby="about-experience">
         <div className="section-head"><h2 id="about-experience">{content.headings[0]}</h2><p>{content.experience.summary}</p></div>
-        <div className="grid about-cards">{content.experience.careers.map(career => <div className="card" key={career.title}><h3>{career.title}</h3><p>{career.body}</p></div>)}
-        <div className="card">
-          <h3>{content.education.university}</h3>
-          <p>{content.education.department} · {content.education.lab}</p>
-          <p>{content.education.status}</p>
-        </div></div>
+        <div className="profile">
+          <div className="profile-row"><h3>{info.headings.intro}</h3><div><h4>{info.name}</h4><p>{info.intro}</p>
+            <ul className="profile-contact">
+              <li><InquiryLink language={language} location="about" label={language === 'ko' ? '인스타그램 DM' : 'Instagram DM'} /></li>
+              <li>{language === 'ko' ? '이메일' : 'Email'}: <a href={`mailto:${contactDetails.email}`} onClick={() => track('contact_clicked', { method: 'email', location: 'about', language })}>{contactDetails.email}</a></li>
+            </ul>
+          </div></div>
+          <div className="profile-row"><h3>{info.headings.career}</h3>
+            <ol className="profile-list">{info.career.map(job => <li key={`${job.org}${job.period}`}>
+              <h4>{job.title}</h4>
+              <p className="profile-meta">{job.org} · {job.period}{job.location ? ` · ${job.location}` : ''}</p>
+              {job.groups.map((group, i) => <div key={i}>
+                {group.heading && <h5>{group.heading}</h5>}
+                <ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul>
+              </div>)}
+            </li>)}</ol>
+          </div>
+          {(['education', 'certificates', 'publications', 'languages'] as const).map(key => <div className="profile-row" key={key}><h3>{info.headings[key]}</h3>
+            <ul className="profile-list">{info[key].map(entry => <li key={entry.title}>
+              <h4>{entry.title}</h4>
+              <p className="profile-meta">{entry.detail}{entry.period ? ` · ${entry.period}` : ''}</p>
+              {entry.notes?.map(note => <p key={note}>{note}</p>)}
+            </li>)}</ul>
+          </div>)}
+          {(['services', 'skills'] as const).map(key => <div className="profile-row" key={key}><h3>{info.headings[key]}</h3>
+            <ul className="profile-tags">{info[key].map(item => <li className="tag" key={item}>{item}</li>)}</ul>
+          </div>)}
+        </div>
         {!!content.resumes?.length && <ul className="about-support">{content.resumes.map(resume => <li key={resume.url}><a href={resume.url} download>{resume.label}</a></li>)}</ul>}
       </section>
 

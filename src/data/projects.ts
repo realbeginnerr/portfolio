@@ -152,7 +152,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
     tools: ['VSCode', 'Codex', 'Claude Code', 'Figma'],
     description: { ko: '탄단지(탄수화물·단백질·지방) 균형을 맞추기 위해 레시피를 기록하는 웹사이트예요.\n\n인스타그램과 유튜브를 보며 요리할 때 불편한 점이 많아서, 요리할 때 편하게 볼 수 있는 웹사이트를 만들었어요.', en: 'A website for recording recipes with a balance of carbohydrates, protein, and fat.\n\nCooking while following Instagram and YouTube was inconvenient, so I built a website that is easy to read while cooking.' },
     contentBlocks: [
-      { id: 'image-01', order: 2, type: 'image', imageUrl: '/images/projects/recipe-website/01.jpg', originalWidth: 1617, originalHeight: 2236,
+      { id: 'image-01', order: 2, type: 'image', imageUrl: '/images/projects/recipe-website/01.jpg', originalWidth: 1617, originalHeight: 1539,
         altText: { ko: '레시피 목록 화면. 분류 필터와 사진, 별점, 탄단지와 열량이 보이는 레시피 카드', en: 'Recipe list with category filters and cards showing photo, rating, macros, and calories' } },
       { id: 'image-02', order: 3, type: 'image', imageUrl: '/images/projects/recipe-website/02.jpg', originalWidth: 1617, originalHeight: 2083,
         altText: { ko: '피자 레시피 상세 화면. 재료별 양과 탄단지 표, 인분 계산, 만드는 법', en: 'Pizza recipe detail with an ingredient and macro table, serving calculator, and method' } },
@@ -167,14 +167,15 @@ export const projectDetails: Record<string, ProjectDetailData> = {
     contentBlocks: [
       { id: 'image-01', order: 2, type: 'image', imageUrl: '/images/projects/counseling-website/01.jpg', originalWidth: 1617, originalHeight: 1210,
         altText: { ko: '감정 선택 화면. 지금 느끼는 감정 단어를 고르고 맞춤 문장을 만나는 버튼', en: 'Emotion picker: choose words for how you feel and open matching sentences' } },
-      { id: 'image-02', order: 3, type: 'image', imageUrl: '/images/projects/counseling-website/02.jpg', originalWidth: 1617, originalHeight: 12308,
-        altText: { ko: '불안 감정을 골랐을 때의 문장 카드 목록 전체 화면', en: 'Full list of sentence cards shown after choosing anxiety' } },
+      { id: 'image-02', order: 3, type: 'image', imageUrl: '/images/projects/counseling-website/02.jpg', originalWidth: 1617, originalHeight: 6068,
+        altText: { ko: '무기력 감정을 골랐을 때의 문장 카드 목록 전체 화면', en: 'Full list of sentence cards shown after choosing lethargy' } },
     ],
   },
 }
 export const projects = portfolio.projects.map(project => ({
   ...project,
   year: (project as { year?: string }).year,
+  siteUrl: (project as { siteUrl?: string }).siteUrl,
   slug: project.id,
   category: project.type === 'uxui' ? 'UX/UI' : 'UI Design',
   shortDescription: project.summary,

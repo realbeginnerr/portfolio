@@ -240,6 +240,7 @@
       "order": 2,
       "year": "2026",
       "cover": "/images/projects/learning-website/cover.jpg",
+      "siteUrl": "https://realbeginnerr.github.io/flashcards/",
       "title": {
         "ko": "웹사이트 디자인 - AI·디자인·마케팅·개발 학습",
         "en": "Website Design - AI, Design, Marketing & Dev Learning"
@@ -258,6 +259,7 @@
       "order": 3,
       "year": "2026",
       "cover": "/images/projects/recipe-website/cover.jpg",
+      "siteUrl": "https://realbeginnerr.github.io/recipes/",
       "title": {
         "ko": "웹사이트 디자인 - 레시피",
         "en": "Website Design - Recipes"
@@ -276,6 +278,7 @@
       "order": 4,
       "year": "2026",
       "cover": "/images/projects/counseling-website/cover.jpg",
+      "siteUrl": "https://realbeginnerr.github.io/feelings/",
       "title": {
         "ko": "웹사이트 디자인 - 심리상담",
         "en": "Website Design - Counseling"

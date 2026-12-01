@@ -154,6 +154,14 @@ img { max-width: 100%; height: auto; }
 .about-support { margin-top: var(--spacing-xl); }
 .project-card-link { display: block; color: var(--colors-ink); text-decoration: none; }
 .project-card-link p { color: var(--colors-body); }
+.project-card-link a:not(.site-link) { display: block; color: inherit; text-decoration: none; }
+/* Category chip with the website link icon beside it; the icon is chip-sized with a 40px click area. */
+.tag-row { display: flex; align-items: center; gap: var(--spacing-xs); margin-bottom: var(--spacing-md); }
+.tag-row .tag, .site-link { height: 28px; }
+.tag-row .tag { align-items: center; margin-bottom: 0; padding-block: 0; }
+.site-link { position: relative; display: inline-grid; place-items: center; width: 28px; border-radius: var(--rounded-full); background: var(--colors-surface-card); color: var(--colors-ink); }
+.site-link::after { content: ""; position: absolute; inset: -6px; }
+@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) { .site-link { transition: transform 0.2s ease; } .site-link:hover { transform: scale(1.05); } }
 /* Project detail: one column on narrow screens, a fixed side panel plus content from 1024px. */
 .project-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-xl); width: min(var(--layout-project-detail-content-max), calc(100% - var(--layout-gutter-mobile) * 2)); margin-inline: auto; padding-block: var(--spacing-xxl) var(--spacing-detail-end-mobile); }
 @media (min-width: 768px) { .project-layout { padding-bottom: var(--spacing-detail-end-tablet); } }
@@ -251,7 +259,7 @@ img.thumb { filter: brightness(0.97); }
 .progress-steps li::before { content: counter(flow); display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--rounded-full); background: var(--colors-primary); color: var(--colors-on-primary); }
 .progress-steps li + li::after { content: ""; position: absolute; left: 19px; bottom: 100%; width: 2px; height: var(--spacing-lg); background: var(--colors-primary); }
 @media (min-width: 1024px) {
-  .progress-steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; }
+  .progress-steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 184px); justify-content: center; width: 100%; }
   .progress-steps li { flex-direction: column; gap: var(--spacing-sm); padding-inline: var(--spacing-xxs); text-align: center; }
   .progress-steps li + li { margin-top: 0; }
   .progress-steps li + li::after { left: calc(-50% + 20px); right: calc(50% + 20px); top: 19px; bottom: auto; width: auto; height: 2px; }
@@ -308,3 +316,27 @@ nav a.nav-cta, nav a.nav-cta.active { color: var(--colors-on-primary); text-deco
 .hero .hero-content h1 .hero-strong { font-weight: 700; }
 /* The English middle line is longer, so phones need a smaller size to keep three lines. */
 @media (max-width: 767px) { :root:lang(en) .hero .hero-content h1 { font-size: min(var(--type-display-sm-font-size), 5.4vw); } }
+/* Designer page profile: section name on the left, entries on the right from 1024px, stacked below. */
+.profile-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-md); padding-block: var(--spacing-xl); border-top: 1px solid var(--colors-hairline-soft); }
+.profile-row h3, .profile-row p { margin: 0; }
+.profile-row h4 { margin: 0; color: var(--colors-ink); font-size: inherit; font-weight: 700; }
+.profile-row h5 { margin: var(--spacing-sm) 0 var(--spacing-xxs); color: var(--colors-ink); font-size: inherit; font-weight: 500; }
+.profile-list { display: flex; flex-direction: column; gap: var(--spacing-xl); margin: 0; padding: 0; list-style: none; }
+.profile-list > li { margin: 0; }
+.profile-list ul { margin: var(--spacing-xs) 0 0; padding-left: var(--spacing-md); }
+.profile-list h5 + ul { margin-top: 0; }
+.profile-meta { color: var(--colors-body); }
+.profile-tags { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); margin: 0; padding: 0; list-style: none; }
+.profile-tags .tag { margin: 0; }
+@media (min-width: 1024px) { .profile-row { grid-template-columns: 200px minmax(0, 1fr); gap: var(--spacing-xxl); } }
+/* The process sits 20px further below its description; the last step, the delivery, stands out. */
+.about-page .progress-steps { padding-top: 20px; }
+.progress-steps li:last-child { color: var(--colors-primary); font-weight: 700; }
+.progress-steps li:last-child::before { position: relative; z-index: 1; box-shadow: 0 0 0 5px color-mix(in srgb, var(--colors-primary) 22%, transparent); }
+.profile-row h4 + p { margin-top: var(--spacing-xxs); }
+.profile-contact { margin: var(--spacing-sm) 0 0; padding: 0; list-style: none; }
+.profile-contact > li { margin: 0; }
+/* Tight lines; each link keeps a 40px click area without adding height. */
+.profile-contact > li + li { margin-top: var(--spacing-xs); }
+.profile-contact a { position: relative; }
+.profile-contact a::after { content: ""; position: absolute; inset: -8px 0; }
