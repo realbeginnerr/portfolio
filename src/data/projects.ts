@@ -24,6 +24,8 @@ export interface ProjectDetailData {
   teamMembers?: { role: Localized; count?: number }[]
   contributions?: { role: Localized; percentage: number }[]
   tools?: string[]
+  // Longer introduction for the detail side panel; the list card keeps the one-line summary.
+  description?: Localized
   contentBlocks: ContentBlock[]
   seo?: { title?: Localized; description?: Localized; image?: string }
 }
@@ -127,6 +129,47 @@ export const projectDetails: Record<string, ProjectDetailData> = {
       id: 'full', order: 1, type: 'image', imageUrl: '/images/projects/tower-heater-detail-page/full.jpg', originalWidth: 780, originalHeight: 10334,
       altText: { ko: '타워형 온풍기 상세페이지 전체 화면. 사용 장면, 리모컨, 크기와 무게, 색상, 사용 전 안내, 상세 사양 순서', en: 'Full tower heater product page: use scenes, remote, size and weight, colors, cautions, and specifications' },
     }],
+  },
+  'learning-website': {
+    endDate: '2026-11',
+    device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
+    teamMembers: [{ role: { ko: '기획&디자이너(본인)', en: 'Planner & designer (me)' }, count: 1 }],
+    tools: ['VSCode', 'Codex', 'Claude Code', 'Figma'],
+    description: { ko: 'AI 네이티브 시스템을 구축하는 방법을 안내하고, 관련 용어를 플래시카드로 학습하는 서비스예요.\n\n학생들에게 UX/UI 디자인을 가르치면서 엑셀로 만든 단어장을 사용했어요. 단어를 외우려면 모바일로 자주 들여다봐야 하는데 엑셀은 모바일에서 보기 불편해서 플래시카드 웹사이트를 만들었어요. 지금은 직접 만든 교재 내용도 이 웹사이트에 조금씩 옮기고 있어요.', en: 'A service that explains how to build an AI-native system and teaches related terms with flashcards.\n\nWhile teaching UX/UI design, I used a vocabulary list made in Excel. Memorizing terms means checking them often on a phone, and Excel is hard to read there, so I built a flashcard website. I am now gradually moving my own course material to it as well.' },
+    contentBlocks: [
+      { id: 'image-01', order: 2, type: 'image', imageUrl: '/images/projects/learning-website/01.jpg', originalWidth: 1617, originalHeight: 1491,
+        altText: { ko: 'AI 직원 만드는 방법 목록 화면. 마케터, 디자이너 등 역할별 안내 카드', en: 'List of guides for building AI staff, with cards for roles such as marketer and designer' } },
+      { id: 'image-02', order: 3, type: 'image', imageUrl: '/images/projects/learning-website/02.jpg', originalWidth: 1617, originalHeight: 15456,
+        altText: { ko: '웹·앱 UX/UI 디자이너 만들기 안내 전체 화면. 기획부터 검증까지 단계별 설명과 요청 문장 예시', en: 'Full guide to building a web and app UX/UI designer: step-by-step explanations from planning to validation with example prompts' } },
+      { id: 'image-03', order: 4, type: 'image', imageUrl: '/images/projects/learning-website/03.jpg', originalWidth: 1632, originalHeight: 957,
+        altText: { ko: '용어 플래시카드 학습 화면. 프로토타입 카드와 몰라요, 알아요 버튼', en: 'Flashcard study screen with a "Prototype" card and buttons for unknown and known' } },
+    ],
+  },
+  'recipe-website': {
+    endDate: '2026-10',
+    device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
+    teamMembers: [{ role: { ko: '기획&디자이너(본인)', en: 'Planner & designer (me)' }, count: 1 }],
+    tools: ['VSCode', 'Codex', 'Claude Code', 'Figma'],
+    description: { ko: '탄단지(탄수화물·단백질·지방) 균형을 맞추기 위해 레시피를 기록하는 웹사이트예요.\n\n인스타그램과 유튜브를 보며 요리할 때 불편한 점이 많아서, 요리할 때 편하게 볼 수 있는 웹사이트를 만들었어요.', en: 'A website for recording recipes with a balance of carbohydrates, protein, and fat.\n\nCooking while following Instagram and YouTube was inconvenient, so I built a website that is easy to read while cooking.' },
+    contentBlocks: [
+      { id: 'image-01', order: 2, type: 'image', imageUrl: '/images/projects/recipe-website/01.jpg', originalWidth: 1617, originalHeight: 2236,
+        altText: { ko: '레시피 목록 화면. 분류 필터와 사진, 별점, 탄단지와 열량이 보이는 레시피 카드', en: 'Recipe list with category filters and cards showing photo, rating, macros, and calories' } },
+      { id: 'image-02', order: 3, type: 'image', imageUrl: '/images/projects/recipe-website/02.jpg', originalWidth: 1617, originalHeight: 2083,
+        altText: { ko: '피자 레시피 상세 화면. 재료별 양과 탄단지 표, 인분 계산, 만드는 법', en: 'Pizza recipe detail with an ingredient and macro table, serving calculator, and method' } },
+    ],
+  },
+  'counseling-website': {
+    endDate: '2026-10',
+    device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
+    teamMembers: [{ role: { ko: '기획&디자이너(본인)', en: 'Planner & designer (me)' }, count: 1 }],
+    tools: ['VSCode', 'Codex', 'Claude Code', 'Figma'],
+    description: { ko: '책, 영화, SNS 영상 등에서 접하고 기록해 둔 도움이 되는 문장들을 상황에 맞게 분류한 서비스예요.\n\n평소에 와닿은 문장을 노션에 잘 기록해 두지만 정작 다시 보지는 않게 돼서, 좀 더 자주 들여다보려고 만들었어요. 주변 사람에게 힘이 되고 위로가 되는 이야기를 해주고 싶을 때도 활용할 수 있어요.\n\n상담 선생님 캐릭터 \'칠은영\' 콘셉트로 만들었어요.', en: 'A service that sorts helpful sentences collected from books, films, and social videos by situation.\n\nI kept saving sentences that moved me in Notion but rarely read them again, so I built this to revisit them more often. It also helps when I want to say something comforting to someone.\n\nIt is designed around a counselor character named \'Chil Eun-young\'.' },
+    contentBlocks: [
+      { id: 'image-01', order: 2, type: 'image', imageUrl: '/images/projects/counseling-website/01.jpg', originalWidth: 1617, originalHeight: 1210,
+        altText: { ko: '감정 선택 화면. 지금 느끼는 감정 단어를 고르고 맞춤 문장을 만나는 버튼', en: 'Emotion picker: choose words for how you feel and open matching sentences' } },
+      { id: 'image-02', order: 3, type: 'image', imageUrl: '/images/projects/counseling-website/02.jpg', originalWidth: 1617, originalHeight: 12308,
+        altText: { ko: '불안 감정을 골랐을 때의 문장 카드 목록 전체 화면', en: 'Full list of sentence cards shown after choosing anxiety' } },
+    ],
   },
 }
 export const projects = portfolio.projects.map(project => ({

@@ -129,7 +129,7 @@
       "kind": "app",
       "published": true,
       "featured": true,
-      "order": 2,
+      "order": 5,
       "year": "2026",
       "cover": "/images/projects/airbnb-experience-conversion/cover.jpg",
       "title": {
@@ -147,7 +147,7 @@
       "kind": "web",
       "published": true,
       "featured": false,
-      "order": 3,
+      "order": 6,
       "year": "2024",
       "cover": "/images/projects/marketing-agency-website/cover.jpg",
       "title": {
@@ -165,7 +165,7 @@
       "kind": "web",
       "published": true,
       "featured": true,
-      "order": 4,
+      "order": 7,
       "year": "2024",
       "cover": "/images/projects/used-car-website/cover.jpg",
       "title": {
@@ -183,7 +183,7 @@
       "kind": "detail",
       "published": true,
       "featured": true,
-      "order": 5,
+      "order": 8,
       "year": "2024",
       "cover": "/images/projects/soymilk-detail-page/cover.jpg",
       "title": {
@@ -201,7 +201,7 @@
       "kind": "web",
       "published": true,
       "featured": false,
-      "order": 6,
+      "order": 9,
       "year": "2024",
       "cover": "/images/projects/loan-consulting-website/cover.jpg",
       "title": {
@@ -219,7 +219,7 @@
       "kind": "web",
       "published": true,
       "featured": false,
-      "order": 7,
+      "order": 10,
       "year": "2024",
       "cover": "/images/projects/detective-office-website/cover.jpg",
       "title": {
@@ -229,6 +229,60 @@
       "summary": {
         "ko": "전문 분야, 선택 이유, 업무 절차, 상담 신청으로 구성한 탐정사무소 웹사이트 UI",
         "en": "A detective office UI covering specialties, reasons to choose, process, and consultation"
+      }
+    },
+    {
+      "id": "learning-website",
+      "type": "ui",
+      "kind": "web",
+      "published": true,
+      "featured": false,
+      "order": 2,
+      "year": "2026",
+      "cover": "/images/projects/learning-website/cover.jpg",
+      "title": {
+        "ko": "웹사이트 디자인 - AI·디자인·마케팅·개발 학습",
+        "en": "Website Design - AI, Design, Marketing & Dev Learning"
+      },
+      "summary": {
+        "ko": "AI 네이티브 시스템 구축 방법을 안내하고 관련 용어를 플래시카드로 학습하는 웹사이트",
+        "en": "A website that explains how to build an AI-native system and teaches related terms with flashcards"
+      }
+    },
+    {
+      "id": "recipe-website",
+      "type": "ui",
+      "kind": "web",
+      "published": true,
+      "featured": false,
+      "order": 3,
+      "year": "2026",
+      "cover": "/images/projects/recipe-website/cover.jpg",
+      "title": {
+        "ko": "웹사이트 디자인 - 레시피",
+        "en": "Website Design - Recipes"
+      },
+      "summary": {
+        "ko": "탄단지 균형을 맞추는 레시피를 기록하고 요리할 때 편하게 보는 웹사이트",
+        "en": "A website for recording macro-balanced recipes and reading them easily while cooking"
+      }
+    },
+    {
+      "id": "counseling-website",
+      "type": "ui",
+      "kind": "web",
+      "published": true,
+      "featured": false,
+      "order": 4,
+      "year": "2026",
+      "cover": "/images/projects/counseling-website/cover.jpg",
+      "title": {
+        "ko": "웹사이트 디자인 - 심리상담",
+        "en": "Website Design - Counseling"
+      },
+      "summary": {
+        "ko": "기록해 둔 힘이 되는 문장을 감정에 맞춰 다시 보는 웹사이트",
+        "en": "A website for revisiting saved encouraging sentences that match how you feel"
       }
     }
   ]

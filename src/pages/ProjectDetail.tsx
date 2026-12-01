@@ -30,7 +30,7 @@ export default function ProjectDetail({ language }: { language: Language }) {
     <div className="project-layout">
     <header className="project-header">
       <span className="tag" lang={language}>{portfolio.translations[language].work.types[project.kind as 'detail' | 'web' | 'app']}</span>
-      <h1>{project.title[language]}</h1><p className="lead">{project.shortDescription[language]}</p>
+      <h1>{project.title[language]}</h1>
       {hasInformation && <>
         {detail.isTemporaryInformation && <p>{language === 'ko' ? '레이아웃 확인용 임시 데이터이며, 실제 작업 기간·팀·기여도·사용 도구가 아니에요.' : 'Temporary data for layout preview, not actual project dates, team, contributions, or tools.'}</p>}
         <dl className="project-metadata">
@@ -41,6 +41,7 @@ export default function ProjectDetail({ language }: { language: Language }) {
           {!!detail.tools?.length && <div><dt>{text.tools}</dt><dd>{detail.tools.join(', ')}</dd></div>}
         </dl>
       </>}
+      <p className="lead">{detail.description?.[language] ?? project.shortDescription[language]}</p>
       {detail.contentBlocks.some(block => block.type !== 'text') && <p className="project-image-hint">{language === 'ko' ? '이미지를 누르면 크게 볼 수 있어요.' : 'Select an image to view it full size.'}</p>}
     </header>
     {!!detail.contentBlocks.length && <div className="project-content"><ProjectContent blocks={detail.contentBlocks} language={language} /></div>}
