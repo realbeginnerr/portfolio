@@ -11,9 +11,9 @@
         "servicesTitle": "제공 서비스",
         "servicesBody": "이 외에 필요한 작업이 있다면 알려주세요",
         "selectedTitle": "작업물",
-        "selectedBody": "상세페이지, 웹/앱 디자인, 사용성 개선 등",
+        "selectedBody": "상세페이지, 웹사이트/모바일앱 디자인, UXUI 개선 등",
         "ctaTitle": "어떤 도움이 필요하신지 편하게 알려주세요.",
-        "ctaBody": "상세페이지 디자인, 웹사이트, 앱 사용성 개선 등"
+        "ctaBody": "상세페이지 디자인, 웹사이트/모바일앱, UXUI 개선 등"
       },
       "footer": {
         "role": "전환율, 리텐션, 사용성 개선을 돕는 UX/UI 디자이너"
@@ -30,8 +30,8 @@
         "types": {
           "all": "전체",
           "detail": "상세페이지",
-          "web": "웹/앱",
-          "app": "사용성 개선"
+          "web": "웹사이트/모바일앱",
+          "app": "UXUI 개선"
         },
         "sorts": {
           "newest": "최신순",
@@ -54,9 +54,9 @@
         "servicesTitle": "Services",
         "servicesBody": "Need something else? Let me know",
         "selectedTitle": "Work",
-        "selectedBody": "Product pages, web and app design, usability improvements, and more",
+        "selectedBody": "Product pages, website and mobile app design, UX/UI improvement, and more",
         "ctaTitle": "Tell me what kind of help you need.",
-        "ctaBody": "Product page design, websites, app usability improvements, and more"
+        "ctaBody": "Product page design, websites and mobile apps, UX/UI improvement, and more"
       },
       "footer": {
         "role": "A UX/UI designer who improves conversion, retention, and usability."
@@ -73,8 +73,8 @@
         "types": {
           "all": "All",
           "detail": "Product pages",
-          "web": "Web & app",
-          "app": "Usability"
+          "web": "Websites & mobile apps",
+          "app": "UX/UI improvement"
         },
         "sorts": {
           "newest": "Newest",
@@ -99,8 +99,8 @@
       "image": "/images/services/website.jpg"
     },
     {
-      "ko": "사용성 개선",
-      "en": "Usability Improvement",
+      "ko": "UXUI 개선",
+      "en": "UX/UI Improvement",
       "image": "/images/services/mobile-app.jpg"
     }
   ],
@@ -133,8 +133,8 @@
       "year": "2026",
       "cover": "/images/projects/airbnb-experience-conversion/cover.jpg",
       "title": {
-        "ko": "모바일 앱 사용성 개선 - 에어비앤비",
-        "en": "Mobile App Usability Improvement - Airbnb"
+        "ko": "모바일 앱 UXUI 개선 - 에어비앤비",
+        "en": "Mobile App UX/UI Improvement - Airbnb"
       },
       "summary": {
         "ko": "체험 상품을 고를 때 내 여행 루트와의 거리를 지도에서 바로 확인하도록 돕는 개인 UX 작업",

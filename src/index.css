@@ -111,7 +111,10 @@ img.thumb { display: block; width: 100%; height: auto; padding: 0; object-fit: c
 .services .card h3 { margin: 0; padding: var(--spacing-md); background: var(--colors-canvas); }
 .cta-band { text-align: center; width: min(var(--layout-content-max), calc(100% - var(--layout-gutter-mobile) * 2)); margin-bottom: var(--spacing-section); padding: var(--spacing-cta) var(--gutter); border-radius: var(--rounded-lg); background: var(--colors-primary); color: var(--colors-on-primary); }
 .cta-band h2 { color: inherit; font-family: var(--type-display-sm-font-family); font-size: var(--type-display-sm-font-size); font-weight: var(--type-display-sm-font-weight); line-height: var(--type-display-sm-line-height); letter-spacing: var(--type-display-sm-letter-spacing); margin-bottom: var(--spacing-md); }
-.cta-band .button { margin-top: var(--spacing-md); }
+.cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-sm); margin-top: var(--spacing-md); }
+/* The pricing button is the secondary action on the green band, so it is outlined. */
+.button.on-primary-outline { border-color: var(--colors-on-primary); background: transparent; color: var(--colors-on-primary); }
+.cta-band :focus-visible { outline-color: var(--colors-on-primary); box-shadow: none; }
 .project-detail .project-navigation { display: none; }
 .site-footer { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--spacing-xs); padding: var(--spacing-cta) var(--gutter); background: var(--colors-surface-dark); color: var(--colors-on-dark-soft); }
 .site-footer, .site-footer p, .site-footer a { font-family: var(--type-body-sm-font-family); font-size: var(--type-body-sm-font-size); font-weight: var(--type-body-sm-font-weight); line-height: var(--type-body-sm-line-height); letter-spacing: var(--type-body-sm-letter-spacing); }
@@ -340,3 +343,28 @@ nav a.nav-cta, nav a.nav-cta.active { color: var(--colors-on-primary); text-deco
 .profile-contact > li + li { margin-top: var(--spacing-xs); }
 .profile-contact a { position: relative; }
 .profile-contact a::after { content: ""; position: absolute; inset: -8px 0; }
+/* Hero line height is the same in both languages: the Korean value (1.5 times the text size). */
+.hero .hero-content h1, .hero .hero-content .lead { line-height: 1.5; }
+/* Pricing: one section per service, then one card per option with "label, value" rows. */
+.price { display: flex; flex-direction: column; gap: var(--spacing-xxs); margin: 0 0 var(--spacing-md); }
+.price strong { color: var(--colors-ink); font-family: var(--type-title-lg-font-family); font-size: var(--type-title-lg-font-size); font-weight: 700; line-height: var(--type-title-lg-line-height); letter-spacing: var(--type-title-lg-letter-spacing); font-variant-numeric: tabular-nums; }
+.price span { font-family: var(--type-body-sm-font-family); font-size: var(--type-body-sm-font-size); line-height: var(--type-body-sm-line-height); }
+.price-tiers { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-md); }
+.price-tiers > article { min-width: 0; padding: var(--spacing-lg); border: 1px solid var(--colors-hairline-soft); border-radius: var(--rounded-lg); background: var(--colors-canvas); }
+.price-tiers article > h3 { margin: 0 0 var(--spacing-xs); color: var(--colors-ink); font-size: inherit; font-weight: 700; }
+.price-tiers dl { margin: 0; }
+.price-tiers dl > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--spacing-sm); padding-block: var(--spacing-xs); border-top: 1px solid var(--colors-hairline-soft); }
+.price-tiers dt { margin: 0; color: var(--colors-ink); font-weight: 500; }
+.price-tiers dd { margin: 0; }
+.price-related { display: flex; justify-content: center; margin-top: var(--spacing-xl); }
+.price-related .text-link { margin-top: 0; color: var(--colors-ink); }
+.price-notice { margin: var(--spacing-xl) 0 0; text-align: center; }
+@media (min-width: 768px) { .price-tiers.columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .price-tiers.columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* On white sections the cards take the light band color so they stand out from the page. */
+.price-service:not(.band) .price-tiers > article { border-color: transparent; background: var(--colors-surface-band); }
+.price-service:not(.band) .price-tiers dl > div { border-top-color: var(--colors-surface-sage); }
+/* The recommended option: a 2px primary frame (also on white sections) and a filled badge. */
+.price-service .price-tiers > article.recommended { border-color: var(--colors-primary); box-shadow: inset 0 0 0 1px var(--colors-primary); }
+.price-tiers article > h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xs); min-height: 28px; }
+.price-badge { display: inline-flex; align-items: center; height: 28px; padding: 0 var(--spacing-sm); border-radius: var(--rounded-pill); background: var(--colors-primary); color: var(--colors-on-primary); font-family: var(--type-caption-font-family); font-size: var(--type-caption-font-size); font-weight: var(--type-caption-font-weight); }

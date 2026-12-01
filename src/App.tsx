@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import Work from './pages/Work'
 import ProjectDetail from './pages/ProjectDetail'
 import About from './pages/About'
+import Pricing from './pages/Pricing'
 import Contact from './pages/Contact'
 import { track } from './analytics'
 import InquiryLink from './components/InquiryLink'
@@ -14,11 +15,11 @@ import usePageScrollRestoration from './hooks/usePageScrollRestoration'
 export type Language = 'ko' | 'en'
 
 const menu = {
-  ko: { home: '홈', work: '작업물', about: '디자이너', contact: '문의하기' },
-  en: { home: 'Home', work: 'Work', about: 'About', contact: 'Contact' },
+  ko: { home: '홈', work: '작업물', pricing: '비용안내', about: '디자이너', contact: '문의하기' },
+  en: { home: 'Home', work: 'Work', pricing: 'Pricing', about: 'About', contact: 'Contact' },
 }
 
-const pageNames: Record<string, string> = { '/': 'home', '/work': 'work', '/about': 'about', '/contact': 'contact' }
+const pageNames: Record<string, string> = { '/': 'home', '/work': 'work', '/pricing': 'pricing', '/about': 'about', '/contact': 'contact' }
 
 export default function App() {
   const [language, setLanguage] = useState<Language>(() => {
@@ -73,6 +74,7 @@ export default function App() {
           <div className="nav-links">
           <NavLink to="/" end>{menu[language].home}</NavLink>
           <NavLink to="/work">{menu[language].work}</NavLink>
+          <NavLink to="/pricing">{menu[language].pricing}</NavLink>
           <NavLink to="/about">{menu[language].about}</NavLink>
           </div>
           {language === 'ko'
@@ -91,6 +93,7 @@ export default function App() {
           <Route path="/" element={<Home language={language} />} />
           <Route path="/work" element={<Work language={language} />} />
           <Route path="/work/:slug" element={<ProjectDetail language={language} />} />
+          <Route path="/pricing" element={<Pricing language={language} />} />
           <Route path="/about" element={<About language={language} />} />
           <Route path="/contact" element={<div className="page"><Contact language={language} /></div>} />
           <Route path="*" element={<section className="page narrow"><p className="eyebrow">404</p><h1>{text.notFound.title}</h1><p className="lead">{text.notFound.body}</p><Link className="button" to="/work">{text.notFound.cta}</Link></section>} />
