@@ -356,7 +356,8 @@ nav a.nav-cta, nav a.nav-cta.active { color: var(--colors-on-primary); text-deco
 .price-tiers dl > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--spacing-sm); padding-block: var(--spacing-xs); border-top: 1px solid var(--colors-hairline-soft); }
 .price-tiers dt { margin: 0; color: var(--colors-ink); font-weight: 500; }
 .price-tiers dd { margin: 0; }
-.price-related { display: flex; justify-content: center; margin-top: var(--spacing-xl); }
+.price-related { display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--spacing-xl); margin-top: var(--spacing-xl); }
+.price-related button.text-link { padding: 0; border: 0; background: none; cursor: pointer; }
 .price-related .text-link { margin-top: 0; color: var(--colors-ink); }
 .price-notice { margin: var(--spacing-xl) 0 0; text-align: center; }
 @media (min-width: 768px) { .price-tiers.columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -368,3 +369,24 @@ nav a.nav-cta, nav a.nav-cta.active { color: var(--colors-on-primary); text-deco
 .price-service .price-tiers > article.recommended { border-color: var(--colors-primary); box-shadow: inset 0 0 0 1px var(--colors-primary); }
 .price-tiers article > h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xs); min-height: 28px; }
 .price-badge { display: inline-flex; align-items: center; height: 28px; padding: 0 var(--spacing-sm); border-radius: var(--rounded-pill); background: var(--colors-primary); color: var(--colors-on-primary); font-family: var(--type-caption-font-family); font-size: var(--type-caption-font-size); font-weight: var(--type-caption-font-weight); }
+/* Shared revision rules: two cards of sentences followed by example lists. */
+.price-policy .price-tiers p { margin: var(--spacing-xs) 0 0; }
+.price-examples { margin-top: var(--spacing-md); padding-top: var(--spacing-sm); border-top: 1px solid var(--colors-hairline-soft); }
+.price-service:not(.band) .price-examples { border-top-color: var(--colors-surface-sage); }
+.price-policy .price-tiers p.price-examples { margin-top: var(--spacing-md); }
+.price-examples h4 { margin: 0 0 var(--spacing-xs); color: var(--colors-ink); font-size: inherit; font-weight: 500; }
+.price-examples ul { margin: 0; padding-left: 20px; }
+/* Side-by-side cards share row tracks so the same item lines up; stacked cards keep their own heights.
+   Detail, web, and app sections have three cards (side by side from 1024px); the others have two (from 768px). */
+@media (min-width: 768px) {
+  .price-service:not(.price-policy) .price-tiers.columns-2 { row-gap: 0; }
+  .price-service:not(.price-policy) .price-tiers.columns-2 > article, .price-tiers.columns-2 dl { display: grid; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .price-tiers.columns-2 > article { grid-row: span calc(var(--rows) + 2); }
+  .price-tiers.columns-2 dl { grid-row: span var(--rows); }
+}
+@media (min-width: 1024px) {
+  .price-tiers.columns-3 { row-gap: 0; }
+  .price-tiers.columns-3 > article, .price-tiers.columns-3 dl { display: grid; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .price-tiers.columns-3 > article { grid-row: span calc(var(--rows) + 2); }
+  .price-tiers.columns-3 dl { grid-row: span var(--rows); }
+}

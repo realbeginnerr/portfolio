@@ -1,4 +1,4 @@
-export const workTypes = ['all', 'detail', 'web', 'app'] as const
+export const workTypes = ['all', 'detail', 'web', 'app', 'branding'] as const
 export const workSorts = ['newest', 'oldest'] as const
 export type WorkType = (typeof workTypes)[number]
 export type WorkSort = (typeof workSorts)[number]

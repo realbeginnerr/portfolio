@@ -31,7 +31,8 @@
           "all": "전체",
           "detail": "상세페이지",
           "web": "웹사이트/모바일앱",
-          "app": "UXUI 개선"
+          "app": "UXUI 개선",
+          "branding": "브랜딩"
         },
         "sorts": {
           "newest": "최신순",
@@ -74,7 +75,8 @@
           "all": "All",
           "detail": "Product pages",
           "web": "Websites & mobile apps",
-          "app": "UX/UI improvement"
+          "app": "UX/UI improvement",
+          "branding": "Branding"
         },
         "sorts": {
           "newest": "Newest",

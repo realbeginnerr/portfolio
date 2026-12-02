@@ -9,6 +9,8 @@ export interface ProjectImage {
   caption?: Localized
   srcSet?: string
   sizes?: string
+  // Language-specific file, e.g. an English version of a slide. Falls back to imageUrl.
+  localized?: Partial<Record<'ko' | 'en', { imageUrl: string; originalWidth: number; originalHeight: number }>>
 }
 export type TextPart = { type: 'text' | 'strong'; text: Localized } | { type: 'link'; text: Localized; href: string }
 export type TextBody = string | ({ type: 'paragraph'; parts: TextPart[] } | { type: 'list'; items: Localized[] })[]
@@ -39,34 +41,49 @@ export const projectDetails: Record<string, ProjectDetailData> = {
     contributions: [{ role: { ko: '리서치·기획·디자인', en: 'Research, planning, and design' }, percentage: 100 }],
     contentBlocks: [
       { id: 'slide-01', order: 1, type: 'image', imageUrl: '/images/projects/airbnb-experience-conversion/01.jpg', originalWidth: 1920, originalHeight: 1080,
+        localized: { en: { imageUrl: '/images/projects/airbnb-experience-conversion/en/01.jpg', originalWidth: 1920, originalHeight: 1080 } },
         altText: { ko: '한 장 요약. 작업물 정보와 개선 전후 지도 화면. 페인포인트는 체험 상품과 내 여행 루트의 적합성 판단 불편, 솔루션은 여행지와 체험 장소의 거리를 지도에 표시하기', en: 'One-page summary with project facts and before/after map screens. Pain point: hard to judge how an experience fits the travel route. Solution: show the distance on the map' } },
       { id: 'slide-02', order: 2, type: 'image', imageUrl: '/images/projects/airbnb-experience-conversion/02.jpg', originalWidth: 1920, originalHeight: 1080,
+        localized: { en: { imageUrl: '/images/projects/airbnb-experience-conversion/en/02.jpg', originalWidth: 1920, originalHeight: 1080 } },
         altText: { ko: '목차. 한 장 요약, 사용자 조사, 문제정의와 솔루션, 테스트와 결론', en: 'Contents: one-page summary, user research, problem definition and solution, test and conclusion' } },
       { id: 'slide-03', order: 3, type: 'image', imageUrl: '/images/projects/airbnb-experience-conversion/03.jpg', originalWidth: 1920, originalHeight: 1080,
+        localized: { en: { imageUrl: '/images/projects/airbnb-experience-conversion/en/03.jpg', originalWidth: 1920, originalHeight: 1080 } },
         altText: { ko: '한 장 요약. 체험 메뉴 소개와 개선 전후 비교. 구글맵을 오가야 하는 불편을 여행 루트를 지도에 표시해 해결', en: 'One-page summary: the experiences menu and a before and after comparison. Showing the travel route on the map removes switching to Google Maps' } },
       { id: 'slide-04', order: 4, type: 'image', imageUrl: '/images/projects/airbnb-experience-conversion/04.jpg', originalWidth: 1920, originalHeight: 1080,
+        localized: { en: { imageUrl: '/images/projects/airbnb-experience-conversion/en/04.jpg', originalWidth: 1920, originalHeight: 1080 } },
         altText: { ko: '사용자 조사. 이해관계자 지도에서 여행객을 핵심 타겟으로 설정', en: 'User research: stakeholder map with travelers chosen as the core target' } },
       { id: 'slide-05', order: 5, type: 'image', imageUrl: '/images/projects/airbnb-experience-conversion/05.jpg', originalWidth: 1920, originalHeight: 1080,
+        localized: { en: { imageUrl: '/images/projects/airbnb-experience-conversion/en/05.jpg', originalWidth: 1920, originalHeight: 1080 } },
         altText: { ko: '사용자 조사. 체험 메뉴를 둘러보고 예약 없이 이탈한 여행객 퍼소나 세 명과 페인포인트 세 가지. 이번 작업은 거리 파악 불편을 다룸', en: 'Three traveler personas who browsed experiences without booking, and three pain points. This project addresses judging distance' } },
       { id: 'slide-06', order: 6, type: 'image', imageUrl: '/images/projects/airbnb-experience-conversion/06.jpg', originalWidth: 1920, originalHeight: 1080,
+        localized: { en: { imageUrl: '/images/projects/airbnb-experience-conversion/en/06.jpg', originalWidth: 1920, originalHeight: 1080 } },
         altText: { ko: '사용자 조사. 여행 결정부터 체험 당일까지의 스토리보드와 체험상품 예약 고객여정지도의 페인포인트 세 가지', en: 'User research: storyboard from trip decision to the experience day, and three pain points on the booking customer journey map' } },
       { id: 'slide-07', order: 7, type: 'image', imageUrl: '/images/projects/airbnb-experience-conversion/07.jpg', originalWidth: 1920, originalHeight: 1080,
+        localized: { en: { imageUrl: '/images/projects/airbnb-experience-conversion/en/07.jpg', originalWidth: 1920, originalHeight: 1080 } },
         altText: { ko: '키파인딩과 인사이트. 구매 전 비교와 적합성 확인을 하며 필요한 정보가 다른 앱에 흩어져 있어, 적합성 확인이 편리해야 함', en: 'Key findings and insight: people compare and check fit using information spread across other apps, so checking fit should be easy' } },
       { id: 'slide-08', order: 8, type: 'image', imageUrl: '/images/projects/airbnb-experience-conversion/08.jpg', originalWidth: 1920, originalHeight: 1080,
+        localized: { en: { imageUrl: '/images/projects/airbnb-experience-conversion/en/08.jpg', originalWidth: 1920, originalHeight: 1080 } },
         altText: { ko: '문제정의와 솔루션. 상세페이지 지도에 여행지 위치와 이동시간을 표시하는 아이디어와 시나리오, 단점과 보완 방법', en: 'Problem definition and solution: showing my places and travel time on the detail page map, with scenarios, drawbacks, and remedies' } },
       { id: 'slide-09', order: 9, type: 'image', imageUrl: '/images/projects/airbnb-experience-conversion/09.jpg', originalWidth: 1920, originalHeight: 1080,
+        localized: { en: { imageUrl: '/images/projects/airbnb-experience-conversion/en/09.jpg', originalWidth: 1920, originalHeight: 1080 } },
         altText: { ko: '솔루션 테스트 계획. 현재 디자인과 개선안을 모두 사용해 보고 쉬운 정도를 설문하는 방법과 사용 흐름도', en: 'Test plan: participants use both current and improved designs and rate ease, with a user flow chart' } },
       { id: 'slide-10', order: 10, type: 'image', imageUrl: '/images/projects/airbnb-experience-conversion/10.jpg', originalWidth: 1920, originalHeight: 1080,
+        localized: { en: { imageUrl: '/images/projects/airbnb-experience-conversion/en/10.jpg', originalWidth: 1920, originalHeight: 1080 } },
         altText: { ko: '솔루션 화면. 체험 상품 목록에서 상세페이지로 이동해 지도에서 내 여행 루트와 이동시간 확인', en: 'Solution screens: from the experience list to a detail map showing my route and travel time' } },
       { id: 'slide-11', order: 11, type: 'image', imageUrl: '/images/projects/airbnb-experience-conversion/11.jpg', originalWidth: 1920, originalHeight: 1080,
+        localized: { en: { imageUrl: '/images/projects/airbnb-experience-conversion/en/11.jpg', originalWidth: 1920, originalHeight: 1080 } },
         altText: { ko: '솔루션 화면. 여행 루트 목록 바텀시트, 자유 형식 입력, 일정 붙여넣기', en: 'Solution screens: route list bottom sheet, free-form input, and pasted itinerary' } },
       { id: 'slide-12', order: 12, type: 'image', imageUrl: '/images/projects/airbnb-experience-conversion/12.jpg', originalWidth: 1920, originalHeight: 1080,
+        localized: { en: { imageUrl: '/images/projects/airbnb-experience-conversion/en/12.jpg', originalWidth: 1920, originalHeight: 1080 } },
         altText: { ko: '솔루션 화면. 일정 분석 중 안내, 날짜별로 정리된 여행 루트, 등록 완료', en: 'Solution screens: analysis in progress, route organized by day, and registration complete' } },
       { id: 'slide-13', order: 13, type: 'image', imageUrl: '/images/projects/airbnb-experience-conversion/13.jpg', originalWidth: 1920, originalHeight: 1080,
+        localized: { en: { imageUrl: '/images/projects/airbnb-experience-conversion/en/13.jpg', originalWidth: 1920, originalHeight: 1080 } },
         altText: { ko: '솔루션 화면. 새 루트가 반영된 상세페이지, 지도 전체화면, 여행 메뉴에 저장된 루트', en: 'Solution screens: updated detail page, full-screen map, and saved routes in the Trips menu' } },
       { id: 'slide-14', order: 14, type: 'image', imageUrl: '/images/projects/airbnb-experience-conversion/14.jpg', originalWidth: 1920, originalHeight: 1080,
+        localized: { en: { imageUrl: '/images/projects/airbnb-experience-conversion/en/14.jpg', originalWidth: 1920, originalHeight: 1080 } },
         altText: { ko: '테스트 결과. 쉬운 정도 7점 만점 평균이 현재 3.17점, 개선안 6.67점. 참여자 10명, 변동계수는 23.8%와 7.7%. 개선안 채택', en: 'Test result: average ease out of 7 was 3.17 for the current design and 6.67 for the improved one (10 participants, variation 23.8% and 7.7%). Improved design adopted' } },
       { id: 'slide-15', order: 15, type: 'image', imageUrl: '/images/projects/airbnb-experience-conversion/15.jpg', originalWidth: 1920, originalHeight: 1080,
+        localized: { en: { imageUrl: '/images/projects/airbnb-experience-conversion/en/15.jpg', originalWidth: 1920, originalHeight: 1080 } },
         altText: { ko: '마무리 화면. 상품 탐색은 하지만 결제하지 않는 사용자를 위한 구매 전환 UX 개선. 리서치, 기획, 디자인 단독 수행', en: 'Closing slide: conversion UX for users who browse but do not pay. Research, planning, and design done solo' } },
     ],
   },

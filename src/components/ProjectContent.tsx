@@ -3,6 +3,9 @@ import type { Language } from '../App'
 import type { ContentBlock, ProjectImage } from '../data/projects'
 import { assetUrl, safeHref } from '../utils/project'
 
+// Use the language's own file when one exists (e.g. English slides), keeping alt text and captions.
+const localize = (image: ProjectImage, language: Language): ProjectImage => ({ ...image, ...image.localized?.[language] })
+
 const viewerText = {
   ko: { title: '이미지 크게 보기', previous: '이전', next: '다음', close: '닫기', original: '원본 새 탭' },
   en: { title: 'Image viewer', previous: 'Previous', next: 'Next', close: 'Close', original: 'Open original' },
@@ -12,7 +15,7 @@ const viewerText = {
 function Viewer({ images, index, language, onMove, onClose }: { images: ProjectImage[]; index: number; language: Language; onMove: (index: number) => void; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const text = viewerText[language]
-  const image = images[index]
+  const image = localize(images[index], language)
   const alt = image.altText[language] ?? ''
   // Slides that are wide enough fit the screen; long pages keep a readable width and scroll.
   const fits = image.originalWidth > 0 && image.originalHeight <= image.originalWidth * 1.2
@@ -48,8 +51,9 @@ function Viewer({ images, index, language, onMove, onClose }: { images: ProjectI
   </dialog>
 }
 
-function Image({ image, language, eager, onOpen }: { image: ProjectImage; language: Language; eager: boolean; onOpen: () => void }) {
+function Image({ image: source, language, eager, onOpen }: { image: ProjectImage; language: Language; eager: boolean; onOpen: () => void }) {
   const [failed, setFailed] = useState(false)
+  const image = localize(source, language)
   const alt = image.altText[language]
   if (!image.decorative && !alt) return null
   if (failed) return <p role="status">{language === 'ko' ? '이미지를 불러오지 못했어요.' : 'Unable to load this image.'} {alt}</p>
@@ -79,9 +83,9 @@ export default function ProjectContent({ blocks, language }: { blocks: ContentBl
   return <div className="project-blocks">
     {open !== null && images[open] && <Viewer images={images} index={open} language={language} onMove={setOpen} onClose={() => setOpen(null)} />}
     {sorted.map((block, index) => {
-    if (block.type === 'image') return <Image key={`${block.id}:${block.imageUrl}`} image={block} language={language} eager={index === 0} onOpen={openImage(block)} />
+    if (block.type === 'image') return <Image key={`${block.id}:${localize(block, language).imageUrl}`} image={block} language={language} eager={index === 0} onOpen={openImage(block)} />
     if (block.type === 'imageGroup') return <div key={block.id} className="project-image-group" style={{ gridTemplateColumns: `repeat(${Math.max(1, Math.floor(block.columns ?? 2))}, minmax(0, 1fr))` }}>
-      {block.images.map((image, imageIndex) => <Image key={`${block.id}:${imageIndex}:${image.imageUrl}`} image={image} language={language} eager={index === 0} onOpen={openImage(image)} />)}
+      {block.images.map((image, imageIndex) => <Image key={`${block.id}:${imageIndex}:${localize(image, language).imageUrl}`} image={image} language={language} eager={index === 0} onOpen={openImage(image)} />)}
     </div>
     const body = block.body[language]
     if (!body && !block.heading?.[language]) return null
