@@ -68,7 +68,9 @@ export default function App() {
         {language === 'ko'
           ? <InquiryLink className="button nav-cta header-cta" language={language} location="header" label={menu.ko.contact} />
           : <Link className="button nav-cta header-cta" to="/contact" onClick={() => setMenuOpen(false)}>{menu.en.contact}</Link>}
-        <button ref={menuButton} className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="header-controls" onClick={() => setMenuOpen(!menuOpen)}>{language === 'ko' ? (menuOpen ? '메뉴 닫기' : '메뉴') : (menuOpen ? 'Close menu' : 'Menu')}</button>
+        <button ref={menuButton} className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="header-controls" aria-label={language === 'ko' ? (menuOpen ? '메뉴 닫기' : '메뉴 열기') : (menuOpen ? 'Close menu' : 'Open menu')}
+          onClick={() => setMenuOpen(!menuOpen)}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            {menuOpen ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 5h14M3 10h14M3 15h14" />}</svg></button>
         <div id="header-controls" className={`header-controls ${menuOpen ? 'is-open' : ''}`}>
         <nav onClick={() => setMenuOpen(false)} aria-label={language === 'ko' ? '주 메뉴' : 'Primary navigation'}>
           <div className="nav-links">

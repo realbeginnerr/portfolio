@@ -129,7 +129,7 @@ img { max-width: 100%; height: auto; }
 @media (min-width: 768px) { :root { --gutter: var(--layout-gutter-tablet); } }
 @media (min-width: 1024px) { :root { --gutter: var(--layout-gutter-desktop); } .grid.projects { grid-template-columns: repeat(var(--layout-project-columns-desktop), minmax(0, 1fr)); } }
 @media (max-width: 767px) {
-  .menu-toggle { display: inline-flex; align-items: center; }
+  .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 40px; padding: 0; }
   .header-controls { display: none; position: absolute; top: 64px; left: 0; right: 0; padding: var(--spacing-lg) var(--gutter); border-bottom: 1px solid var(--colors-hairline); background: var(--colors-canvas); align-items: stretch; flex-direction: column; }
   .header-controls.is-open { display: flex; }
   .header-controls nav, .header-controls .nav-links { flex-direction: column; align-items: stretch; gap: var(--spacing-xs); }
@@ -331,7 +331,7 @@ nav a.nav-cta, nav a.nav-cta.active { color: var(--colors-on-primary); text-deco
 .profile-meta { color: var(--colors-body); }
 .profile-tags { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); margin: 0; padding: 0; list-style: none; }
 .profile-tags .tag { margin: 0; }
-@media (min-width: 1024px) { .profile-row { grid-template-columns: 200px minmax(0, 1fr); gap: var(--spacing-xxl); } }
+@media (min-width: 1024px) { .profile-row { grid-template-columns: 120px minmax(0, 1fr); gap: var(--spacing-xxl); } }
 /* The process sits 20px further below its description; the last step, the delivery, stands out. */
 .about-page .progress-steps { padding-top: 20px; }
 .progress-steps li:last-child { color: var(--colors-primary); font-weight: 700; }

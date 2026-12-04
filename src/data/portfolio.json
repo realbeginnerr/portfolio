@@ -29,10 +29,10 @@
         "sortLabel": "정렬",
         "types": {
           "all": "전체",
-          "detail": "상세페이지",
-          "web": "웹사이트/모바일앱",
+          "detail": "상세페이지 디자인",
+          "web": "웹/앱 디자인",
           "app": "UXUI 개선",
-          "branding": "브랜딩"
+          "branding": "브랜딩 디자인"
         },
         "sorts": {
           "newest": "최신순",
@@ -73,10 +73,10 @@
         "sortLabel": "Sort",
         "types": {
           "all": "All",
-          "detail": "Product pages",
-          "web": "Websites & mobile apps",
+          "detail": "Product page design",
+          "web": "Web & app design",
           "app": "UX/UI improvement",
-          "branding": "Branding"
+          "branding": "Branding design"
         },
         "sorts": {
           "newest": "Newest",
@@ -117,8 +117,8 @@
       "year": "2026",
       "cover": "/images/projects/tower-heater-detail-page/cover.jpg",
       "title": {
-        "ko": "상세페이지 디자인 - 온풍기",
-        "en": "Detail Page Design - Tower Heater"
+        "ko": "온풍기",
+        "en": "Tower Heater"
       },
       "summary": {
         "ko": "사용 장면, 리모컨, 크기, 색상, 주의사항을 차례로 보여주는 가전 상세페이지",
@@ -135,8 +135,8 @@
       "year": "2026",
       "cover": "/images/projects/airbnb-experience-conversion/cover.jpg",
       "title": {
-        "ko": "모바일 앱 UXUI 개선 - 에어비앤비",
-        "en": "Mobile App UX/UI Improvement - Airbnb"
+        "ko": "에어비앤비",
+        "en": "Airbnb"
       },
       "summary": {
         "ko": "체험 상품을 고를 때 내 여행 루트와의 거리를 지도에서 바로 확인하도록 돕는 개인 UX 작업",
@@ -153,8 +153,8 @@
       "year": "2024",
       "cover": "/images/projects/marketing-agency-website/cover.jpg",
       "title": {
-        "ko": "웹사이트 디자인 - 마케팅 회사",
-        "en": "Website Design - Marketing Agency"
+        "ko": "마케팅 회사",
+        "en": "Marketing Agency"
       },
       "summary": {
         "ko": "서비스 소개부터 진행 절차, 문의까지 이어지는 마케팅 대행사 웹사이트 UI",
@@ -171,8 +171,8 @@
       "year": "2024",
       "cover": "/images/projects/used-car-website/cover.jpg",
       "title": {
-        "ko": "웹사이트 디자인 - 중고차",
-        "en": "Website Design - Used Cars"
+        "ko": "중고차",
+        "en": "Used Cars"
       },
       "summary": {
         "ko": "차량 검색, 인기 순위, 지역별 매물로 구성한 중고차 거래 웹사이트 UI",
@@ -189,8 +189,8 @@
       "year": "2024",
       "cover": "/images/projects/soymilk-detail-page/cover.jpg",
       "title": {
-        "ko": "상세페이지 디자인 - 두유",
-        "en": "Detail Page Design - Soy Milk"
+        "ko": "두유",
+        "en": "Soy Milk"
       },
       "summary": {
         "ko": "구매 고민에서 제품 특징, 맛 종류, 상품 정보로 이어지는 식품 상세페이지",
@@ -207,8 +207,8 @@
       "year": "2024",
       "cover": "/images/projects/loan-consulting-website/cover.jpg",
       "title": {
-        "ko": "웹사이트 디자인 - 금융 서비스",
-        "en": "Website Design - Financial Service"
+        "ko": "금융 서비스",
+        "en": "Financial Service"
       },
       "summary": {
         "ko": "대출 조건과 고지 내용을 표로 정리하고 상담 신청으로 연결하는 웹사이트 UI",
@@ -225,8 +225,8 @@
       "year": "2024",
       "cover": "/images/projects/detective-office-website/cover.jpg",
       "title": {
-        "ko": "웹사이트 디자인 - 탐정사무소",
-        "en": "Website Design - Detective Office"
+        "ko": "탐정사무소",
+        "en": "Detective Office"
       },
       "summary": {
         "ko": "전문 분야, 선택 이유, 업무 절차, 상담 신청으로 구성한 탐정사무소 웹사이트 UI",
@@ -244,8 +244,8 @@
       "cover": "/images/projects/learning-website/cover.jpg",
       "siteUrl": "https://realbeginnerr.github.io/flashcards/",
       "title": {
-        "ko": "웹사이트 디자인 - AI·디자인·마케팅·개발 학습",
-        "en": "Website Design - AI, Design, Marketing & Dev Learning"
+        "ko": "AI·디자인·마케팅·개발 학습",
+        "en": "AI, Design, Marketing & Dev Learning"
       },
       "summary": {
         "ko": "AI 네이티브 시스템 구축 방법을 안내하고 관련 용어를 플래시카드로 학습하는 웹사이트",
@@ -263,8 +263,8 @@
       "cover": "/images/projects/recipe-website/cover.jpg",
       "siteUrl": "https://realbeginnerr.github.io/recipes/",
       "title": {
-        "ko": "웹사이트 디자인 - 레시피",
-        "en": "Website Design - Recipes"
+        "ko": "레시피",
+        "en": "Recipes"
       },
       "summary": {
         "ko": "탄단지 균형을 맞추는 레시피를 기록하고 요리할 때 편하게 보는 웹사이트",
@@ -282,8 +282,8 @@
       "cover": "/images/projects/counseling-website/cover.jpg",
       "siteUrl": "https://realbeginnerr.github.io/feelings/",
       "title": {
-        "ko": "웹사이트 디자인 - 심리상담",
-        "en": "Website Design - Counseling"
+        "ko": "심리상담",
+        "en": "Counseling"
       },
       "summary": {
         "ko": "기록해 둔 힘이 되는 문장을 감정에 맞춰 다시 보는 웹사이트",
