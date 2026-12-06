@@ -28,7 +28,7 @@ export default function ProjectCard({ project, language, location, eager = false
       </Link>
       <div className="card">
         <div className="tag-row">
-          <span className="tag">{portfolio.translations[language].work.types[project.kind as 'detail' | 'web' | 'app']}</span>
+          <span className="tag">{portfolio.translations[language].work.types[project.kind as 'detail' | 'web' | 'app' | 'branding']}</span>
           <SiteLink url={project.siteUrl} title={project.title[language]} language={language} />
         </div>
         <Link {...detailLink} aria-label={`${project.title[language]}: ${portfolio.translations[language].work.detail}`}>

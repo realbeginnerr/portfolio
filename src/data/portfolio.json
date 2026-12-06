@@ -198,6 +198,23 @@
       }
     },
     {
+      "id": "beauty-of-joseon-brand-analysis",
+      "type": "ui",
+      "kind": "branding",
+      "published": true,
+      "featured": false,
+      "order": -1,
+      "year": "2026",
+      "title": {
+        "ko": "브랜드 성공요인 분석 케이스스터디 - 조선미녀",
+        "en": "Brand Success Factor Analysis Case Study - Beauty of Joseon"
+      },
+      "summary": {
+        "ko": "조선미녀의 글로벌 성공 요인을 제품 전략, 감정 경험 설계, 매출 성장으로 분석한 브랜드 사례",
+        "en": "A brand case study analyzing the global success of Beauty of Joseon through product strategy, emotional experience design, and sales growth"
+      }
+    },
+    {
       "id": "moisturizing-cream-detail-page",
       "type": "ui",
       "kind": "detail",

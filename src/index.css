@@ -200,6 +200,13 @@ img { max-width: 100%; height: auto; }
 .project-text h2 { margin-bottom: var(--spacing-lg); }
 .project-text p { white-space: pre-line; }
 .project-text p:last-child { margin-bottom: 0; }
+.project-text ul { margin-top: 0; }
+.project-table { overflow-x: auto; margin-bottom: var(--spacing-lg); }
+.project-table table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.project-table th, .project-table td { padding: var(--spacing-sm) var(--spacing-md); border-bottom: 1px solid var(--colors-hairline); text-align: left; vertical-align: top; }
+.project-table thead th { background: var(--colors-surface-soft); color: var(--colors-ink); font-weight: 700; white-space: nowrap; }
+.project-table tbody th { color: var(--colors-ink); font-weight: 500; white-space: nowrap; }
+.project-table .num { text-align: right; }
 .project-navigation { display: flex; flex-wrap: wrap; gap: var(--spacing-lg); align-items: center; justify-content: space-between; border-top: 1px solid var(--colors-hairline-soft); padding-block: var(--spacing-xl); margin-bottom: var(--spacing-section); }
 .project-navigation > a { min-width: 0; max-width: 100%; }
 /* Work filter and sort: both controls share a 40px row height. */

@@ -93,6 +93,11 @@ export default function ProjectContent({ blocks, language }: { blocks: ContentBl
       {block.heading?.[language] && <h2>{block.heading[language]}</h2>}
       {typeof body === 'string' ? body.split(/\n\s*\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>) : body?.map((item, i) => item.type === 'list'
         ? <ul key={i}>{item.items.map((value, j) => value[language] ? <li key={j}>{value[language]}</li> : null)}</ul>
+        : item.type === 'table'
+        ? <div className="project-table" key={i}><table>
+          <thead><tr>{item.head.map((cell, j) => <th key={j} scope="col" className={item.alignRight?.includes(j) ? 'num' : undefined}>{cell[language]}</th>)}</tr></thead>
+          <tbody>{item.rows.map((row, j) => <tr key={j}>{row.map((cell, k) => k === 0 ? <th key={k} scope="row">{cell[language]}</th> : <td key={k} className={item.alignRight?.includes(k) ? 'num' : undefined}>{cell[language]}</td>)}</tr>)}</tbody>
+        </table></div>
         : <p key={i}>{item.parts.map((part, j) => {
           const value = part.text[language]
           if (!value) return null

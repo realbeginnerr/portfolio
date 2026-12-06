@@ -31,7 +31,7 @@ export default function ProjectDetail({ language }: { language: Language }) {
     <div className="project-layout">
     <header className="project-header">
       <div className="tag-row">
-        <span className="tag" lang={language}>{portfolio.translations[language].work.types[project.kind as 'detail' | 'web' | 'app']}</span>
+        <span className="tag" lang={language}>{portfolio.translations[language].work.types[project.kind as 'detail' | 'web' | 'app' | 'branding']}</span>
         <SiteLink url={project.siteUrl} title={project.title[language]} language={language} />
       </div>
       <h1>{project.title[language]}</h1>
@@ -39,7 +39,7 @@ export default function ProjectDetail({ language }: { language: Language }) {
         {detail.isTemporaryInformation && <p>{language === 'ko' ? '레이아웃 확인용 임시 데이터이며, 실제 작업 기간·팀·기여도·사용 도구가 아니에요.' : 'Temporary data for layout preview, not actual project dates, team, contributions, or tools.'}</p>}
         <dl className="project-metadata">
           {detail.device?.[language] && <div><dt>{text.device}</dt><dd>{detail.device[language]}</dd></div>}
-          {!!team.length && <div><dt>{text.team}</dt><dd><ul>{team.map((item, i) => <li key={i}>{item.role[language]}{item.count ? ` × ${item.count}` : ''}</li>)}</ul></dd></div>}
+          {!!team.length && <div><dt>{detail.teamLabel?.[language] ?? text.team}</dt><dd><ul>{team.map((item, i) => <li key={i}>{item.role[language]}{item.count ? ` × ${item.count}` : ''}</li>)}</ul></dd></div>}
           {detail.endDate && <div><dt>{text.duration}</dt><dd>{!detail.startDate || detail.startDate === detail.endDate ? detail.endDate.replace('-', '.') : months ? `${detail.startDate.replace('-', '.')} ~ ${detail.endDate.replace('-', '.')} (${months}${language === 'ko' ? '' : ' '}${text.months})` : text.invalid}</dd></div>}
           {detail.endDate && detail.workTime?.[language] && <div><dt>{text.workTime}</dt><dd>{detail.workTime[language]}</dd></div>}
           {!!contributions.length && <div><dt>{text.contribution}</dt><dd><ul>{contributions.map((item, i) => <li key={i}>{item.role[language]} — {item.percentage}%</li>)}</ul></dd></div>}
