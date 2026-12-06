@@ -23,6 +23,8 @@ export interface ProjectDetailData {
   startDate?: string
   endDate?: string
   device?: Localized
+  // Shown under the duration, e.g. how much faster the work was with Skills.
+  workTime?: Localized
   teamMembers?: { role: Localized; count?: number }[]
   contributions?: { role: Localized; percentage: number }[]
   tools?: string[]
@@ -139,6 +141,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
   },
   'moisturizing-cream-detail-page': {
     endDate: '2026-12',
+    workTime: { ko: 'Skill 사용 후 작업 시간 평균 80% 단축됨', en: 'Working time cut by 80% on average after using Skills' },
     device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
     teamMembers: [{ role: { ko: '개인 작업', en: 'Solo project' } }],
     tools: ['Figma', 'Claude Code'],
@@ -149,6 +152,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
   },
   'tower-heater-detail-page': {
     endDate: '2026-11',
+    workTime: { ko: 'Skill 사용 후 작업 시간 평균 80% 단축됨', en: 'Working time cut by 80% on average after using Skills' },
     device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
     teamMembers: [{ role: { ko: '개인 작업', en: 'Solo project' } }],
     tools: ['Figma', 'Claude Code (Skills · Harness)'],

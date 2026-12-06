@@ -9,8 +9,8 @@ import useProjectMetadata from '../hooks/useProjectMetadata'
 import { durationMonths } from '../utils/project'
 
 const labels = {
-  ko: { information: '작업물 정보', device: '기기', duration: '작업 기간', team: '팀원 구성', contribution: '나의 기여도', tools: '사용한 툴', months: '개월', invalid: '작업 기간 정보를 확인 중이에요.', previous: '이전 작업물', work: '작업물 목록', next: '다음 작업물', navigation: '작업물 탐색', missing: '작업물을 찾을 수 없어요.', cta: '작업을 함께하고 싶으신가요?', body: '새로운 작업과 협업 제안을 기다려요.', contact: '문의하기' },
-  en: { information: 'Project Information', device: 'Device', duration: 'Duration', team: 'Team', contribution: 'My Contribution', tools: 'Tools', months: 'months', invalid: 'Project dates are being reviewed.', previous: 'Previous Project', work: 'Back to Work', next: 'Next Project', navigation: 'Project navigation', missing: 'Project not found.', cta: 'Have a project in mind?', body: "I'm open to new projects and collaborations.", contact: 'Get in touch' },
+  ko: { information: '작업물 정보', device: '기기', duration: '작업 기간', workTime: '작업 시간', team: '팀원 구성', contribution: '나의 기여도', tools: '사용한 툴', months: '개월', invalid: '작업 기간 정보를 확인 중이에요.', previous: '이전 작업물', work: '작업물 목록', next: '다음 작업물', navigation: '작업물 탐색', missing: '작업물을 찾을 수 없어요.', cta: '작업을 함께하고 싶으신가요?', body: '새로운 작업과 협업 제안을 기다려요.', contact: '문의하기' },
+  en: { information: 'Project Information', device: 'Device', duration: 'Duration', workTime: 'Work time', team: 'Team', contribution: 'My Contribution', tools: 'Tools', months: 'months', invalid: 'Project dates are being reviewed.', previous: 'Previous Project', work: 'Back to Work', next: 'Next Project', navigation: 'Project navigation', missing: 'Project not found.', cta: 'Have a project in mind?', body: "I'm open to new projects and collaborations.", contact: 'Get in touch' },
 }
 
 export default function ProjectDetail({ language }: { language: Language }) {
@@ -41,6 +41,7 @@ export default function ProjectDetail({ language }: { language: Language }) {
           {detail.device?.[language] && <div><dt>{text.device}</dt><dd>{detail.device[language]}</dd></div>}
           {!!team.length && <div><dt>{text.team}</dt><dd><ul>{team.map((item, i) => <li key={i}>{item.role[language]}{item.count ? ` × ${item.count}` : ''}</li>)}</ul></dd></div>}
           {detail.endDate && <div><dt>{text.duration}</dt><dd>{!detail.startDate || detail.startDate === detail.endDate ? detail.endDate.replace('-', '.') : months ? `${detail.startDate.replace('-', '.')} ~ ${detail.endDate.replace('-', '.')} (${months}${language === 'ko' ? '' : ' '}${text.months})` : text.invalid}</dd></div>}
+          {detail.endDate && detail.workTime?.[language] && <div><dt>{text.workTime}</dt><dd>{detail.workTime[language]}</dd></div>}
           {!!contributions.length && <div><dt>{text.contribution}</dt><dd><ul>{contributions.map((item, i) => <li key={i}>{item.role[language]} — {item.percentage}%</li>)}</ul></dd></div>}
           {!!detail.tools?.length && <div><dt>{text.tools}</dt><dd>{detail.tools.join(', ')}</dd></div>}
         </dl>
