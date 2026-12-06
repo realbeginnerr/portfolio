@@ -137,6 +137,16 @@ export const projectDetails: Record<string, ProjectDetailData> = {
       altText: { ko: '두유 상품 상세페이지 전체 화면. 고민 제기, 제품 특징, 비교, 후기, 네 가지 맛과 상품 정보 순서', en: 'Full soy milk product page: concerns, features, comparison, reviews, four flavors, and product information' },
     }],
   },
+  'moisturizing-cream-detail-page': {
+    endDate: '2026-12',
+    device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
+    teamMembers: [{ role: { ko: '개인 작업', en: 'Solo project' } }],
+    tools: ['Figma', 'Claude Code'],
+    contentBlocks: [{
+      id: 'full', order: 1, type: 'image', imageUrl: '/images/projects/moisturizing-cream-detail-page/full.jpg', originalWidth: 780, originalHeight: 11725,
+      altText: { ko: '수분크림 상품 상세페이지 전체 화면. 속당김 고민, 히알루론산 성분, 사용감, 사용법, 샘플 신청 안내, 구성과 가격, 자주 묻는 질문, 제품 정보 순서', en: 'Full moisturizing cream product page: dry-skin concern, hyaluronic acid, texture, how to use, sample request, set and price, FAQ, and product information' },
+    }],
+  },
   'tower-heater-detail-page': {
     endDate: '2026-11',
     device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },

@@ -43,7 +43,7 @@ export default function Work({ language }: { language: Language }) {
         <>
         <h2 className="visually-hidden">{text.listHeading}</h2>
         <div className="grid projects">
-          {projects.map(project => <ProjectCard key={project.id} project={project} language={language} location="work" />)}
+          {projects.map((project, index) => <ProjectCard key={project.id} project={project} language={language} location="work" eager={index < 3} />)}
         </div>
         </>
       ) : (

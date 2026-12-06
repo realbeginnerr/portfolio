@@ -9,7 +9,7 @@ import { assetUrl } from '../utils/project'
 
 export type Project = (typeof projects)[number]
 
-export default function ProjectCard({ project, language, location }: { project: Project; language: Language; location: 'home' | 'work' }) {
+export default function ProjectCard({ project, language, location, eager = false }: { project: Project; language: Language; location: 'home' | 'work'; eager?: boolean }) {
   const [failed, setFailed] = useState(false)
   // The image and the text each link to the detail page, so the website icon beside the chip is not nested in a link.
   const detailLink = {
@@ -21,7 +21,7 @@ export default function ProjectCard({ project, language, location }: { project: 
     <article className="card media project-card-link">
       <Link {...detailLink} tabIndex={-1} aria-hidden="true">
         {project.cover && !failed
-          ? <img className="thumb" src={assetUrl(project.cover)} alt="" width={960} height={600} loading="lazy" onError={() => setFailed(true)} />
+          ? <img className="thumb" src={assetUrl(project.cover)} alt="" width={960} height={600} loading={eager ? 'eager' : 'lazy'} onError={() => setFailed(true)} />
           : <div className="thumb">{failed
               ? (language === 'ko' ? '이미지를 불러오지 못했어요.' : 'Unable to load this image.')
               : (language === 'ko' ? '작업물 이미지 준비 중' : 'Project image coming soon')}</div>}

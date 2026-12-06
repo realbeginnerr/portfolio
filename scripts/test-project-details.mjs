@@ -43,7 +43,7 @@ try {
   assert(html.includes('/portfolio/images/b.webp'));
   const { default: Detail } = await import('../.project-check-page.mjs');
   const render = (slug, language = 'ko') => renderToStaticMarkup(React.createElement(MemoryRouter, { initialEntries: [`/work/${slug}`] }, React.createElement(Routes, null, React.createElement(Route, { path: '/work/:slug', element: React.createElement(Detail, { language }) }))));
-  assert(!render('tower-heater-detail-page').includes('이전 작업물:'));
+  assert(!render('moisturizing-cream-detail-page').includes('이전 작업물:'));
   assert(!render('detective-office-website').includes('다음 작업물:'));
   assert(render('marketing-agency-website', 'en').includes('Previous Project:'));
   assert(render('missing').includes('404'));

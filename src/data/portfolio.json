@@ -198,6 +198,24 @@
       }
     },
     {
+      "id": "moisturizing-cream-detail-page",
+      "type": "ui",
+      "kind": "detail",
+      "published": true,
+      "featured": false,
+      "order": 0,
+      "year": "2026",
+      "cover": "/images/projects/moisturizing-cream-detail-page/cover.jpg",
+      "title": {
+        "ko": "수분크림",
+        "en": "Moisturizing Cream"
+      },
+      "summary": {
+        "ko": "수분크림 판매 상세페이지 디자인. 샘플 작업",
+        "en": "A product page design for a moisturizing cream. Sample project"
+      }
+    },
+    {
       "id": "loan-consulting-website",
       "type": "ui",
       "kind": "web",
