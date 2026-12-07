@@ -3,8 +3,24 @@
     "ko": {
       "home": {
         "eyebrow": "UX/UI Designer",
-        "title": "디자인 비용을 쓰셨다면,\n그 비용이 매출로 돌아와야 합니다.\n그걸 목표로 디자인합니다.",
-        "lead": "상세페이지, 웹사이트, 앱에서 고객이 떠나는 지점을 찾고 개선해서 구매로 이어지게 합니다.",
+        "slides": [
+          {
+            "title": "어디까지 진행됐는지, 늘 먼저 알려드립니다",
+            "lead": "진행 상황은 정해진 주기로 \"먼저\" 공유드립니다"
+          },
+          {
+            "title": "\"이게 아닌데\"가 나오기 전에 방향부터 맞춥니다",
+            "lead": "디자인 완성본만 보여드리지 않습니다. 초반에 방향 확인 및 중간 확인을 거쳐 방향을 맞춥니다."
+          },
+          {
+            "title": "디자인은 \"수단\"입니다.\n\"진짜 목표\"는 당신 사업의 성공입니다.",
+            "lead": "대표님의 가족을 제외하고, 대표님의 사업 성공을 진심으로 바라는 파트너는 우리입니다."
+          }
+        ],
+        "slidesLabel": "소개 문구 슬라이드",
+        "slidePrev": "이전 슬라이드",
+        "slideNext": "다음 슬라이드",
+        "slideGo": "슬라이드 {n} 보기",
         "more": "더보기",
         "viewWork": "작업물 보기",
         "contact": "문의하기",
@@ -47,8 +63,24 @@
     "en": {
       "home": {
         "eyebrow": "UX/UI Designer",
-        "title": "If you've paid for design,\nit should pay you back in sales.\nThat's what I design for.",
-        "lead": "I find where customers drop off on product pages, websites, and apps, and fix those points to turn visits into purchases.",
+        "slides": [
+          {
+            "title": "I always tell you where things stand, first",
+            "lead": "I share progress on a set schedule, and I reach out \"first.\""
+          },
+          {
+            "title": "We align on direction before \"this isn't what I wanted\" happens",
+            "lead": "I don't only show you the finished design. I check direction early on and again midway, so we stay aligned."
+          },
+          {
+            "title": "Design is a \"means.\"\nThe \"real goal\" is your business's success.",
+            "lead": "Besides your family, I am the partner who sincerely hopes your business succeeds."
+          }
+        ],
+        "slidesLabel": "Introduction slides",
+        "slidePrev": "Previous slide",
+        "slideNext": "Next slide",
+        "slideGo": "Go to slide {n}",
         "more": "See more",
         "viewWork": "View work",
         "contact": "Get in touch",
@@ -205,6 +237,7 @@
       "featured": false,
       "order": -1,
       "year": "2026",
+      "cover": "/images/projects/beauty-of-joseon-brand-analysis/cover.jpg",
       "title": {
         "ko": "브랜드 성공요인 분석 케이스스터디 - 조선미녀",
         "en": "Brand Success Factor Analysis Case Study - Beauty of Joseon"

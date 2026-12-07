@@ -2,6 +2,9 @@
 // 모든 행에 값을 적는다. 해당하지 않는 항목은 '해당 없음'이다(2026-12-01 대표님).
 import type { Language } from '../App'
 
+// 비용안내 메뉴와 문의 영역의 "비용안내" 버튼은 숨김(2026-12-07 대표님 지시). 다시 보이게 하려면 true로 바꾼다. 페이지 주소(#/pricing)는 그대로 열린다.
+export const SHOW_PRICING_NAV = false
+
 type Text = Record<Language, string>
 export type Price = { amount: Text; vat: Text }
 export type Row = { label: Text; value: Text }

@@ -6,6 +6,7 @@ import CtaBand from '../components/CtaBand'
 import InquiryLink from '../components/InquiryLink'
 import { contactDetails } from '../data/contact'
 import { track } from '../analytics'
+import { assetUrl } from '../utils/project'
 
 export default function About({ language }: { language: Language }) {
   const content = aboutContent[language]
@@ -32,6 +33,7 @@ export default function About({ language }: { language: Language }) {
       <h1 className="visually-hidden">{language === 'ko' ? '디자이너' : 'About'}</h1>
       <section className="page section about-section" aria-labelledby="about-experience">
         <div className="section-head"><h2 id="about-experience">{content.headings[0]}</h2><p>{content.experience.summary}</p></div>
+        <img className="about-photo" src={assetUrl('/images/about/seminar.jpg')} width={1600} height={1200} alt={language === 'ko' ? '공유 오피스 공간에서 열린 세미나에서 발표하는 모습' : 'Presenting at a seminar held in a shared office space'} />
         <div className="profile">
           <div className="profile-row"><h3>{info.headings.intro}</h3><div><h4>{info.name}</h4><p>{info.intro}</p>
             <ul className="profile-contact">

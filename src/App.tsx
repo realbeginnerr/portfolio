@@ -5,6 +5,7 @@ import Work from './pages/Work'
 import ProjectDetail from './pages/ProjectDetail'
 import About from './pages/About'
 import Pricing from './pages/Pricing'
+import { SHOW_PRICING_NAV } from './data/pricing'
 import Contact from './pages/Contact'
 import { track } from './analytics'
 import InquiryLink from './components/InquiryLink'
@@ -76,7 +77,7 @@ export default function App() {
           <div className="nav-links">
           <NavLink to="/" end>{menu[language].home}</NavLink>
           <NavLink to="/work">{menu[language].work}</NavLink>
-          <NavLink to="/pricing">{menu[language].pricing}</NavLink>
+          {SHOW_PRICING_NAV && <NavLink to="/pricing">{menu[language].pricing}</NavLink>}
           <NavLink to="/about">{menu[language].about}</NavLink>
           </div>
           {language === 'ko'

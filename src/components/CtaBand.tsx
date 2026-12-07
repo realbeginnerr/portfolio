@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Language } from '../App'
 import { track } from '../analytics'
-import { pricingText } from '../data/pricing'
+import { SHOW_PRICING_NAV, pricingText } from '../data/pricing'
 import portfolio from '../data/portfolio.json'
 import InquiryLink from './InquiryLink'
 
@@ -13,7 +13,7 @@ export default function CtaBand({ language, location }: { language: Language; lo
       <h2>{home.ctaTitle}</h2>
       <p>{home.ctaBody}</p>
       <div className="cta-actions">
-        {location !== 'pricing' && <Link className="button on-primary-outline" to="/pricing" onClick={() => track('pricing_clicked', { location, language })}>{pricingText[language].menu}</Link>}
+        {SHOW_PRICING_NAV && location !== 'pricing' && <Link className="button on-primary-outline" to="/pricing" onClick={() => track('pricing_clicked', { location, language })}>{pricingText[language].menu}</Link>}
         <InquiryLink className="button secondary" language={language} location={location} label={home.contact} />
       </div>
     </section>

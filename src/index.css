@@ -324,9 +324,13 @@ nav a.nav-cta, nav a.nav-cta.active { color: var(--colors-on-primary); text-deco
 .hero .hero-content h1 { font-family: "Paperlogy", var(--type-display-lg-font-family); font-weight: 300; color: var(--colors-on-dark-tint); }
 /* The middle sentence carries the message, so it is bold; the lines around it are light. */
 .hero .hero-content h1 .hero-strong { font-weight: 700; }
+.hero .hero-content h1 .hero-strong { display: block; text-wrap: balance; }
 /* The English middle line is longer, so phones need a smaller size to keep three lines. */
 @media (max-width: 767px) { :root:lang(en) .hero .hero-content h1 { font-size: min(var(--type-display-sm-font-size), 5.4vw); } }
 /* Designer page profile: section name on the left, entries on the right from 1024px, stacked below. */
+/* About photo: full width edge to edge on phones, about half the content width (centered) on larger screens. */
+.about-photo { display: block; width: calc(100% + var(--layout-gutter-mobile) * 2); max-width: none; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin: 0 calc(var(--layout-gutter-mobile) * -1) var(--spacing-xl); }
+@media (min-width: 768px) { .about-photo { width: 100%; max-width: 560px; margin: 0 auto var(--spacing-xl); border-radius: var(--rounded-lg); } }
 .profile-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-md); padding-block: var(--spacing-xl); border-top: 1px solid var(--colors-hairline-soft); }
 .profile-row h3, .profile-row p { margin: 0; }
 .profile-row h4 { margin: 0; color: var(--colors-ink); font-size: inherit; font-weight: 700; }
@@ -352,6 +356,17 @@ nav a.nav-cta, nav a.nav-cta.active { color: var(--colors-on-primary); text-deco
 .profile-contact a::after { content: ""; position: absolute; inset: -8px 0; }
 /* Hero line height is the same in both languages: the Korean value (1.5 times the text size). */
 .hero .hero-content h1, .hero .hero-content .lead { line-height: 1.5; }
+/* Hero slider: native horizontal scroll-snap (swipe, trackpad, keyboard arrows) + arrows and dots. The track is as tall as its tallest slide, so nothing jumps. */
+.hero-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.hero-track::-webkit-scrollbar { display: none; }
+.hero-slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.hero-controls { display: flex; align-items: center; justify-content: center; gap: var(--spacing-md); margin-top: var(--spacing-lg); }
+.hero-dots { display: flex; gap: 4px; }
+.hero-dot, .hero-arrow { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--colors-on-dark); cursor: pointer; font-size: 28px; line-height: 1; }
+.hero-dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--colors-on-dark-soft); background: transparent; }
+.hero-dot[aria-current="true"]::before { background: var(--colors-on-dark); border-color: var(--colors-on-dark); }
+.hero-arrow:disabled { opacity: 0.35; cursor: default; }
+@media (prefers-reduced-motion: no-preference) { .hero-track { scroll-behavior: smooth; } }
 /* Pricing: one section per service, then one card per option with "label, value" rows. */
 .price { display: flex; flex-direction: column; gap: var(--spacing-xxs); margin: 0 0 var(--spacing-md); }
 .price strong { color: var(--colors-ink); font-family: var(--type-title-lg-font-family); font-size: var(--type-title-lg-font-size); font-weight: 700; line-height: var(--type-title-lg-line-height); letter-spacing: var(--type-title-lg-letter-spacing); font-variant-numeric: tabular-nums; }
