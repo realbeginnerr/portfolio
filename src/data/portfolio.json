@@ -5,15 +5,15 @@
         "eyebrow": "UX/UI Designer",
         "slides": [
           {
-            "title": "어디까지 진행됐는지, 늘 먼저 알려드립니다",
-            "lead": "진행 상황은 정해진 주기로 \"먼저\" 공유드립니다"
-          },
-          {
             "title": "\"이게 아닌데..\"가 나오지 않도록, 방향부터 맞춥니다",
             "lead": "디자인 완성본만 보여드리지 않습니다. 초반에 방향 확인 및 중간 확인을 거쳐 방향을 맞춥니다."
           },
           {
-            "title": "디자인은 \"수단\"입니다.\n\"진짜 목표\"는 당신의 사업성공입니다.",
+            "title": "일정 걱정하지 마세요. 어디까지 진행중인지 늘 먼저 알려드립니다",
+            "lead": "진행 상황은 정해진 주기로 \"먼저\" 공유드립니다"
+          },
+          {
+            "title": "우리의 공통 목표는 \"당신의 사업성공\"입니다.",
             "lead": "대표님의 가족을 제외하고, 대표님의 사업 성공을 진심으로 바라는 파트너는 우리입니다."
           }
         ],
@@ -65,15 +65,15 @@
         "eyebrow": "UX/UI Designer",
         "slides": [
           {
-            "title": "I always tell you where things stand, first",
-            "lead": "I share progress on a set schedule, and I reach out \"first.\""
-          },
-          {
             "title": "We align on direction first, so \"this isn't what I wanted..\" never happens",
             "lead": "I don't only show you the finished design. I check direction early on and again midway, so we stay aligned."
           },
           {
-            "title": "Design is a \"means.\"\nThe \"real goal\" is your business's success.",
+            "title": "Don't worry about the schedule. I always tell you where things stand, first",
+            "lead": "I share progress on a set schedule, and I reach out \"first.\""
+          },
+          {
+            "title": "Our shared goal is \"your business's success.\"",
             "lead": "Besides your family, I am the partner who sincerely hopes your business succeeds."
           }
         ],
@@ -235,7 +235,8 @@
       "kind": "branding",
       "published": true,
       "featured": false,
-      "order": -1,
+      "order": 999,
+      "pinLast": true,
       "year": "2026",
       "cover": "/images/projects/beauty-of-joseon-brand-analysis/cover.jpg",
       "title": {

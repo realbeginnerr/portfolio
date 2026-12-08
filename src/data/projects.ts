@@ -316,6 +316,7 @@ export const projects = portfolio.projects.map(project => ({
   ...project,
   year: (project as { year?: string }).year,
   siteUrl: (project as { siteUrl?: string }).siteUrl,
+  pinLast: (project as { pinLast?: boolean }).pinLast ?? false,
   slug: project.id,
   category: project.type === 'uxui' ? 'UX/UI' : 'UI Design',
   shortDescription: project.summary,
