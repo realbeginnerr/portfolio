@@ -13,7 +13,7 @@ function flat(name) {
 }
 let css = '/* Generated from design-system.md. Run node scripts/sync-design-tokens.mjs after token edits. */\n:root {\n';
 for (const name of ['colors', 'rounded', 'spacing', 'layout']) css += flat(name) + '\n';
-css += '  --focus-ring: 0 0 0 3px rgba(37, 90, 70, 0.15);\n}\n';
+css += '  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--colors-primary) 15%, transparent);\n}\n';
 for (const [name, lang] of [['typography', 'en'], ['typography-kr', 'ko']]) {
   const roles = {};
   for (const [, role, block] of section(name).matchAll(/^  ([\w-]+):\n([\s\S]*?)(?=^  [\w-]+:|$(?![\s\S]))/gm)) {

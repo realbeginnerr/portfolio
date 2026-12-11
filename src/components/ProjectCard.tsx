@@ -5,6 +5,7 @@ import { track } from '../analytics'
 import portfolio from '../data/portfolio.json'
 import type { projects } from '../data/projects'
 import SiteLink from './SiteLink'
+import StatusIcon from './StatusIcon'
 import { assetUrl } from '../utils/project'
 
 export type Project = (typeof projects)[number]
@@ -22,8 +23,8 @@ export default function ProjectCard({ project, language, location, eager = false
       <Link {...detailLink} tabIndex={-1} aria-hidden="true">
         {project.cover && !failed
           ? <img className="thumb" src={assetUrl(project.cover)} alt="" width={960} height={600} loading={eager ? 'eager' : 'lazy'} onError={() => setFailed(true)} />
-          : <div className="thumb">{failed
-              ? (language === 'ko' ? '이미지를 불러오지 못했어요.' : 'Unable to load this image.')
+          : <div className={failed ? 'thumb status-message is-error' : 'thumb'}>{failed
+              ? <><StatusIcon tone="error" />{language === 'ko' ? '이미지를 불러오지 못했어요.' : 'Unable to load this image.'}</>
               : (language === 'ko' ? '작업물 이미지 준비 중' : 'Project image coming soon')}</div>}
       </Link>
       <div className="card">

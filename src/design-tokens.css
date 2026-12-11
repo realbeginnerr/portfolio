@@ -7,7 +7,6 @@
   --colors-body: #596B64;
   --colors-body-strong: #364B43;
   --colors-muted: #899591;
-  --colors-muted-soft: #ACB5B2;
   --colors-hairline: #CBD4D2;
   --colors-hairline-soft: #E5EAE9;
   --colors-image-border: #DDE3E2;
@@ -18,13 +17,10 @@
   --colors-surface-sage: #DEE3E1;
   --colors-surface-dark: #0D1F19;
   --colors-surface-dark-elevated: #132D23;
-  --colors-surface-dark-soft: #10261D;
   --colors-on-primary: #FFFFFF;
   --colors-on-dark: #FFFFFF;
   --colors-on-dark-soft: #B7DBBF;
   --colors-on-dark-tint: #E1F1E5;
-  --colors-accent-green: #4AA660;
-  --colors-accent-amber: #F8C166;
   --colors-success: #4AA660;
   --colors-warning: #F8C166;
   --colors-error: #EC4E20;
@@ -62,7 +58,7 @@
   --layout-project-detail-content-max: 1200px;
   --layout-project-detail-side: 320px;
   --layout-reading-content-max: 760px;
-  --focus-ring: 0 0 0 3px rgba(37, 90, 70, 0.15);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--colors-primary) 15%, transparent);
 }
 
 :root:lang(en), [lang="en"] {

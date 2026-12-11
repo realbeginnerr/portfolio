@@ -2,6 +2,7 @@
 import type { Language } from '../App'
 import type { ContentBlock, ProjectImage } from '../data/projects'
 import { assetUrl, safeHref } from '../utils/project'
+import StatusIcon from './StatusIcon'
 
 // Use the language's own file when one exists (e.g. English slides), keeping alt text and captions.
 const localize = (image: ProjectImage, language: Language): ProjectImage => ({ ...image, ...image.localized?.[language] })
@@ -56,7 +57,7 @@ function Image({ image: source, language, eager, onOpen }: { image: ProjectImage
   const image = localize(source, language)
   const alt = image.altText[language]
   if (!image.decorative && !alt) return null
-  if (failed) return <p role="status">{language === 'ko' ? '이미지를 불러오지 못했어요.' : 'Unable to load this image.'} {alt}</p>
+  if (failed) return <p className="status-message is-error" role="status"><StatusIcon tone="error" /><span>{language === 'ko' ? '이미지를 불러오지 못했어요.' : 'Unable to load this image.'} {alt}</span></p>
   const dimensions = image.originalWidth > 0 && image.originalHeight > 0
   return <figure className="project-image">
     <a href={assetUrl(image.imageUrl)} target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"

@@ -151,6 +151,17 @@ img { max-width: 100%; height: auto; }
 }
 .contact-link { margin-top: 0; margin-right: var(--spacing-sm); }
 .contact-status { margin-top: var(--spacing-sm); }
+/* Status messages: icon + 4px bar carry the state colour, the text stays ink (success/error are below 4.5:1 as text). */
+.status-message { display: flex; align-items: flex-start; gap: var(--spacing-xs); color: var(--colors-ink); }
+p.status-message { padding: var(--spacing-xs) var(--spacing-sm); border-left: 4px solid var(--colors-hairline); }
+p.status-message.is-success { border-left-color: var(--colors-success); }
+p.status-message.is-error { border-left-color: var(--colors-error); }
+.contact-status.status-message { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; }
+.status-icon { flex: none; width: 20px; height: 20px; margin-top: 2px; stroke: var(--colors-canvas); }
+.status-icon.is-success { color: var(--colors-success); }
+.status-icon.is-error { color: var(--colors-error); }
+.thumb.status-message { align-items: center; flex-direction: column; text-align: center; color: var(--colors-body-strong); }
+.thumb.status-message .status-icon { margin-top: 0; }
 .contact-status:empty { margin: 0; }
 .about-cards .card { padding: var(--card-padding); border: 0; border-radius: var(--rounded-lg); background: var(--colors-surface-sage); }
 .about-cards .card > p:last-child { margin-bottom: 0; }

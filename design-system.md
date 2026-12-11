@@ -73,7 +73,7 @@
 
 ## 5. 컬러·타이포그래피·언어
 
-- 색상값은 YAML `colors`를 단일 기준으로 사용한다. `primary`는 주요 CTA와 선택 상태에 제한적으로 사용한다.
+- 색상값은 YAML `colors`를 단일 기준으로 사용한다. `primary`는 주요 CTA와 선택 상태에 제한적으로 사용한다. 각 색의 역할·사용 규칙·글자 대비는 이 장 끝의 「컬러 역할표」를 따른다.
 - 한글과 영문은 독립된 타이포그래피 체계다. `ko`는 `typography-kr`, `en`은 `typography`에서 동일 역할의 토큰 전체를 선택한다. 글꼴만 교체하지 않고 크기·굵기·행간·자간을 함께 교체한다.
 - 디스플레이 제목은 두 언어 모두 Pretendard(굵기 400), 한국어 본문/메뉴는 Pretendard, 영어 본문/메뉴는 StyreneB → Inter 폴백을 사용한다. 웹폰트 로딩을 확인한다. StyreneB는 사용권과 파일이 준비되지 않으면 Inter를 사용한다.
 - 텍스트 최소 크기는 14px이다. 작은 화면에서는 글자를 더 줄이기보다 줄바꿈·여백·배치를 조정한다.
@@ -83,6 +83,69 @@
 - Home 히어로 제목 글꼴만 `Paperlogy`를 쓴다. 둘째 줄은 Bold(700), 위아래 줄은 Light(300)다. 제목 색은 `on-dark-tint`(#E1F1E5, 설명글 색보다 흰색에 가까움)다(승인 예외, 2026-11-30 대표님, SIL OFL 1.1, 파일은 `public/fonts`). 다른 글자는 그대로다.
 - 문장은 해요체로 쓴다. 승인 예외: Home 히어로 슬라이드 제목·설명은 합니다체다. 슬라이드 3번 제목 "우리의 공통 목표는 \"당신의 사업성공\"입니다."(2026-12-08 대표님, "디자인은 수단입니다" 줄 삭제). 히어로 설명 "대표님의 가족을 제외하고, 대표님의 사업 성공을 진심으로 바라는 파트너는 우리입니다."도 합니다체 예외다(2026-12-07 대표님). Home 작업물 카드는 상세페이지 → 웹사이트/모바일앱 → UXUI 개선 순서다. Home 히어로 제목과 설명의 행간은 한·영 모두 글자 크기의 1.5배(한글 기준, 2026-12-01 대표님)다. Home 히어로 제목은 PC·태블릿 `display-lg`(48px), 휴대폰 `display-sm`(28px, 좁은 화면은 화면 폭의 6.3%(영어 5.4%)까지 축소)다. 슬라이드 제목은 한 줄 문장이며 굵게 쓴다. 줄바꿈(\n)을 넣으면 마지막 줄만 굵다. 영어 휴대폰에서 둘째 줄이 두 줄로 넘어가면 줄 길이를 균형 있게 나눈다. 짧은 버튼·메뉴·라벨은 간결한 명사나 동사형으로 쓴다.
 - 목록과 표의 짧은 구에는 온점을 쓰지 않고 완전한 문장에는 온점을 쓴다. 같은 목록에서는 가능한 한 통일한다.
+
+### 컬러 역할표 (2026-12-09(수) 대표님 지시, 1단계)
+
+토큰 이름과 값은 바꾸지 않았고, 역할과 사용 규칙만 정리했다. 코드 횟수는 `src`에서 `var(--colors-…)`로 쓰는 곳의 수다(2026-12-09(수) 확인). Carbon의 Token·Role·Value 구분을 따라 토큰은 역할 이름이고 값은 HEX다. 화면과 컴포넌트에는 HEX를 직접 쓰지 않고 토큰만 쓴다.
+
+| 토큰 | 값 | 역할 | 쓰는 곳 / 쓰지 않는 곳 | 코드 횟수 |
+|---|---|---|---|---:|
+| `primary` | #255A46 | 브랜드·행동 유도 | 주요 CTA, 선택 상태, 링크, 문의 띠 배경 / 큰 면적 장식에는 쓰지 않는다 | 22 |
+| `primary-active` | #1E4A39 | 눌린 상태 | `primary` 버튼을 누르는 동안 | 3 |
+| `primary-disabled` | #CBD4D2 | 비활성 버튼 배경 | 비활성 `primary` 버튼 배경만 | 2 |
+| `ink` | #122B22 | 글자 1순위 | 제목·메뉴·버튼 글자, 선택 언어 / 어두운 배경 위에는 쓰지 않는다 | 23 |
+| `body` | #596B64 | 글자 2순위 | 일반 본문, 보조 설명 / `surface-sage` 위에는 쓰지 않는다(대비 4.36) | 6 |
+| `body-strong` | #364B43 | 글자 2순위 강화 | `surface-sage` 위 본문(작업물 정보 카드 등) | 4 |
+| `muted` | #899591 | 비활성 글자 | 비활성 버튼 글자 / 필수 안내·작업물 메타 글자에는 쓰지 않는다(흰 배경 대비 3.10, 메타는 `body`) | 1 |
+| `hairline` | #CBD4D2 | 강한 테두리 | 버튼·칩·선택 상자·표 테두리와 구분선 | 6 |
+| `hairline-soft` | #E5EAE9 | 약한 테두리 | 카드 위쪽 선, 가격 카드 테두리, 목록 구분선 | 7 |
+| `image-border` | #DDE3E2 | 이미지 테두리 | 작업물 상세 이미지 1px 테두리(흰 배경과 구분) | 1 |
+| `canvas` | #FFFFFF | 페이지 기본 배경 | 기본 섹션, 헤더, 흰 버튼 | 12 |
+| `surface-soft` | #F6F5F1 | 표 머리 배경 | 표 머리 등 가벼운 구분 / 새 섹션 배경으로 늘리지 않는다 | 1 |
+| `surface-band` | #F4F6F5 | 띠 섹션 배경 | `canvas`와 번갈아 놓는 전체 너비 띠, 가격 카드 | 3 |
+| `surface-card` | #E9EBE8 | 카드·칩 배경 | 이미지 자리, 배지, 눌린 칩 | 4 |
+| `surface-sage` | #DEE3E1 | 정보 카드 배경 | 작업물 정보 카드, 내소개 카드. 위 글자는 `body-strong` | 5 |
+| `surface-dark` | #0D1F19 | 어두운 면 | 히어로, 푸터 | 4 |
+| `surface-dark-elevated` | #132D23 | 어두운 면 위 한 단계 위 | 히어로 보조 버튼 배경 | 1 |
+| `on-primary` | #FFFFFF | `primary` 위 글자 | `primary`·`primary-active` 배경 위 | 13 |
+| `on-dark` | #FFFFFF | 어두운 면 위 글자 1순위 | `surface-dark`·`surface-dark-elevated` 위 | 11 |
+| `on-dark-soft` | #B7DBBF | 어두운 면 위 글자 2순위 | 히어로 설명, 푸터, 보조 버튼 테두리 | 4 |
+| `on-dark-tint` | #E1F1E5 | 어두운 면 위 제목 | 히어로 제목 | 1 |
+| `success` | #4AA660 | 성공 상태 | 성공 안내의 **아이콘과 왼쪽 4px 막대**만(이메일 복사 성공). 글자색으로는 쓰지 않는다(흰 배경 대비 3.04) | 2 |
+| `warning` | #F8C166 | 주의 상태(현재 해당 UI 없음) | 주의 안내가 생기면 아이콘·막대에만. 글자색 금지(대비 1.64) | 0 |
+| `error` | #EC4E20 | 오류 상태 | 오류 안내의 **아이콘과 왼쪽 4px 막대**만(이메일 복사 실패, 작업물 이미지 불러오기 실패). 글자색으로는 쓰지 않는다(흰 배경 대비 3.70) | 2 |
+
+**상태 안내 규칙(2026-12-09(수) 대표님 승인, 안 A):** 성공·오류 안내는 색만으로 전달하지 않는다. 같은 모양의 아이콘(성공 ✓, 오류 !)을 먼저 두고, 글자는 `ink`로 유지하며, 왼쪽 4px 막대와 아이콘에만 `success`·`error`를 쓴다(비글자 대비 3:1 이상이라 통과). 구현은 `.status-message`와 `StatusIcon`이고 안내는 `role="status"`로 읽힌다. 적용 위치는 Contact의 이메일 복사 결과, 작업물 카드와 상세의 이미지 불러오기 실패다. 빈 상태 안내(결과 없음)는 오류가 아니라 중립색을 그대로 쓴다.
+
+**같은 값이어도 합치지 않는다.** `primary-disabled`·`hairline`(#CBD4D2)처럼 값이 같아도 역할이 다르면 이름을 나눠 둔다. 한쪽 색만 바꿔야 할 때 나머지가 따라 바뀌지 않게 하기 위해서다. 안 쓰던 `muted-soft`, `surface-dark-soft`, `accent-green`, `accent-amber`는 2026-12-11(금) 대표님 지시로 삭제했다. 토큰 이름에는 특정 색 이름을 넣지 않는다.
+
+**글자와 배경 짝(대비율, WCAG 기준 일반 글자 4.5:1 이상, 큰 글자 3:1 이상)**
+
+| 글자 | 배경 | 대비 | 판정 |
+|---|---|---:|---|
+| `ink` | `canvas` | 15.06 | 통과 |
+| `ink` | `surface-band` | 13.88 | 통과 |
+| `ink` | `surface-card` | 12.56 | 통과 |
+| `ink` | `surface-sage` | 11.60 | 통과 |
+| `body` | `canvas` | 5.66 | 통과 |
+| `body` | `surface-band` | 5.21 | 통과 |
+| `body` | `surface-card` | 4.72 | 통과(여유 적음) |
+| `body` | `surface-sage` | 4.36 | 실패. `body-strong` 사용 |
+| `body-strong` | `surface-sage` | 7.21 | 통과 |
+| `primary` | `canvas` | 7.99 | 통과 |
+| `primary` | `surface-sage` | 6.15 | 통과 |
+| `on-primary` | `primary` | 7.99 | 통과 |
+| `on-primary` | `primary-active` | 10.03 | 통과 |
+| `on-dark` | `surface-dark` | 17.11 | 통과 |
+| `on-dark-soft` | `surface-dark` | 11.33 | 통과 |
+| `on-dark-tint` | `surface-dark` | 14.60 | 통과 |
+| `on-dark` | `surface-dark-elevated` | 14.71 | 통과 |
+| `on-dark-soft` | `surface-dark-elevated` | 9.74 | 통과 |
+| `muted` | `canvas` | 3.10 | 큰 글자만 통과, 필수 글자에는 쓰지 않는다 |
+| `muted` | `primary-disabled` | 2.05 | 비활성 요소는 WCAG 대비 기준 면제 |
+| `error` | `canvas` | 3.70 | 큰 글자만 통과 |
+
+테두리와 아이콘은 3:1이 권장이다. `hairline`(1.51)과 `image-border`(1.30)는 장식·구분용이라 의미를 전달하는 유일한 수단으로 쓰지 않는다.
 
 ## 6. 컴포넌트·인터랙션
 
@@ -144,7 +207,6 @@ colors:
   body: "#596B64"
   body-strong: "#364B43"
   muted: "#899591"
-  muted-soft: "#ACB5B2"
   hairline: "#CBD4D2"
   hairline-soft: "#E5EAE9"
   image-border: "#DDE3E2"
@@ -155,13 +217,10 @@ colors:
   surface-sage: "#DEE3E1"
   surface-dark: "#0D1F19"
   surface-dark-elevated: "#132D23"
-  surface-dark-soft: "#10261D"
   on-primary: "#FFFFFF"
   on-dark: "#FFFFFF"
   on-dark-soft: "#B7DBBF"
   on-dark-tint: "#E1F1E5"
-  accent-green: "#4AA660"
-  accent-amber: "#F8C166"
   success: "#4AA660"
   warning: "#F8C166"
   error: "#EC4E20"
@@ -389,7 +448,7 @@ layout:
   reading-content-max: 760px
 interaction:
   border-width: 1px
-  focus-ring: 0 0 0 3px rgba(37, 90, 70, 0.15)
+  focus-ring: 0 0 0 3px color-mix(in srgb, {colors.primary} 15%, transparent)
   focus-border: "{colors.primary}"
   hover: unchanged
 components:
@@ -496,7 +555,7 @@ components:
     backgroundColor: "{colors.surface-card}"
     rounded: "{rounded.lg}"
   project-meta:
-    textColor: "{colors.muted}"
+    textColor: "{colors.body}"
     typography:
       en: "{typography.caption}"
       ko: "{typography-kr.caption}"
