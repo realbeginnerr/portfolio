@@ -5,6 +5,7 @@ import ProjectCard from '../components/ProjectCard'
 import portfolio from '../data/portfolio.json'
 import { publishedProjects } from '../data/projects'
 import { listProjects, parseWorkSort, parseWorkType, workSorts, workTypes } from '../utils/workList'
+import useScrollReveal from '../hooks/useScrollReveal'
 
 export default function Work({ language }: { language: Language }) {
   const [params, setParams] = useSearchParams()
@@ -12,6 +13,7 @@ export default function Work({ language }: { language: Language }) {
   const sort = parseWorkSort(params.get('sort'))
   const projects = listProjects(publishedProjects(), type, sort)
   const text = portfolio.translations[language].work
+  useScrollReveal('.work-toolbar, .grid > *')
 
   // The selection lives in the URL so that browser back restores it. Defaults are left out.
   function select(next: { type?: string; sort?: string }) {

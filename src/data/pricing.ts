@@ -159,12 +159,12 @@ export const pricingText = {
     title: '비용안내', menu: '비용안내',
     notice: 'AI를 활용해 제작해요. 표시 금액은 부가세 별도이며 정확한 견적은 상담 후 알려드려요.',
     related: '관련 작업물 보기', policyLink: '수정·무상 수정 예시 보기', recommended: '추천', newTab: '새 탭', negotiable: '협의', reference: '참고', undecided: '상담 시 안내',
-    seoTitle: '비용안내 | 조정민 — UX/UI Designer', seoDescription: '상세페이지, 반응형 웹사이트, 모바일 앱, UXUI 개선의 비용과 구성을 안내해요.',
+    seoTitle: '비용안내 | Needesignlab — UX/UI Designer', seoDescription: '상세페이지, 반응형 웹사이트, 모바일 앱, UXUI 개선의 비용과 구성을 안내해요.',
   },
   en: {
     title: 'Pricing', menu: 'Pricing',
     notice: 'I use AI in my production process. Prices exclude VAT, and I’ll confirm your exact quote after we talk.',
     related: 'View related work', policyLink: 'See revision and free fix examples', recommended: 'Recommended', newTab: 'new tab', negotiable: 'Negotiable', reference: 'Guide price', undecided: 'Shared during consultation',
-    seoTitle: 'Pricing | Jungmin Jo — UX/UI Designer', seoDescription: 'Pricing and scope for product pages, responsive websites, mobile apps, and UX/UI improvement.',
+    seoTitle: 'Pricing | Needesignlab — UX/UI Designer', seoDescription: 'Pricing and scope for product pages, responsive websites, mobile apps, and UX/UI improvement.',
   },
 }

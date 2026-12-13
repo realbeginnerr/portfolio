@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import useScrollReveal from '../hooks/useScrollReveal'
 import { Link } from 'react-router-dom'
 import type { Language } from '../App'
 import InquiryLink from '../components/InquiryLink'
@@ -11,11 +12,13 @@ import { assetUrl } from '../utils/project'
 export default function Home({ language }: { language: Language }) {
   const text = portfolio.translations[language]
   const home = text.home
+  const slides = home.slides.filter(slide => !slide.hidden)
   // Home cards follow the section description: detail page, web/app, usability.
   const kindOrder = ['detail', 'web', 'app']
   const featured = publishedProjects().filter(project => project.featured).sort((a, b) => kindOrder.indexOf(a.kind) - kindOrder.indexOf(b.kind))
   const trackRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
+  useScrollReveal('.section-head, .grid > *, .more, .cta-band')
   const syncSlide = () => {
     const track = trackRef.current
     if (track && track.clientWidth > 0) setActive(Math.round(track.scrollLeft / track.clientWidth))
@@ -32,21 +35,21 @@ export default function Home({ language }: { language: Language }) {
     <>
       <section className="hero" style={{ backgroundImage: `linear-gradient(var(--hero-scrim), var(--hero-scrim)), url("${import.meta.env.BASE_URL}images/hero-background.jpg")` }}>
         <div className="page hero-content">
-        <div><p className="eyebrow" lang="en">{home.eyebrow}</p>
+        <div className="hero-card"><p className="eyebrow">{home.eyebrow}</p>
           <div className="hero-slider" role="region" aria-roledescription="carousel" aria-label={home.slidesLabel}>
             <div className="hero-track" ref={trackRef} onScroll={syncSlide} tabIndex={0}>
-              {home.slides.map((slide, slideIndex) =>
-                <div className="hero-slide" key={slideIndex} role="group" aria-roledescription="slide" aria-label={`${slideIndex + 1} / ${home.slides.length}`}>
+              {slides.map((slide, slideIndex) =>
+                <div className="hero-slide" key={slideIndex} role="group" aria-roledescription="slide" aria-label={`${slideIndex + 1} / ${slides.length}`}>
                   <h1>{slide.title.split('\n').map((line, index, lines) => <span key={index} className={index === lines.length - 1 ? 'hero-strong' : undefined}>{line}{index < lines.length - 1 ? '\n' : ''}</span>)}</h1>
                   <p className="lead">{slide.lead}</p>
                 </div>)}
             </div>
-            <div className="hero-controls">
+            {slides.length > 1 && <div className="hero-controls">
               <button type="button" className="hero-arrow" aria-label={home.slidePrev} onClick={() => goToSlide(active - 1)} disabled={active === 0}>‹</button>
-              <div className="hero-dots">{home.slides.map((_, slideIndex) =>
+              <div className="hero-dots">{slides.map((_, slideIndex) =>
                 <button type="button" key={slideIndex} className="hero-dot" aria-label={home.slideGo.replace('{n}', String(slideIndex + 1))} aria-current={slideIndex === active ? 'true' : undefined} onClick={() => goToSlide(slideIndex)} />)}</div>
-              <button type="button" className="hero-arrow" aria-label={home.slideNext} onClick={() => goToSlide(active + 1)} disabled={active === home.slides.length - 1}>›</button>
-            </div>
+              <button type="button" className="hero-arrow" aria-label={home.slideNext} onClick={() => goToSlide(active + 1)} disabled={active === slides.length - 1}>›</button>
+            </div>}
           </div>
           <div className="actions"><Link className="button" to="/work">{home.viewWork}</Link>{inquiryButton('home_hero')}</div>
         </div>

@@ -65,7 +65,7 @@ export default function App() {
         document.getElementById('main')?.focus()
       }}>{language === 'ko' ? '본문으로 이동' : 'Skip to content'}</a>
       <header className="site-header">
-        <Link className="brand" lang="en" to="/">Jungmin Jo</Link>
+        <Link className="brand" lang="en" to="/">Needesignlab</Link>
         {language === 'ko'
           ? <InquiryLink className="button nav-cta header-cta" language={language} location="header" label={menu.ko.contact} />
           : <Link className="button nav-cta header-cta" to="/contact" onClick={() => setMenuOpen(false)}>{menu.en.contact}</Link>}
@@ -103,8 +103,9 @@ export default function App() {
         </Routes>
       </main>
       <footer className="site-footer">
-        <p className="footer-brand"><strong>Jungmin Jo</strong><span>{text.footer.role}</span>{language === 'ko' && <a href={`mailto:${contactDetails.email}`} onClick={() => track('contact_clicked', { method: 'email', location: 'footer', language })}>{contactDetails.email}</a>}</p>
-        <p lang="en">© 2026 Jungmin Jo</p>
+        <p className="footer-brand"><strong>Needesignlab</strong><span>{text.footer.role}</span>{language === 'ko' && <a href={`mailto:${contactDetails.email}`} onClick={() => track('contact_clicked', { method: 'email', location: 'footer', language })}>{contactDetails.email}</a>}</p>
+        <p>{text.footer.slogan}</p>
+        <p lang="en">© 2026 Needesignlab</p>
       </footer>
     </>
   )

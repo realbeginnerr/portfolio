@@ -7,10 +7,12 @@ import InquiryLink from '../components/InquiryLink'
 import { contactDetails } from '../data/contact'
 import { track } from '../analytics'
 import { assetUrl } from '../utils/project'
+import useScrollReveal from '../hooks/useScrollReveal'
 
 export default function About({ language }: { language: Language }) {
   const content = aboutContent[language]
   const info = profile[language]
+  useScrollReveal('.section-head, .about-photo, .profile-row, .about-support, .progress-steps, .cta-band')
 
   useEffect(() => {
     const previousTitle = document.title
