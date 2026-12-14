@@ -29,9 +29,9 @@
         "servicesTitle": "제공 서비스",
         "servicesBody": "이 외에 필요한 작업이 있다면 알려주세요",
         "selectedTitle": "작업물",
-        "selectedBody": "상세페이지, 웹사이트/모바일앱 디자인, UXUI 개선 등",
+        "selectedBody": "상세페이지, 웹사이트/모바일앱 디자인, 사용성 개선 등",
         "ctaTitle": "어떤 도움이 필요하신지 편하게 알려주세요.",
-        "ctaBody": "상세페이지 디자인, 웹사이트/모바일앱, UXUI 개선 등"
+        "ctaBody": "상세페이지 디자인, 웹사이트/모바일앱, 사용성 개선 등"
       },
       "footer": {
         "role": "전환율, 리텐션, 사용성 개선을 돕는 UX/UI 디자이너",
@@ -50,7 +50,7 @@
           "all": "전체",
           "detail": "상세페이지 디자인",
           "web": "웹/앱 디자인",
-          "app": "UXUI 개선",
+          "app": "사용성 개선",
           "branding": "브랜딩 디자인"
         },
         "sorts": {
@@ -92,9 +92,9 @@
         "servicesTitle": "Services",
         "servicesBody": "Need something else? Let me know",
         "selectedTitle": "Work",
-        "selectedBody": "Product pages, website and mobile app design, UX/UI improvement, and more",
+        "selectedBody": "Product pages, website and mobile app design, usability improvement, and more",
         "ctaTitle": "Tell me what kind of help you need.",
-        "ctaBody": "Product page design, websites and mobile apps, UX/UI improvement, and more"
+        "ctaBody": "Product page design, websites and mobile apps, usability improvement, and more"
       },
       "footer": {
         "role": "A UX/UI designer who improves conversion, retention, and usability.",
@@ -113,7 +113,7 @@
           "all": "All",
           "detail": "Product page design",
           "web": "Web & app design",
-          "app": "UX/UI improvement",
+          "app": "Usability improvement",
           "branding": "Branding design"
         },
         "sorts": {
@@ -139,8 +139,8 @@
       "image": "/images/services/website.jpg"
     },
     {
-      "ko": "UXUI 개선",
-      "en": "UX/UI Improvement",
+      "ko": "사용성 개선",
+      "en": "Usability Improvement",
       "image": "/images/services/mobile-app.jpg"
     }
   ],
