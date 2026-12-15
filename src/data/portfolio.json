@@ -5,7 +5,7 @@
         "eyebrow": "니디자인랩의 미션",
         "slides": [
           {
-            "title": "경쟁사가 해냈다면,\n우리 팀원들도 할 수 있습니다.",
+            "title": "경쟁사가 해냈다면,\n귀사의 팀원들도 해낼 수 있습니다.",
             "lead": "팔란티어도, 앤트로픽도 처음은 작은 팀이었습니다. 귀사의 다음 성공을 진심으로 응원합니다."
           },
           {
@@ -363,6 +363,24 @@
       "summary": {
         "ko": "기록해 둔 힘이 되는 문장을 감정에 맞춰 다시 보는 웹사이트",
         "en": "A website for revisiting saved encouraging sentences that match how you feel"
+      }
+    },
+    {
+      "id": "goal-title-change-button",
+      "type": "uxui",
+      "kind": "app",
+      "published": true,
+      "featured": false,
+      "order": 11,
+      "year": "2026",
+      "cover": "/images/projects/goal-title-change-button/cover.svg",
+      "title": {
+        "ko": "Selection UI VS. 수정 버튼",
+        "en": "Selection UI vs. Edit Button"
+      },
+      "summary": {
+        "ko": "대시보드의 목표 제목을 바꿀 때, 선택 상자 대신 변경 버튼을 고른 이유",
+        "en": "Why a change button, not a select box, for switching the goal title on a dashboard"
       }
     }
   ]

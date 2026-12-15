@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="Pretendard, 'Malgun Gothic', sans-serif">
+  <rect width="960" height="600" fill="#0A131F"/>
+
+  <!-- A: select box as the title -->
+  <rect x="64" y="128" width="392" height="344" rx="24" fill="#16222F" stroke="#364456"/>
+  <text x="96" y="184" font-size="24" font-weight="600" fill="#75859A">A. 선택 상자</text>
+  <rect x="96" y="216" width="328" height="64" rx="8" fill="#101C2A" stroke="#364456" stroke-width="2"/>
+  <text x="116" y="257" font-size="26" fill="#A8B6C8">매일 30분 운동</text>
+  <path d="M382 242l10 10 10-10" fill="none" stroke="#A8B6C8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="96" y="320" width="328" height="16" rx="8" fill="#253243"/>
+  <rect x="96" y="356" width="256" height="16" rx="8" fill="#253243"/>
+  <rect x="96" y="392" width="296" height="16" rx="8" fill="#253243"/>
+
+  <!-- B: title with a change button -->
+  <rect x="504" y="128" width="392" height="344" rx="24" fill="#16222F" stroke="#CFDAE8" stroke-width="2"/>
+  <text x="536" y="184" font-size="24" font-weight="600" fill="#CFDAE8">B. 변경 버튼</text>
+  <text x="536" y="252" font-size="34" font-weight="700" fill="#FFFFFF">매일 30분 운동</text>
+  <rect x="536" y="272" width="128" height="44" rx="8" fill="#FFFFFF"/>
+  <text x="600" y="301" font-size="20" font-weight="600" fill="#020A13" text-anchor="middle">목표 변경</text>
+  <rect x="536" y="356" width="328" height="16" rx="8" fill="#253243"/>
+  <rect x="536" y="392" width="256" height="16" rx="8" fill="#253243"/>
+  <rect x="536" y="428" width="296" height="16" rx="8" fill="#253243"/>
+</svg>
