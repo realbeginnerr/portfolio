@@ -90,10 +90,18 @@ export default function ProjectContent({ blocks, language }: { blocks: ContentBl
     </div>
     const body = block.body[language]
     if (!body && !block.heading?.[language]) return null
-    return <section className="project-text" key={block.id}>
+    // A block with only a heading is the title of the write-up and keeps the larger size; headings above text are section titles.
+    return <section className={body ? 'project-text' : block.groupTitle ? 'project-text project-title project-group' : 'project-text project-title'} key={block.id} id={`block-${block.id}`} tabIndex={-1}>
       {block.heading?.[language] && <h2>{block.heading[language]}</h2>}
       {typeof body === 'string' ? body.split(/\n\s*\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>) : body?.map((item, i) => item.type === 'list'
-        ? <ul key={i}>{item.items.map((value, j) => value[language] ? <li key={j}>{value[language]}</li> : null)}</ul>
+        ? <ul key={i}>{item.items.map((value, j) => {
+          const line = value[language]
+          if (!line) return null
+          // Mark one sentence inside a list line; the line stays as written if the sentence is not found.
+          const key = value.highlight?.[language]
+          const at = key ? line.indexOf(key) : -1
+          return <li key={j}>{key && at >= 0 ? <>{line.slice(0, at)}<mark>{key}</mark>{line.slice(at + key.length)}</> : line}</li>
+        })}</ul>
         : item.type === 'table'
         ? <div className="project-table" key={i}><table>
           <thead><tr>{item.head.map((cell, j) => <th key={j} scope="col" className={item.alignRight?.includes(j) ? 'num' : undefined}>{cell[language]}</th>)}</tr></thead>
@@ -103,6 +111,7 @@ export default function ProjectContent({ blocks, language }: { blocks: ContentBl
           const value = part.text[language]
           if (!value) return null
           if (part.type === 'strong') return <strong key={j}>{value}</strong>
+          if (part.type === 'highlight') return <mark key={j}>{value}</mark>
           if (part.type === 'link') { const href = safeHref(part.href); return href ? <a key={j} href={href}>{value}</a> : value }
           return value
         })}</p>)}

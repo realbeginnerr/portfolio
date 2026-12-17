@@ -21,6 +21,8 @@ try {
   assert.equal(ids('web', 'newest'), 'b');
   const undated = [{ id: 'n', kind: 'web', displayOrder: 0, detail: {} }, ...items];
   for (const sort of ['newest', 'oldest']) assert.equal(listProjects(undated, 'all', sort).at(-1).id, 'n');
+  const sameMonth = ['detail', 'web', 'app'].map((kind, index) => ({ id: kind[0], kind, displayOrder: index, detail: { endDate: '2026-11' } }));
+  for (const sort of ['newest', 'oldest']) assert.equal(listProjects(sameMonth, 'all', sort).map(item => item.id).join(''), 'awd');
   assert.equal(parseWorkType('bad'), 'all');
   assert.equal(parseWorkType(null), 'all');
   assert.equal(parseWorkSort('bad'), 'newest');

@@ -14,7 +14,7 @@ export default function CtaBand({ language, location }: { language: Language; lo
       <p>{home.ctaBody}</p>
       <div className="cta-actions">
         {SHOW_PRICING_NAV && location !== 'pricing' && <Link className="button on-primary-outline" to="/pricing" onClick={() => track('pricing_clicked', { location, language })}>{pricingText[language].menu}</Link>}
-        <InquiryLink className="button secondary" language={language} location={location} label={home.contact} />
+        <InquiryLink className="button" language={language} location={location} label={home.contact} />
       </div>
     </section>
   )

@@ -17,9 +17,10 @@ const files = new Map([
 try {
   fs.writeFileSync('.project-check-inquiry.mjs', 'export default () => null');
   fs.writeFileSync('.project-check-cta.mjs', 'export default () => null');
+  fs.writeFileSync('.project-check-scrolltop.mjs', 'export default () => null');
   for (const [source, output] of files) {
     let code = ts.transpileModule(fs.readFileSync(source, 'utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2023 } }).outputText;
-    for (const [original, replacement] of [['../utils/project', './.project-check-utils.mjs'], ['../data/projects', './.project-check-data.mjs'], ['../components/ProjectContent', './.project-check-content.mjs'], ['../hooks/useProjectMetadata', './.project-check-meta.mjs'], ['../components/InquiryLink', './.project-check-inquiry.mjs'], ['../components/CtaBand', './.project-check-cta.mjs'], ['../components/SiteLink', './.project-check-sitelink.mjs'], ['./StatusIcon', './.project-check-statusicon.mjs']]) code = code.replaceAll(original, replacement);
+    for (const [original, replacement] of [['../utils/project', './.project-check-utils.mjs'], ['../data/projects', './.project-check-data.mjs'], ['../components/ProjectContent', './.project-check-content.mjs'], ['../hooks/useProjectMetadata', './.project-check-meta.mjs'], ['../components/InquiryLink', './.project-check-inquiry.mjs'], ['../components/CtaBand', './.project-check-cta.mjs'], ['../components/ScrollTopButton', './.project-check-scrolltop.mjs'],['../components/SiteLink', './.project-check-sitelink.mjs'], ['./StatusIcon', './.project-check-statusicon.mjs']]) code = code.replaceAll(original, replacement);
     code = code.replaceAll('./temporaryProjectBlocks', './.project-check-temporary.mjs');
     code = code.replace("'./portfolio.json'", "'./src/data/portfolio.json' with { type: 'json' }").replace("'../data/portfolio.json'", "'./src/data/portfolio.json' with { type: 'json' }").replaceAll('import.meta.env.BASE_URL', "'/portfolio/'");
     fs.writeFileSync(output, code);
@@ -56,5 +57,5 @@ try {
   assert(render('tower-heater-detail-page').includes('404'));
   console.log('Project dates, ordered content, bilingual navigation, unpublished access and base paths passed.');
 } finally {
-  for (const output of [...files.values(), '.project-check-inquiry.mjs', '.project-check-cta.mjs']) if (fs.existsSync(output)) fs.unlinkSync(output);
+  for (const output of [...files.values(), '.project-check-inquiry.mjs', '.project-check-cta.mjs', '.project-check-scrolltop.mjs']) if (fs.existsSync(output)) fs.unlinkSync(output);
 }

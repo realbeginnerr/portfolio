@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import type { Language } from '../App'
 import { track } from '../analytics'
 import portfolio from '../data/portfolio.json'
-import type { projects } from '../data/projects'
+import { projectPath, type projects } from '../data/projects'
 import SiteLink from './SiteLink'
 import StatusIcon from './StatusIcon'
 import { assetUrl } from '../utils/project'
@@ -14,7 +14,7 @@ export default function ProjectCard({ project, language, location, eager = false
   const [failed, setFailed] = useState(false)
   // The image and the text each link to the detail page, so the website icon beside the chip is not nested in a link.
   const detailLink = {
-    to: `/work/${project.slug}`,
+    to: projectPath(project),
     onClick: () => track('project_opened', { project_id: project.id, type: project.type, location, language }),
     ...(location === 'work' ? { target: '_blank', rel: 'noopener noreferrer' } : {}),
   }

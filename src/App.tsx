@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import Work from './pages/Work'
@@ -16,8 +16,8 @@ import usePageScrollRestoration from './hooks/usePageScrollRestoration'
 export type Language = 'ko' | 'en'
 
 const menu = {
-  ko: { home: '홈', work: '작업물', pricing: '비용안내', about: '디자이너', contact: '문의하기' },
-  en: { home: 'Home', work: 'Work', pricing: 'Pricing', about: 'About', contact: 'Contact' },
+  ko: { work: '작업물', pricing: '비용안내', about: '디자이너', contact: '문의하기' },
+  en: { work: 'Work', pricing: 'Pricing', about: 'About', contact: 'Contact' },
 }
 
 const pageNames: Record<string, string> = { '/': 'home', '/work': 'work', '/pricing': 'pricing', '/about': 'about', '/contact': 'contact' }
@@ -27,11 +27,13 @@ export default function App() {
     try { return localStorage.getItem('portfolioLang') === 'en' ? 'en' : 'ko' }
     catch { return 'ko' }
   })
-  const [menuOpen, setMenuOpen] = useState(false)
-  const menuButton = useRef<HTMLButtonElement>(null)
   usePageScrollRestoration()
   const text = portfolio.translations[language]
   const { pathname } = useLocation()
+  // Page tabs in menu order; the inquiry button is the extra last slot and never gets the highlight.
+  // Home has no tab of its own: the logo goes there, and no tab is highlighted on it.
+  const tabs = ['/work', ...(SHOW_PRICING_NAV ? ['/pricing'] : []), '/about']
+  const tabIndex = tabs.findIndex(path => pathname === path || pathname.startsWith(`${path}/`))
 
   // Hash routes are tracked here. Filter, sort, and language changes are not new page views.
   useEffect(() => {
@@ -46,18 +48,6 @@ export default function App() {
     try { localStorage.setItem('portfolioLang', language) } catch { /* Storage is optional. */ }
   }, [language])
 
-  useEffect(() => {
-    if (!menuOpen) return
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false)
-        menuButton.current?.focus()
-      }
-    }
-    document.addEventListener('keydown', closeOnEscape)
-    return () => document.removeEventListener('keydown', closeOnEscape)
-  }, [menuOpen])
-
   return (
     <>
       <a className="skip-link" href="#main" onClick={(event) => {
@@ -66,16 +56,11 @@ export default function App() {
       }}>{language === 'ko' ? '본문으로 이동' : 'Skip to content'}</a>
       <header className="site-header">
         <Link className="brand" lang="en" to="/">Needesignlab</Link>
-        {language === 'ko'
-          ? <InquiryLink className="button nav-cta header-cta" language={language} location="header" label={menu.ko.contact} />
-          : <Link className="button nav-cta header-cta" to="/contact" onClick={() => setMenuOpen(false)}>{menu.en.contact}</Link>}
-        <button ref={menuButton} className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="header-controls" aria-label={language === 'ko' ? (menuOpen ? '메뉴 닫기' : '메뉴 열기') : (menuOpen ? 'Close menu' : 'Open menu')}
-          onClick={() => setMenuOpen(!menuOpen)}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            {menuOpen ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 5h14M3 10h14M3 15h14" />}</svg></button>
-        <div id="header-controls" className={`header-controls ${menuOpen ? 'is-open' : ''}`}>
-        <nav onClick={() => setMenuOpen(false)} aria-label={language === 'ko' ? '주 메뉴' : 'Primary navigation'}>
+        <div className="header-controls">
+        {/* On phones this nav is the floating bottom tab bar; the variables place its highlight. */}
+        <nav aria-label={language === 'ko' ? '주 메뉴' : 'Primary navigation'} data-tab={tabIndex < 0 ? 'none' : tabIndex}
+          style={{ '--tab-index': tabIndex, '--tab-count': tabs.length + 1 } as CSSProperties}>
           <div className="nav-links">
-          <NavLink to="/" end>{menu[language].home}</NavLink>
           <NavLink to="/work">{menu[language].work}</NavLink>
           {SHOW_PRICING_NAV && <NavLink to="/pricing">{menu[language].pricing}</NavLink>}
           <NavLink to="/about">{menu[language].about}</NavLink>
@@ -84,18 +69,20 @@ export default function App() {
             ? <InquiryLink className="button nav-cta" language={language} location="header" label={menu.ko.contact} />
             : <NavLink className="button nav-cta" to="/contact">{menu.en.contact}</NavLink>}
         </nav>
-        <div className="language-switch" lang="en" role="group" aria-label="Language switch">
-          {(['ko', 'en'] as const).map(lang => <button key={lang} type="button"
-            className={language === lang ? 'active' : ''} aria-pressed={language === lang}
-            onClick={() => { if (lang !== language) track('language_changed', { language: lang }); setLanguage(lang) }}>{lang.toUpperCase()}</button>)}
-        </div>
         </div>
       </header>
+      {/* Language is set once, so it sits in the top-right corner of the page and scrolls away; the header keeps only the menu. */}
+      <div className="language-switch" lang="en" role="group" aria-label="Language switch">
+        {(['ko', 'en'] as const).map(lang => <button key={lang} type="button"
+          className={language === lang ? 'active' : ''} aria-pressed={language === lang}
+          onClick={() => { if (lang !== language) track('language_changed', { language: lang }); setLanguage(lang) }}>{lang.toUpperCase()}</button>)}
+      </div>
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home language={language} />} />
           <Route path="/work" element={<Work language={language} />} />
           <Route path="/work/:slug" element={<ProjectDetail language={language} />} />
+          <Route path="/work/:slug/:sub" element={<ProjectDetail language={language} />} />
           <Route path="/pricing" element={<Pricing language={language} />} />
           <Route path="/about" element={<About language={language} />} />
           <Route path="/contact" element={<div className="page"><Contact language={language} /></div>} />
@@ -103,9 +90,9 @@ export default function App() {
         </Routes>
       </main>
       <footer className="site-footer">
-        <p className="footer-brand"><strong>Needesignlab</strong><span>{text.footer.role}</span>{language === 'ko' && <a href={`mailto:${contactDetails.email}`} onClick={() => track('contact_clicked', { method: 'email', location: 'footer', language })}>{contactDetails.email}</a>}</p>
-        <p>{text.footer.slogan}</p>
-        <p lang="en">© 2026 Needesignlab</p>
+        <strong>Needesignlab</strong>
+        {language === 'ko' && <a href={`mailto:${contactDetails.email}`} onClick={() => track('contact_clicked', { method: 'email', location: 'footer', language })}>{contactDetails.email}</a>}
+        <span lang="en">© 2026 Needesignlab</span>
       </footer>
     </>
   )

@@ -12,8 +12,8 @@ export interface ProjectImage {
   // Language-specific file, e.g. an English version of a slide. Falls back to imageUrl.
   localized?: Partial<Record<'ko' | 'en', { imageUrl: string; originalWidth: number; originalHeight: number }>>
 }
-export type TextPart = { type: 'text' | 'strong'; text: Localized } | { type: 'link'; text: Localized; href: string }
-export type TextItem = { type: 'paragraph'; parts: TextPart[] } | { type: 'list'; items: Localized[] }
+export type TextPart = { type: 'text' | 'strong' | 'highlight'; text: Localized } | { type: 'link'; text: Localized; href: string }
+export type TextItem = { type: 'paragraph'; parts: TextPart[] } | { type: 'list'; items: (Localized & { highlight?: Localized })[] }
   | { type: 'table'; head: Localized[]; rows: Localized[][]; alignRight?: number[] }
 export type TextBody = string | TextItem[]
 // Most text blocks use the same structure in both languages; each Localized value carries the translation.
@@ -21,11 +21,14 @@ const both = (items: TextItem[]): { ko: TextItem[]; en: TextItem[] } => ({ ko: i
 export type ContentBlock =
   | ({ id: string; order: number; type: 'image' } & ProjectImage)
   | { id: string; order: number; type: 'imageGroup'; images: ProjectImage[]; columns?: number }
-  | { id: string; order: number; type: 'text'; heading?: Localized; body: Partial<Record<'ko' | 'en', TextBody>> }
+  // groupTitle: a heading above several write-ups; grouped: a write-up that belongs to the group above it (indented in the contents list).
+  | { id: string; order: number; type: 'text'; heading?: Localized; body: Partial<Record<'ko' | 'en', TextBody>>; groupTitle?: boolean; grouped?: boolean }
 export interface ProjectDetailData {
   isTemporaryInformation?: boolean
   startDate?: string
   endDate?: string
+  // How long the work took ("about 2 weeks"), shown after the month when there is no start month to count from.
+  period?: Localized
   device?: Localized
   // Shown under the duration, e.g. how much faster the work was with Skills.
   workTime?: Localized
@@ -36,13 +39,25 @@ export interface ProjectDetailData {
   tools?: string[]
   // Longer introduction for the detail side panel; the list card keeps the one-line summary.
   description?: Localized
+  // Other parts of the same project, each on its own page that opens in a new tab from the side panel.
+  // description and contentBlocks are optional: until they are supplied the page shows the main project's text and blocks.
+  // title is the short label of the link in the side panel; pageTitle is the full title of the page itself, so it reads as part of the same project.
+  // Name of the main project page in the "worked on together" list of a separate page (replaces the page's own entry).
+  mainPageLabel?: Localized
+  /** Extra "label: value" rows of the work information, after the standard rows. */
+  facts?: { label: Localized; value: Localized }[]
+  relatedPages?: { slug: string; title: Localized; pageTitle?: Localized; description?: Localized; contentBlocks?: ContentBlock[] }[]
   contentBlocks: ContentBlock[]
   seo?: { title?: Localized; description?: Localized; image?: string }
 }
+// Placeholder length set for every project on 2026-12-17; the owner will replace them one by one.
+const TWO_WEEKS: Localized = { ko: '약 2주', en: 'about 2 weeks' }
+
 // Add startDate, endDate, teamMembers, contributions, and tools only when the real values are known.
 export const projectDetails: Record<string, ProjectDetailData> = {
   'airbnb-experience-conversion': {
     endDate: '2026-08',
+    period: TWO_WEEKS,
     device: { ko: '모바일', en: 'Mobile' },
     teamMembers: [{ role: { ko: '개인 작업', en: 'Solo project' } }],
     tools: ['Figma', 'Excel', 'ChatGPT'],
@@ -95,35 +110,9 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         altText: { ko: '마무리 화면. 상품 탐색은 하지만 결제하지 않는 사용자를 위한 구매 전환 UX 개선. 리서치, 기획, 디자인 단독 수행', en: 'Closing slide: conversion UX for users who browse but do not pay. Research, planning, and design done solo' } },
     ],
   },
-  'goal-title-change-button': {
-    endDate: '2026-12',
-    contentBlocks: [
-      { id: 'text-01', order: 1, type: 'text', heading: { ko: '1. 배경', en: '1. Background' },
-        body: both([
-          { type: 'paragraph', parts: [{ type: 'text', text: { ko: '목표 설정·관리 대시보드를 만들었다. 카드 맨 위에 목표가 있고, 사용자는 여러 목표 중 하나를 고르거나 직접 적을 수 있다.', en: 'I built a dashboard for setting and managing goals. The goal sits at the top of the card, and users can pick one of several goals or write their own.' } }] },
-        ]) },
-      { id: 'text-02', order: 2, type: 'text', heading: { ko: '2. 고민', en: '2. The question' },
-        body: both([
-          { type: 'paragraph', parts: [{ type: 'text', text: { ko: 'A. 선택 상자(selection)와 B. 목표 변경 버튼을 비교했다.', en: 'I compared A, a select box, with B, a "Change goal" button.' } }] },
-          { type: 'paragraph', parts: [{ type: 'text', text: { ko: '여러 선택지 중 하나를 고를 때는 일반적으로 A를 더 많이 쓴다. 하지만 고른 값이 카드의 제목이라는 점이 달랐다.', en: 'A is the more common choice for picking one of several options. The difference here was that the chosen value is the title of the card.' } }] },
-        ]) },
-      { id: 'text-03', order: 3, type: 'text', heading: { ko: '3. 판단', en: '3. Assessment' },
-        body: both([
-          { type: 'paragraph', parts: [{ type: 'text', text: { ko: '제목은 바꾸는 순간보다 읽는 순간이 훨씬 많다. 선택 상자로 두면 제목이 입력칸이나 필터처럼 보여, ‘내 목표’가 아니라 ‘골라 보는 항목’처럼 읽혔다.', en: 'A title is read far more often than it is changed. As a select box it looked like an input field or a filter, and read as "an item to browse" rather than "my goal".' } }] },
-        ]) },
-      { id: 'text-04', order: 4, type: 'text', heading: { ko: '4. 결정', en: '4. Decision' },
-        body: both([
-          { type: 'paragraph', parts: [{ type: 'text', text: { ko: '제목은 제목답게 두고, 그 근처에 변경 버튼을 두는 B를 선택했다.', en: 'I chose B: keep the title looking like a title and place a change button near it.' } }] },
-          { type: 'list', items: [{ ko: '기본 제공 목표: ‘목표 변경’ 버튼을 썼다. 연필 아이콘만 두면 글자를 고칠 수 있는 것으로 보이기 때문이다.', en: 'Preset goals: a "Change goal" button. A pencil icon alone would suggest that the text itself can be edited.' }, { ko: '삭제·복제·보관: 더보기(⋯) 메뉴로 묶었다.', en: 'Delete, duplicate, and archive: grouped in a "more" (⋯) menu.' }] },
-        ]) },
-      { id: 'text-05', order: 5, type: 'text', heading: { ko: '5. 함께 정한 원칙', en: '5. Principles we agreed on' },
-        body: both([
-          { type: 'list', items: [{ ko: '아이콘만 둘 때는 가급적 ‘목표 편집’ 같은 이름을 넣어, 화면 읽기 프로그램이 읽을 수 있게 하기로 했다.', en: 'Icon-only buttons should carry a name such as "Edit goal" where possible, so screen readers can announce them.' }, { ko: '마우스를 올려야만 보이게 하지 않기로 했다. 휴대폰에는 마우스 올리기가 없기 때문이다.', en: 'Nothing should appear only on hover, because phones have no hover.' }] },
-        ]) },
-    ],
-  },
   'used-car-website': {
     endDate: '2024-05',
+    period: TWO_WEEKS,
     device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
     teamMembers: [{ role: { ko: '풀스택 개발자', en: 'Full-stack developer' }, count: 1 }, { role: { ko: '디자이너(본인)', en: 'Designer (me)' }, count: 1 }],
     tools: ['Figma'],
@@ -134,6 +123,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
   },
   'marketing-agency-website': {
     endDate: '2024-05',
+    period: TWO_WEEKS,
     device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
     teamMembers: [{ role: { ko: '풀스택 개발자', en: 'Full-stack developer' }, count: 1 }, { role: { ko: '디자이너(본인)', en: 'Designer (me)' }, count: 1 }],
     tools: ['Figma'],
@@ -144,6 +134,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
   },
   'loan-consulting-website': {
     endDate: '2024-04',
+    period: TWO_WEEKS,
     device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
     teamMembers: [{ role: { ko: '풀스택 개발자', en: 'Full-stack developer' }, count: 1 }, { role: { ko: '디자이너(본인)', en: 'Designer (me)' }, count: 1 }],
     tools: ['Figma'],
@@ -154,6 +145,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
   },
   'detective-office-website': {
     endDate: '2024-04',
+    period: TWO_WEEKS,
     device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
     teamMembers: [{ role: { ko: '풀스택 개발자', en: 'Full-stack developer' }, count: 1 }, { role: { ko: '디자이너(본인)', en: 'Designer (me)' }, count: 1 }],
     tools: ['Figma'],
@@ -164,6 +156,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
   },
   'soymilk-detail-page': {
     endDate: '2024-04',
+    period: TWO_WEEKS,
     device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
     teamMembers: [{ role: { ko: '개인 작업', en: 'Solo project' } }],
     tools: ['Figma'],
@@ -173,7 +166,8 @@ export const projectDetails: Record<string, ProjectDetailData> = {
     }],
   },
   'moisturizing-cream-detail-page': {
-    endDate: '2026-12',
+    endDate: '2026-11',
+    period: TWO_WEEKS,
     workTime: { ko: 'Skill 사용 후 작업 시간 평균 80% 단축됨', en: 'Working time cut by 80% on average after using Skills' },
     device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
     teamMembers: [{ role: { ko: '개인 작업', en: 'Solo project' } }],
@@ -185,6 +179,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
   },
   'beauty-of-joseon-brand-analysis': {
     endDate: '2026-12',
+    period: TWO_WEEKS,
     teamLabel: { ko: '분석·정리', en: 'Analysis & write-up' },
     teamMembers: [{ role: { ko: '개인 작업', en: 'Solo project' } }],
     contentBlocks: [
@@ -288,6 +283,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
   },
   'tower-heater-detail-page': {
     endDate: '2026-11',
+    period: TWO_WEEKS,
     workTime: { ko: 'Skill 사용 후 작업 시간 평균 80% 단축됨', en: 'Working time cut by 80% on average after using Skills' },
     device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
     teamMembers: [{ role: { ko: '개인 작업', en: 'Solo project' } }],
@@ -299,10 +295,209 @@ export const projectDetails: Record<string, ProjectDetailData> = {
   },
   'learning-website': {
     endDate: '2026-11',
+    period: TWO_WEEKS,
     device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
     teamMembers: [{ role: { ko: '기획&디자이너(본인)', en: 'Planner & designer (me)' }, count: 1 }],
     tools: ['VSCode', 'Codex', 'Claude Code', 'Figma'],
-    description: { ko: 'AI 네이티브 시스템을 구축하는 방법을 안내하고, 관련 용어를 플래시카드로 학습하는 서비스예요.\n\n학생들에게 UX/UI 디자인을 가르치면서 엑셀로 만든 단어장을 사용했어요. 단어를 외우려면 모바일로 자주 들여다봐야 하는데 엑셀은 모바일에서 보기 불편해서 플래시카드 웹사이트를 만들었어요. 지금은 직접 만든 교재 내용도 이 웹사이트에 조금씩 옮기고 있어요.', en: 'A service that explains how to build an AI-native system and teaches related terms with flashcards.\n\nWhile teaching UX/UI design, I used a vocabulary list made in Excel. Memorizing terms means checking them often on a phone, and Excel is hard to read there, so I built a flashcard website. I am now gradually moving my own course material to it as well.' },
+    mainPageLabel: { ko: 'UI 디자인', en: 'UI design' },
+    relatedPages: [
+      { slug: 'brand-design', title: { ko: '브랜드 디자인', en: 'Brand design' },
+        pageTitle: { ko: '프로젝트 대시보드 브랜드 디자인', en: 'Project Dashboard Brand Design' } },
+      { slug: 'usability-improvement', title: { ko: '사용성 개선', en: 'Usability improvement' },
+        pageTitle: { ko: '프로젝트 대시보드 사용성 개선', en: 'Project Dashboard Usability Improvement' },
+        contentBlocks: [
+        { id: 'group-common', order: 6.5, type: 'text', heading: { ko: '모든 프로젝트 공통', en: 'Common to all projects' }, body: {}, groupTitle: true },
+        { id: 'title-mission-result', order: -1.15, type: 'text', heading: { ko: '1. 미션 성공/실패 화면', en: '1. Mission success and failure screens' }, body: {} },
+        { id: 'title-notification', order: -1.1, type: 'text', heading: { ko: '2. 앱 푸시 알림', en: '2. App push notifications' }, body: {} },
+        { id: 'title', order: -1, type: 'text', heading: { ko: '3. 선택 상자(selection) VS. 변경 버튼', en: '3. Select box (selection) vs. "Change" button' }, body: {} },
+        { id: 'image-01', order: 0, type: 'image', imageUrl: '/images/projects/learning-website/usability-cover.svg', originalWidth: 960, originalHeight: 600,
+          altText: { ko: 'A. 선택 상자와 B. 제목 옆 목표 변경 버튼을 나란히 비교한 그림', en: 'Side-by-side comparison of A, a select box, and B, a change button next to the title' } },
+        { id: 'text-01', order: 1, type: 'text', heading: { ko: '배경', en: 'Background' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '클로드가 A시안으로 디자인을 해줬지만 마음에 들지 않았다.', en: 'Claude designed option A for me, but I did not like it.' } }] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '목표 달성 현황 보여주는 카드가 있다. 카드 맨 위에 목표가 있고, 사용자는 여러 목표 중 하나를 고르거나 직접 적을 수 있다.', en: 'There is a card that shows progress toward a goal. The goal sits at the top of the card, and users can pick one of several goals or write their own.' } }] },
+          ]) },
+        { id: 'text-02', order: 2, type: 'text', heading: { ko: '고민', en: 'The question' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: 'A. 선택 상자(selection)\nB. 목표 변경 버튼', en: 'A. Select box\nB. "Change goal" button' } }] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '여러 선택지 중 하나를 고를 때는 일반적으로 A를 더 많이 쓴다. 하지만 이 경우에는 "제목"이라는 점이 일반 경우와 다르다. 이 웹사이트는 앱 출시라는 목표달성을 도와주는 서비스이다. 따라서 목표를 자주 바꾸게 되면 성취감, 달성율이 낮아질 수 있다. 목표 UI를 선택 상자로 두면 ‘목표’가 아니라 ‘자주 바꿔도 되는 항목’처럼 느껴지게 된다.', en: 'A is the more common choice for picking one of several options. But this case differs from the usual one because it is a "title". This website is a service that helps people reach a goal: launching an app. If the goal is changed often, the sense of achievement and the completion rate can drop. With a select box, the goal feels like "an item that is fine to change often" rather than a goal.' } }] },
+          ]) },
+        { id: 'text-03', order: 3, type: 'text', heading: { ko: '판단, 결정', en: 'Assessment and decision' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '목표는 바꾸는 순간보다 읽는 순간이 훨씬 많다. 선택 상자로 두면 목표가 입력칸이나 필터처럼 보여, ‘내 목표’가 아니라 ‘골라 보는 항목’처럼 읽혔다.', en: 'A goal is read far more often than it is changed. As a select box it looked like an input field or a filter, and read as "an item to browse" rather than "my goal".' } }] },
+            { type: 'paragraph', parts: [{ type: 'highlight', text: { ko: '목표는 목표답게 고정해두고, 그 근처에 변경 버튼을 두는 B안을 선택했다.', en: 'I chose B: keep the goal fixed, looking like a goal, and place a change button near it.' } }] },
+            { type: 'list', items: [{ ko: '기본 제공 목표: ‘목표 변경’ 버튼을 썼다. 연필 아이콘만 두면 글자를 고칠 수 있는 것으로 보이기 때문이다.', en: 'Preset goals: a "Change goal" button. A pencil icon alone would suggest that the text itself can be edited.' }, { ko: '삭제·복제·보관: 더보기(⋯) 메뉴로 묶었다.', en: 'Delete, duplicate, and archive: grouped in a "more" (⋯) menu.' }] },
+          ]) },
+        { id: 'text-05', order: 5, type: 'text', heading: { ko: '함께 정한 원칙', en: 'Principles we agreed on' },
+          body: both([
+            { type: 'list', items: [{ ko: '아이콘만 둘 때는 가급적 ‘목표 편집’ 같은 이름을 넣어, 화면 읽기 프로그램이 읽을 수 있게 하기로 했다.', en: 'Icon-only buttons should carry a name such as "Edit goal" where possible, so screen readers can announce them.' }, { ko: '마우스를 올려야만 보이게 하지 않기로 했다. 휴대폰에는 마우스 올리기가 없기 때문이다.', en: 'Nothing should appear only on hover, because phones have no hover.' }] },
+          ]) },
+        { id: 'title-search', order: 5.1, type: 'text', heading: { ko: '4. 검색창 위치: 네비게이션 바에 하나 VS. 페이지마다 하나', en: '4. Where to put search: one in the navigation bar vs. one on each page' }, body: {} },
+        { id: 'search-background', order: 5.2, type: 'text', heading: { ko: '배경', en: 'Background' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '페이지마다 사용자가 찾으려는 것이 다르다.', en: 'What users look for differs from page to page.' } }] },
+            { type: 'list', items: [
+              { ko: '목표 페이지: 특정 팀원의 목표 카드를 찾는 검색창이 필요하다.', en: 'Goals page: search for a specific team member’s goal card.' },
+              { ko: '가이드 페이지: 특정 가이드 카드를 찾는 검색창이 필요하다.', en: 'Guides page: search for a specific guide card.' },
+              { ko: '단어장 페이지: 특정 단어를 찾는 검색창이 필요하다.', en: 'Vocabulary page: search for a specific word.' },
+            ] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '그래서 클로드와 논의했는데, 클로드가 B시안을 제안했다. 하지만 동의할 수 없었다.', en: 'So I discussed it with Claude, and Claude proposed option B. I could not agree.' } }] },
+          ]) },
+        { id: 'search-question', order: 5.3, type: 'text', heading: { ko: '고민', en: 'The question' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: 'A. 네비게이션 바에 검색창 하나만\nB. 각 페이지마다 검색창 하나씩', en: 'A. One search box in the navigation bar\nB. One search box on each page' } }] },
+          ]) },
+        { id: 'search-decision', order: 5.4, type: 'text', heading: { ko: '판단, 결정', en: 'Assessment and decision' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'highlight', text: { ko: '네비게이션 바에 검색창을 하나만 두는 A안을 선택했다.', en: 'I chose A: a single search box in the navigation bar.' } }] },
+            { type: 'list', items: [
+              { ko: '많은 사람에게 “검색창은 네비게이션 바에 있다”는 멘탈 모델(머릿속에 이미 자리 잡은 예상)이 있다.', en: 'Many people already have the mental model (an expectation they bring with them) that search lives in the navigation bar.' },
+              { ko: '검색창 하나로 찾고 결과를 페이지별로 나누어 보는 UI도 많이 쓰여서 익숙하다. 예를 들어 인스타그램은 키워드를 검색하면 결과를 탭별로 나누어 보여 준다.', en: 'A single search whose results are split by page is also common and familiar. Instagram, for example, shows the results of a keyword search in separate tabs.' },
+            ] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: 'B안은 그 페이지에서 무엇을 찾는지 바로 보인다는 장점이 있다. 이 장점은 검색창 안내 문구를 페이지에 맞게 바꿔서(예: 목표 페이지에서는 “팀원 이름 검색”) 채울 계획이다.', en: 'B has the advantage of showing right away what you can search for on that page. I plan to make up for it by changing the placeholder text to match the page (for example, “Search by team member” on the goals page).' } }] },
+          ]) },
+        { id: 'search-results', order: 5.5, type: 'text', heading: { ko: '결과 화면', en: 'Results screen' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '지금 검색창은 단어만 찾는다. 목표와 가이드까지 찾는 결과 화면은 아래처럼 만들 계획이다.', en: 'The search box currently finds words only. I plan to build the results screen that also covers goals and guides as follows.' } }] },
+            { type: 'list', items: [
+              { ko: '결과를 ‘목표, 가이드, 단어장’ 세로 그룹으로 나누어 보여 준다. 이유는 5번에 적었다.', en: 'Show the results in vertical groups: Goals, Guides, and Words. Section 5 explains why.' },
+              { ko: '결과가 없으면 “검색 결과가 없어요. 다른 단어로 검색해보세요.”라고 알려 준다. 지금 단어 검색에 적용되어 있다.', en: 'When nothing is found, say “No results. Try another word.” This already works for word search.' },            ] },
+          ]) },
+        { id: 'search-check', order: 5.6, type: 'text', heading: { ko: '확인할 것', en: 'What to check' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '사용성 테스트에서 참가자에게 팀원의 목표 카드, 가이드 카드, 단어를 하나씩 찾아 달라고 할 계획이다. 네비게이션 바의 검색창을 바로 쓰는지, 원하는 결과를 찾아내는지 확인한다.', en: 'In a usability test I plan to ask participants to find a team member’s goal card, a guide card, and a word. I will check whether they go straight to the search box in the navigation bar and whether they find what they want.' } }] },
+          ]) },
+        { id: 'title-results', order: 5.7, type: 'text', heading: { ko: '5. 검색 결과 화면: 좌우 탭형 VS. 세로 그룹형', en: '5. Search results: side-by-side tabs vs. vertical groups' }, body: {} },
+        { id: 'results-background', order: 5.75, type: 'text', heading: { ko: '배경', en: 'Background' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '이 웹사이트의 메뉴는 목표, 가이드, 단어장 3개다. 키워드를 하나 검색하면 검색 결과 화면에서 그 3개 메뉴에 해당하는 모든 결과를 보여 준다. 이 검색 결과 화면 UI를 어떻게 할 것인지 정해야 했다.', en: 'This website has three menus: Goals, Guides, and Words. When you search for a keyword, the results screen shows everything that matches from all three. I had to decide what that screen should look like.' } }] },
+          ]) },
+        { id: 'results-question', order: 5.8, type: 'text', heading: { ko: '고민', en: 'The question' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '일반적으로 검색 결과 화면은 좌우 탭형을 많이 쓴다. 하지만 그렇게 하면 네비게이션 바와 검색 결과 탭이 똑같아진다. 똑같은 것 2개가 중복되는 것처럼 보일 수 있다.', en: 'Results screens commonly use side-by-side tabs. Here, though, the result tabs would be identical to the navigation bar, which could look like the same thing shown twice.' } }] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '그렇다고 네이버, 구글처럼 검색창을 맨 위로 올릴 수도 없었다. 검색이 메인 기능인 웹사이트가 아니기 때문이다.', en: 'Nor could I move the search box to the very top as Naver or Google do, because search is not the main feature of this website.' } }] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: 'A. 좌우 탭형: 결과를 탭으로 나누어 좌우로 넘겨 본다\nB. 네이버, 구글처럼 검색창을 맨 위로 올리고 그 아래에 탭을 표시한다\nC. 세로 그룹형: 목표, 가이드, 단어장 제목 아래에 결과를 묶어 위에서 아래로 보여 준다', en: 'A. Side-by-side tabs: split the results into tabs and switch between them\nB. Like Naver or Google: move the search box to the very top and show tabs below it\nC. Vertical groups: list the results top to bottom under Goals, Guides, and Words headings' } }] },
+          ]) },
+        { id: 'results-decision', order: 5.85, type: 'text', heading: { ko: '판단, 결정', en: 'Judgment and decision' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'highlight', text: { ko: '좌우 탭 없이 결과를 묶어 보여 주는 세로 그룹형(C안)을 선택했다.', en: 'I chose C, vertical groups, which shows the results in groups without side-by-side tabs.' } }] },
+            { type: 'list', items: [
+              { ko: '네비게이션 바의 메뉴와 같은 글자가 두 줄로 겹치지 않는다.', en: 'The menu words in the navigation bar are not repeated on a second row.' },
+              { ko: '결과가 한 번에 다 보인다.', en: 'All the results are visible at once.' },
+              { ko: '빈 화면이 적다.', en: 'Empty screens are less frequent.' },
+              { ko: '이 사이트는 검색 결과의 양이 적다. 탭은 종류마다 결과가 수십 개일 때 유리하다.', en: 'This site returns few results. Tabs pay off when each kind has dozens of them.' },
+            ] },
+          ]) },
+        { id: 'image-design-system', order: 9.1, type: 'image', imageUrl: '/images/projects/learning-website/usability-03.png', originalWidth: 1520, originalHeight: 950,
+          altText: { ko: 'Carbon 대조표와 “대조 검사는 push 직전에만 자동으로 돈다”는 문장을 확대해 보여 주는 화면', en: 'Screens zooming in on the Carbon reference table and on the note that the check runs automatically only right before a push' } },
+        { id: 'title-02', order: 9, type: 'text', heading: { ko: '클로드가 디자인 시스템을 따르지 않는 문제, 해결방법', en: 'The problem of Claude not following the design system, and how I fixed it' }, body: {}, grouped: true },
+        { id: 'text-05b', order: 9.2, type: 'text', heading: { ko: '배경', en: 'Background' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: 'Carbon은 IBM이 만든 디자인 시스템이다. 이 프로젝트는 IBM의 Carbon 디자인 시스템 정책을 따르고 있고, 세부 사항은 이 프로젝트에 맞게 변경하거나 추가해서 사용하고 있다. 클로드에게도 Carbon 정책을 참고해서 만들라고 문서에 적어두었다.', en: 'Carbon is a design system made by IBM. This project follows the policies of IBM’s Carbon design system, and its details are changed or extended to fit this project. I also wrote in the project documents that Claude should refer to the Carbon policies when building.' } }] },
+          ]) },
+        { id: 'text-06', order: 9.4, type: 'text', heading: { ko: '원인', en: 'Cause' },
+          body: both([
+            { type: 'list', items: [
+              { ko: '클로드가 Carbon 공식 값을 확인하지 않고 만들었다. 지적받기 전에는 만들기 전에도, 만든 뒤에도 Carbon을 열어보지 않았다.', en: 'Claude built without checking the official Carbon values. Before it was corrected, it did not open Carbon either before or after building.' },
+              { ko: '이미 있던 우리 코드의 값을 Carbon 값이라고 가정했다. Carbon에 없는 36px 버튼을 그대로 썼다.', en: 'It assumed the values already in our code were Carbon values. It kept a 36px button that does not exist in Carbon.' },
+              { ko: '"화면이 동작한다"만 확인했고 "Carbon 값과 같은가"는 확인하지 않았다. 글자 굵기는 브라우저 기본값 700이 그대로 나왔다.', en: 'It checked only that the screen works, not that the values match Carbon. The font weight came out as the browser default of 700.' },
+              { ko: '지적받은 한 곳만 고쳤고 같은 종류의 다른 컴포넌트는 점검하지 않았다. 같은 실수가 반복됐다.', en: 'It fixed only the one spot that was pointed out and did not check other components of the same kind, so the same mistake repeated.' },
+              { ko: '"Carbon을 참고하라"는 말만 있었고, 어길 때 막는 장치가 없었다. 지키는 것이 클로드의 기억에만 달려 있었다.', en: 'There was only the instruction to "refer to Carbon" and nothing that stopped a violation. Following it depended only on Claude’s memory.' },
+            ] },
+          ]) },
+        { id: 'text-07', order: 9.6, type: 'text', heading: { ko: '해결', en: 'Fix' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'highlight', text: { ko: '사람이 매번 지적하지 않아도 되도록 규칙을 문서와 자동 검사로 바꿨다.', en: 'So that people do not have to point out mistakes every time, I turned the rules into documents and automatic checks.' } }] },
+            { type: 'list', items: [
+              { ko: 'Carbon 대조표를 만들었다. 버튼·탭·태그·팝업·드롭다운의 높이, 좌우 패딩, 글자 굵기, 간격 값을 Carbon 공식 문서에서 가져와 정리했다. 화면 부품을 만들거나 고치기 전에 이 표를 먼저 읽는 것을 프로젝트 작업 지침에 넣었다.', en: 'I made a Carbon reference table. It collects height, horizontal padding, font weight, and spacing for buttons, tabs, tags, popups, and dropdowns from the official Carbon documentation. The project guidelines now say to read this table before building or changing a screen part.' },
+              { ko: '표에 없는 부품은 만들기 전에 공식 명세를 읽는다. Content switcher는 명세를 먼저 읽고 값을 표에 추가한 뒤 만들었다.', en: 'For a part missing from the table, I read the official specification before building it. For the content switcher, I read the specification first, added its values to the table, and then built it.' },
+              { ko: '값은 토큰으로만 쓴다. 높이·간격·굵기는 Carbon 값만 토큰으로 두고, CSS에는 토큰만 쓰게 했다.', en: 'Values are used only as tokens. Only Carbon values are kept as tokens for height, spacing, and weight, and the CSS uses tokens only.' },
+              { ko: '자동 검사 스크립트를 만들었다. Carbon에 없는 크기나 모르는 입력 종류가 있으면 검사가 실패한다. 토큰 낭비를 줄이려고 GitHub에 올리기 직전에만 돌게 했다.', en: 'I wrote an automatic check script. The check fails when it finds a size that Carbon does not have or an input type it does not know. To avoid wasting tokens, it runs only right before pushing to GitHub.' },
+              { ko: 'Carbon을 따르는 것을 기본 원칙으로 정했다. 다른 값을 쓰고 싶으면 Carbon의 선택지와 현재 값을 보여 주고 사람이 고르게 했다.', en: 'Following Carbon is the default rule. To use a different value, Claude shows Carbon’s options and the current value, and a person chooses.' },
+            ] },
+          ]) },
+        { id: 'text-08', order: 9.8, type: 'text', heading: { ko: '배운 점', en: 'What I learned' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '클로드에게 "참고하라"고 말하는 것만으로는 부족했다. 기준 문서를 만들기 전에 읽게 하고, 어긴 것은 웹사이트에 배포하기 전에 기계가 잡게 해야 했다.', en: 'Telling Claude to "refer to" a standard was not enough. It has to read the reference document before building, and a machine has to catch violations before they are deployed to the website.' } }] },
+          ]) },
+        { id: 'title-usertest', order: 8, type: 'text', heading: { ko: '언제 "실제 사용자" 대상 테스트를 해야 할까?', en: 'When should you test with "real users"?' }, body: {}, grouped: true },
+        { id: 'usertest-background', order: 8.1, type: 'text', heading: { ko: '배경', en: 'Background' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'highlight', text: { ko: '실제 사용자 대상 테스트는 품이 많이 드는 작업이며 위험도 따른다.', en: 'Testing with real users takes a lot of work and carries risk.' } }, { type: 'text', text: { ko: ' 개인 프로젝트라면 언제, 얼마나 테스트하든 크게 문제 될 것이 없지만 회사 일은 다르다.', en: ' On a personal project it hardly matters when or how much you test, but work at a company is different.' } }] },
+            { type: 'list', items: [
+              { ko: '데드라인이 있고, 기한 안에 정해진 산출물을 만들어야 한다.', en: 'There are deadlines, and specific deliverables are due by them.' },
+              { ko: '바쁜 개발팀에게 아무 때나 이것저것 테스트 협조를 부탁할 수 없다.', en: 'You cannot ask a busy development team to help with one test after another at any time.' },
+              { ko: '인터뷰는 사례금도 준비해야 하는데, 회사 예산이 정해져 있어서 제한된 인원과 인터뷰를 진행해야 한다.', en: 'Interviews need participant fees, and because the company budget is fixed, they have to be held with a limited number of people.' },
+            ] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '그래서 모든 궁금증을 다 테스트해 볼 수는 없고, 신중하게 테스트 계획을 세워 진행해야 한다.', en: 'So not every question can be tested, and testing has to follow a careful plan.' } }] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '실제 사용자를 대상으로 하는 대표적인 방법이 A/B 테스트다. 사용자를 나누어 서로 다른 안을 보여 주고, 어느 안의 성과가 더 좋은지 비교한다. ', en: 'A/B testing is a common way to test with real users: users are split into groups, each sees a different version, and the results are compared. ' } }, { type: 'text', text: { ko: '다만 모든 경우에 맞는 방법은 아니다.', en: 'It does not suit every case, though.' } }] },
+          ]) },
+        { id: 'usertest-fit', order: 8.3, type: 'text', heading: { ko: 'A/B 테스트가 적합한 경우', en: 'When A/B testing fits' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'highlight', text: { ko: '구매, 가입, 재방문처럼 명확한 성과를 개선하고 싶을 때다.', en: 'When you want to improve a clear outcome such as purchases, sign-ups, or return visits.' } }, { type: 'text', text: { ko: ' 예를 들면 다음과 같다.', en: ' For example:' } }] },
+            { type: 'list', items: [
+              { ko: 'CTA 버튼(가입, 구매처럼 행동을 이끄는 버튼)의 클릭률을 높이고 싶을 때', en: 'You want to raise the click rate of a CTA button (a button that prompts an action, such as sign up or buy)' },
+              { ko: '페이지 레이아웃을 B안으로 바꾸면 전환율(원하는 행동을 한 사람의 비율)이 기존보다 높아지는지 확인하고 싶을 때', en: 'You want to know whether changing the page layout to option B raises the conversion rate (the share of people who take the action you want)' },
+              { ko: 'A, B, C안 중 어떤 레이아웃이 전환율을 가장 높이는지 알고 싶을 때', en: 'You want to know which of layouts A, B, and C raises conversion the most' },
+              { ko: '특정 문구를 B안으로 바꾸면 전환율이 기존보다 높아지는지 확인하고 싶을 때', en: 'You want to know whether changing a piece of copy to option B raises conversion' },
+              { ko: 'A, B, C 문구 중 어떤 문구가 전환율을 가장 높이는지 알고 싶을 때', en: 'You want to know which of copy A, B, and C raises conversion the most' },
+            ] },
+          ]) },
+        { id: 'usertest-unfit', order: 8.5, type: 'text', heading: { ko: 'A/B 테스트가 적합하지 않은 경우', en: 'When A/B testing does not fit' },
+          body: both([
+            { type: 'list', items: [
+              { ko: '방문자가 적어 통계적으로 의미 있는 결과를 얻기 어려울 때', en: 'There are too few visitors to get a statistically meaningful result' },
+              { ko: '여러 디자인 요소를 동시에 바꿔 각각의 효과를 나누어 보기 어려울 때', en: 'Several design elements change at once, so their effects cannot be separated' },
+              { ko: '사용자가 왜 그런 행동을 하는지 원인을 알고 싶을 때', en: 'You want to understand why users behave the way they do' },
+              { ko: '명확한 성과 지표가 없을 때', en: 'There is no clear success metric' },
+            ] },
+          ]) },
+        { id: 'usertest-survey', order: 8.7, type: 'text', heading: { ko: '설문, 인터뷰', en: 'Surveys and interviews' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '위 테스트 결과의 자세한 이유와 맥락이 궁금할 때 추가로 진행한다.', en: 'Run them in addition when you want to know the detailed reasons and context behind the test results.' } }] },
+          ]) },
+        { id: 'image-ai-check', order: 7.1, type: 'image', imageUrl: '/images/projects/learning-website/usability-01.png', originalWidth: 1520, originalHeight: 950,
+          altText: { ko: '앤트로픽의 skills 폴더와 직접 만든 사용성 점검 항목(5~7번)을 확대해 보여 주는 화면', en: 'Screens zooming in on Anthropic’s skills folder and on items 5 to 7 of my own usability checklist' } },
+        { id: 'title-ai-check', order: 7, type: 'text', heading: { ko: 'AI로 사용성 점검하는 방법', en: 'How to check usability with AI' }, body: {}, grouped: true },
+        { id: 'ai-background', order: 7.2, type: 'text', heading: { ko: '배경', en: 'Background' },
+          body: both([
+            { type: 'paragraph', parts: [
+              { type: 'text', text: { ko: '사용성 점검에 AI를 활용하고 있다. ', en: 'I use AI to check usability, combining ' } },
+              { type: 'highlight', text: { ko: '앤트로픽이 만든 디자인 스킬', en: 'the design skills made by Anthropic' } },
+              { type: 'text', text: { ko: '(AI에게 일하는 방식을 적어 둔 지침)과 ', en: ' (instructions that tell the AI how to do a job) with ' } },
+              { type: 'highlight', text: { ko: '내가 만든 스킬', en: 'a skill I wrote myself' } },
+              { type: 'text', text: { ko: '을 함께 쓴다. 두 가지를 억지로 합치지 않고, 필요에 따라 섞어 쓴다.', en: '. I do not force the two into one; I mix them as each task needs.' } },
+            ] },
+          ]) },
+        { id: 'ai-my-skill', order: 7.4, type: 'text', heading: { ko: '내가 만든 스킬', en: 'The skill I wrote' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: 'PRD(제품 요구사항 문서) 항목과 작업 흐름 검토 항목으로 구성했다.', en: 'It is made up of PRD (product requirements document) items and workflow review items.' } }] },
+            { type: 'table', head: [{ ko: '항목', en: 'Item' }, { ko: '하는 일', en: 'What it does' }], rows: [
+              [{ ko: '1~4. PRD', en: '1–4. PRD' }, { ko: '제품 요구사항 문서 내용 정리', en: 'Sets out the product requirements document' }],
+              [{ ko: '5. 주요 작업 흐름', en: '5. Key task workflows' }, { ko: '사용자의 행동 의도, 입력 방식별 행동, 상황별 화면 표시, 각종 오류 검토', en: 'Reviews user intent, behavior by input method, what the screen shows in each situation, and errors' }],
+              [{ ko: '6. 컴포넌트 적합성', en: '6. Component fit' }, { ko: '버튼, 입력칸 같은 화면 부품이 상황에 맞는지 검토', en: 'Checks whether screen parts such as buttons and fields suit their use' }],
+              [{ ko: '7. 보이스톤', en: '7. Voice and tone' }, { ko: '화면 문구의 말투 검토', en: 'Reviews the voice of the on-screen copy' }],
+            ] },
+          ]) },
+        { id: 'ai-anthropic-skills', order: 7.3, type: 'text', heading: { ko: '앤트로픽의 디자인 스킬', en: 'Anthropic’s design skills' },
+          body: both([
+            { type: 'table', head: [{ ko: '스킬', en: 'Skill' }, { ko: '하는 일', en: 'What it does' }], rows: [
+              [{ ko: 'design-critique', en: 'design-critique' }, { ko: '디자인의 사용성, 시각적 위계, 일관성 평가', en: 'Evaluates usability, visual hierarchy, and consistency' }],
+              [{ ko: 'design-system', en: 'design-system' }, { ko: '디자인 토큰, 컴포넌트, 패턴 관리', en: 'Manages design tokens, components, and patterns' }],
+              [{ ko: 'ux-copy', en: 'ux-copy' }, { ko: '짧은 안내 문구, 오류 메시지, 첫 사용 안내 작성', en: 'Writes microcopy, error messages, and onboarding text' }],
+              [{ ko: 'accessibility-review', en: 'accessibility-review' }, { ko: '웹 접근성 기준(WCAG 2.1 AA) 점검', en: 'Checks accessibility against WCAG 2.1 AA' }],
+              [{ ko: 'user-research', en: 'user-research' }, { ko: '사용자 인터뷰, 설문, 사용성 테스트 분석', en: 'Analyzes user interviews, surveys, and usability tests' }],
+              [{ ko: 'design-handoff', en: 'design-handoff' }, { ko: '개발자에게 전달할 디자인 명세서 작성', en: 'Writes design specs to hand to developers' }],
+            ] },
+          ]) },
+        ] },
+    ],
+    facts: [
+      { label: { ko: '간략 소개', en: 'Overview' }, value: { ko: '대시보드 서비스. 각자 자신의 앱을 만들어 출시하는 프로젝트 팀이 각자의 현황을 파악할 수 있는 대시보드이다. 습관 형성 앱과 비슷하지만 목표가 ‘앱 출시’라는 점이 다르다.', en: 'A dashboard service. It is a dashboard where a project team, each member building and launching their own app, can check where each of them stands. It is similar to a habit-building app, except that the goal is launching an app.' } },
+      { label: { ko: '핵심 제공 가치', en: 'Core value' }, value: { ko: '함께 성장하는 즐거움', en: 'The joy of growing together' } },
+      { label: { ko: '비즈니스 목표', en: 'Business goal' }, value: { ko: '리텐션(재방문)율 높이기. 아직 사용자가 없어 비교할 기준 수치는 없다.', en: 'Raise the retention (return visit) rate. There are no users yet, so there is no baseline to compare with.' } },
+    ],
+    description: { ko: '앱 개발 모임 참가자를 모집한 적이 있다. 각자 본인의 앱을 만드는 모임이다. 일주일 동안 약 60~70개의 댓글과 DM으로 참가하고 싶다는 연락을 받았다. 혼자서도 만들 수 있는데 굳이 모임에 참가하려는 심리가 궁금했다. 집에서 공부할 수 있는데도 도서관에 가서 공부하고, 온라인 강의를 들을 수 있는데도 오프라인 학원에 등록하고, 집에서 홈트할 수 있는데도 헬스장에 가는 것과 비슷한 심리라고 생각했다.\n\n그 심리를 더 들여다보고 싶었고, 실제 사용자가 있는 제품으로 사용성 테스트도 해 보고 싶었다. 그래서 단어 암기용으로 만들어 둔 사이트를 약간 개편해서 이 사이트로 만들고 운영하게 됐다.', en: 'I once recruited participants for an app-building group, where each person makes their own app. In one week I received about 60 to 70 comments and DMs from people who wanted to join. I was curious why people would join a group when they could build alone. I thought it was similar to going to a library to study when you could study at home, signing up for an offline class when you could take an online course, or going to a gym when you could work out at home.\n\nI wanted to look into that more closely, and I also wanted to run usability tests on a product with real users. So I reworked a site I had made for memorizing terms and turned it into this site, which I now run.' },
     contentBlocks: [
       { id: 'image-01', order: 2, type: 'image', imageUrl: '/images/projects/learning-website/01.jpg', originalWidth: 1617, originalHeight: 1491,
         altText: { ko: 'AI 직원 만드는 방법 목록 화면. 마케터, 디자이너 등 역할별 안내 카드', en: 'List of guides for building AI staff, with cards for roles such as marketer and designer' } },
@@ -312,12 +507,15 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         altText: { ko: '용어 플래시카드 학습 화면. 프로토타입 카드와 몰라요, 알아요 버튼', en: 'Flashcard study screen with a "Prototype" card and buttons for unknown and known' } },
     ],
   },
+  // List card only: it opens the usability page of the learning-website project (see "path" in portfolio.json).
+  'dashboard-usability-improvement': { endDate: '2026-11', contentBlocks: [] },
   'recipe-website': {
     endDate: '2026-10',
+    period: TWO_WEEKS,
     device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
     teamMembers: [{ role: { ko: '기획&디자이너(본인)', en: 'Planner & designer (me)' }, count: 1 }],
     tools: ['VSCode', 'Codex', 'Claude Code', 'Figma'],
-    description: { ko: '탄단지(탄수화물·단백질·지방) 균형을 맞추기 위해 레시피를 기록하는 웹사이트예요.\n\n인스타그램과 유튜브를 보며 요리할 때 불편한 점이 많아서, 요리할 때 편하게 볼 수 있는 웹사이트를 만들었어요.', en: 'A website for recording recipes with a balance of carbohydrates, protein, and fat.\n\nCooking while following Instagram and YouTube was inconvenient, so I built a website that is easy to read while cooking.' },
+    description: { ko: '탄단지(탄수화물·단백질·지방) 균형을 맞추기 위해 레시피를 기록하는 웹사이트다.\n\n인스타그램과 유튜브를 보며 요리할 때 불편한 점이 많아서, 요리할 때 편하게 볼 수 있는 웹사이트를 만들었다.', en: 'A website for recording recipes with a balance of carbohydrates, protein, and fat.\n\nCooking while following Instagram and YouTube was inconvenient, so I built a website that is easy to read while cooking.' },
     contentBlocks: [
       { id: 'image-01', order: 2, type: 'image', imageUrl: '/images/projects/recipe-website/01.jpg', originalWidth: 1617, originalHeight: 1539,
         altText: { ko: '레시피 목록 화면. 분류 필터와 사진, 별점, 탄단지와 열량이 보이는 레시피 카드', en: 'Recipe list with category filters and cards showing photo, rating, macros, and calories' } },
@@ -327,10 +525,11 @@ export const projectDetails: Record<string, ProjectDetailData> = {
   },
   'counseling-website': {
     endDate: '2026-10',
+    period: TWO_WEEKS,
     device: { ko: 'PC, 모바일', en: 'Desktop, Mobile' },
     teamMembers: [{ role: { ko: '기획&디자이너(본인)', en: 'Planner & designer (me)' }, count: 1 }],
     tools: ['VSCode', 'Codex', 'Claude Code', 'Figma'],
-    description: { ko: '책, 영화, SNS 영상 등에서 접하고 기록해 둔 도움이 되는 문장들을 상황에 맞게 분류한 서비스예요.\n\n평소에 와닿은 문장을 노션에 잘 기록해 두지만 정작 다시 보지는 않게 돼서, 좀 더 자주 들여다보려고 만들었어요. 주변 사람에게 힘이 되고 위로가 되는 이야기를 해주고 싶을 때도 활용할 수 있어요.\n\n상담 선생님 캐릭터 \'칠은영\' 콘셉트로 만들었어요.', en: 'A service that sorts helpful sentences collected from books, films, and social videos by situation.\n\nI kept saving sentences that moved me in Notion but rarely read them again, so I built this to revisit them more often. It also helps when I want to say something comforting to someone.\n\nIt is designed around a counselor character named \'Chil Eun-young\'.' },
+    description: { ko: '책, 영화, SNS 영상 등에서 접하고 기록해 둔 도움이 되는 문장들을 상황에 맞게 분류한 서비스다.\n\n평소에 와닿은 문장을 노션에 잘 기록해 두지만 정작 다시 보지는 않게 돼서, 좀 더 자주 들여다보려고 만들었다. 주변 사람에게 힘이 되고 위로가 되는 이야기를 해주고 싶을 때도 활용할 수 있다.\n\n상담 선생님 캐릭터 \'칠은영\' 콘셉트로 만들었다.', en: 'A service that sorts helpful sentences collected from books, films, and social videos by situation.\n\nI kept saving sentences that moved me in Notion but rarely read them again, so I built this to revisit them more often. It also helps when I want to say something comforting to someone.\n\nIt is designed around a counselor character named \'Chil Eun-young\'.' },
     contentBlocks: [
       { id: 'image-01', order: 2, type: 'image', imageUrl: '/images/projects/counseling-website/01.jpg', originalWidth: 1617, originalHeight: 1210,
         altText: { ko: '감정 선택 화면. 지금 느끼는 감정 단어를 고르고 맞춤 문장을 만나는 버튼', en: 'Emotion picker: choose words for how you feel and open matching sentences' } },
@@ -344,6 +543,8 @@ export const projects = portfolio.projects.map(project => ({
   year: (project as { year?: string }).year,
   siteUrl: (project as { siteUrl?: string }).siteUrl,
   pinLast: (project as { pinLast?: boolean }).pinLast ?? false,
+  // A list card can point at a separate page of another project instead of its own detail page.
+  path: (project as { path?: string }).path,
   slug: project.id,
   category: project.type === 'uxui' ? 'UX/UI' : 'UI Design',
   shortDescription: project.summary,
@@ -351,6 +552,7 @@ export const projects = portfolio.projects.map(project => ({
   isPublished: project.published,
   detail: projectDetails[project.id] ?? { contentBlocks: [] },
 }))
+export const projectPath = (project: { slug: string; path?: string }) => project.path ?? `/work/${project.slug}`
 export function publishedProjects() {
   return projects.filter(project => project.isPublished).sort((a, b) => a.displayOrder - b.displayOrder)
 }

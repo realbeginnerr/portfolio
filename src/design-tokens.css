@@ -4,11 +4,13 @@
   --colors-primary-active: #CFDAE8;
   --colors-primary-disabled: #212C39;
   --colors-ink: #FFFFFF;
-  --colors-body: #A8B6C8;
+  --colors-body: #BECADA;
   --colors-body-strong: #CFDAE8;
   --colors-muted: #75859A;
   --colors-hairline: #364456;
   --colors-hairline-soft: #1C2836;
+  --colors-highlight: #BCD6F5;
+  --colors-on-highlight: #020A13;
   --colors-image-border: #253243;
   --colors-canvas: #020A13;
   --colors-surface-soft: #101C2A;
@@ -19,7 +21,7 @@
   --colors-surface-dark-elevated: #0C1724;
   --colors-on-primary: #020A13;
   --colors-on-dark: #FFFFFF;
-  --colors-on-dark-soft: #A8B6C8;
+  --colors-on-dark-soft: #BECADA;
   --colors-on-dark-tint: #FFFFFF;
   --colors-success: #4AA660;
   --colors-warning: #F8C166;
@@ -66,6 +68,7 @@
   --layout-project-detail-content-max: 1200px;
   --layout-project-detail-side: 320px;
   --layout-reading-content-max: 760px;
+  --layout-write-up-content-max: 724px;
   --layout-header-height: 64px;
   --layout-control-height: 40px;
   --layout-chip-height: 28px;
@@ -107,6 +110,11 @@
   --type-display-sm-font-weight: 400;
   --type-display-sm-line-height: 1.2;
   --type-display-sm-letter-spacing: -0.3px;
+  --type-write-up-title-font-family: Pretendard, Inter, sans-serif;
+  --type-write-up-title-font-size: 28px;
+  --type-write-up-title-font-weight: 400;
+  --type-write-up-title-line-height: 36px;
+  --type-write-up-title-letter-spacing: -0.3px;
   --type-title-lg-font-family: Pretendard, Inter, sans-serif;
   --type-title-lg-font-size: 22px;
   --type-title-lg-font-weight: 600;
@@ -187,6 +195,11 @@
   --type-display-sm-font-weight: 400;
   --type-display-sm-line-height: 1.5;
   --type-display-sm-letter-spacing: -0.04em;
+  --type-write-up-title-font-family: Pretendard, Inter, sans-serif;
+  --type-write-up-title-font-size: 28px;
+  --type-write-up-title-font-weight: 400;
+  --type-write-up-title-line-height: 36px;
+  --type-write-up-title-letter-spacing: -0.04em;
   --type-title-lg-font-family: Pretendard, Inter, sans-serif;
   --type-title-lg-font-size: 22px;
   --type-title-lg-font-weight: 600;

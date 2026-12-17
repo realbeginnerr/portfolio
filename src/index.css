@@ -21,13 +21,16 @@ button:disabled { cursor: not-allowed; }
 :focus-visible { outline: 1px solid var(--colors-primary); outline-offset: 2px; box-shadow: var(--focus-ring); }
 main:focus { outline: none; }
 main { min-height: 70vh; }
-:root { --gutter: var(--layout-gutter-mobile); }
+:root { --gutter: var(--layout-gutter-mobile); --header-space: calc(var(--layout-header-height) + var(--spacing-sm)); }
 .skip-link { position: fixed; top: -100px; left: var(--gutter); z-index: 20; padding: var(--spacing-sm) var(--spacing-md); background: var(--colors-primary); color: var(--colors-on-primary); }
 .skip-link:focus { top: 8px; }
-.site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-lg); height: var(--layout-header-height); padding-inline: var(--gutter); border-bottom: 1px solid var(--colors-glass-border); background: var(--colors-glass-header); -webkit-backdrop-filter: blur(var(--layout-glass-blur)) saturate(140%); backdrop-filter: blur(var(--layout-glass-blur)) saturate(140%); color: var(--colors-ink); }
+/* Floating pill header. The glass sits on ::before so the phone tab bar inside can stay fixed to the screen. */
+.site-header { position: sticky; top: var(--spacing-sm); z-index: 10; display: flex; align-items: center; justify-content: center; gap: var(--spacing-lg); width: fit-content; max-width: calc(100% - var(--layout-gutter-mobile) * 2); height: var(--layout-header-height); margin: var(--spacing-sm) auto 0; padding-inline: var(--spacing-lg) var(--spacing-sm); color: var(--colors-ink); }
+.site-header::before, .site-header nav { border: 1px solid var(--colors-glass-border); border-radius: var(--rounded-pill); background: var(--colors-glass-header); box-shadow: inset 0 1px 0 var(--colors-glass-highlight); -webkit-backdrop-filter: blur(var(--layout-glass-blur)) saturate(140%); backdrop-filter: blur(var(--layout-glass-blur)) saturate(140%); }
+.site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; }
 .brand { display: inline-flex; align-items: center; min-height: var(--layout-control-height); color: var(--colors-ink); font-weight: 500; text-decoration: none; }
 .header-controls, nav, .nav-links, .language-switch, .actions { display: flex; align-items: center; gap: var(--spacing-lg); }
-nav a, .language-switch button, .menu-toggle {
+nav a, .language-switch button {
   font-family: var(--type-nav-link-font-family); font-size: var(--type-nav-link-font-size);
   font-weight: var(--type-nav-link-font-weight); line-height: var(--type-nav-link-line-height);
   letter-spacing: var(--type-nav-link-letter-spacing);
@@ -35,10 +38,9 @@ nav a, .language-switch button, .menu-toggle {
 nav a { display: inline-flex; align-items: center; min-height: var(--layout-control-height); color: var(--colors-ink); text-decoration: none; }
 nav a.active { color: var(--colors-primary); text-decoration: underline; }
 .language-switch { gap: var(--spacing-xxs); }
-.language-switch button, .menu-toggle { min-height: var(--layout-control-height); padding: var(--spacing-xs) var(--spacing-sm); border: 1px solid var(--colors-glass-border); border-radius: var(--rounded-md); color: var(--colors-ink); background: var(--colors-glass-surface); }
+.language-switch button { min-height: var(--layout-control-height); padding: var(--spacing-xs) var(--spacing-sm); border: 1px solid var(--colors-glass-border); border-radius: var(--rounded-md); color: var(--colors-ink); background: var(--colors-glass-surface); }
 .language-switch button.active { background: var(--colors-primary); border-color: var(--colors-primary); color: var(--colors-on-primary); }
 .language-switch button:active, .button:active { background: var(--colors-primary-active); color: var(--colors-on-primary); }
-.menu-toggle { display: none; }
 .page { width: min(var(--layout-content-max), calc(100% - var(--layout-gutter-mobile) * 2)); margin-inline: auto; padding: var(--spacing-section) 0; }
 .page.narrow { max-width: var(--layout-reading-content-max); }
 .hero { --hero-scrim: color-mix(in srgb, var(--colors-surface-dark) 35%, transparent); color: var(--colors-on-dark); display: flex; flex-direction: column; justify-content: center; min-height: var(--layout-hero-height); width: 100%; background-color: var(--colors-surface-dark); background-blend-mode: normal, lighten; background-position: center; background-size: cover; background-repeat: no-repeat; margin-bottom: var(--spacing-section); }
@@ -68,7 +70,7 @@ p { margin: 0 0 var(--spacing-md); }
 .eyebrow { margin-bottom: var(--spacing-lg); color: var(--colors-body-strong); }
 .lead { margin-top: var(--spacing-lg); max-width: var(--layout-reading-content-max); }
 .actions { flex-wrap: wrap; gap: var(--spacing-sm); margin-top: var(--spacing-xl); }
-.hero .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: max-content; max-width: 100%; align-items: stretch; }
+.hero .actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: max-content; max-width: 100%; align-items: stretch; }
 .hero .actions .button { min-width: 0; }
 /* Dark hero: light text, secondary-on-dark button, light focus ring. */
 .hero .actions .button:not(.secondary) { border-color: var(--colors-primary); background: var(--colors-primary); color: var(--colors-on-primary); }
@@ -97,9 +99,10 @@ img.thumb { display: block; width: 100%; height: auto; padding: 0; object-fit: c
   font-weight: var(--type-button-font-weight); line-height: var(--type-button-line-height);
   letter-spacing: var(--type-button-letter-spacing);
 }
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--layout-control-height); padding: 0 calc(var(--spacing-md) + var(--spacing-xxs)); border: 1px solid var(--colors-primary); border-radius: var(--rounded-md); background: var(--colors-primary); color: var(--colors-on-primary); text-decoration: none; text-align: center; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--layout-control-height); padding: 0 calc(var(--spacing-md) + var(--spacing-xxs)); border: 1px solid var(--colors-primary); border-radius: var(--rounded-pill); background: var(--colors-primary); color: var(--colors-on-primary); text-decoration: none; text-align: center; }
 .button.secondary { border-color: var(--colors-glass-border); background: var(--colors-glass-surface); -webkit-backdrop-filter: blur(var(--layout-glass-blur)); backdrop-filter: blur(var(--layout-glass-blur)); color: var(--colors-ink); }
-.button.secondary:active { background: var(--colors-surface-card); color: var(--colors-ink); }
+/* Ghost buttons share one pressed state. */
+.button.secondary:active { border-color: var(--colors-primary-active); background: var(--colors-primary-active); color: var(--colors-on-primary); }
 .button:disabled, .button[aria-disabled="true"] { background: var(--colors-primary-disabled); border-color: var(--colors-primary-disabled); color: var(--colors-muted); pointer-events: none; }
 .text-link { display: inline-flex; align-items: center; min-height: var(--layout-control-height); margin-top: var(--spacing-md); color: var(--colors-primary); text-decoration: underline; font-family: var(--type-body-md-font-family); font-size: var(--type-body-md-font-size); font-weight: var(--type-body-md-font-weight); line-height: var(--type-body-md-line-height); letter-spacing: var(--type-body-md-letter-spacing); }
 .card ul { padding-left: var(--spacing-lg); margin: var(--spacing-md) 0 0; }
@@ -118,28 +121,19 @@ img.thumb { display: block; width: 100%; height: auto; padding: 0; object-fit: c
 /* The pricing button is the secondary action on the contact band, so it is outlined. */
 .button.on-primary-outline { border-color: var(--colors-primary); background: transparent; color: var(--colors-ink); }
 .cta-band :focus-visible { outline-color: var(--colors-ink); box-shadow: none; }
-/* The contact button is the silver main action on the dark glass band. */
-.cta-band .button.secondary { border-color: var(--colors-primary); background: var(--colors-primary); color: var(--colors-on-primary); }
-.cta-band .button.secondary:active { border-color: var(--colors-primary-active); background: var(--colors-primary-active); color: var(--colors-on-primary); }
 .project-detail .project-navigation { display: none; }
-.site-footer { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--spacing-xs); padding: var(--spacing-cta) var(--gutter); border-top: 1px solid var(--colors-glass-border); background: var(--colors-surface-dark); color: var(--colors-on-dark-soft); }
-.site-footer, .site-footer p, .site-footer a { font-family: var(--type-body-sm-font-family); font-size: var(--type-body-sm-font-size); font-weight: var(--type-body-sm-font-weight); line-height: var(--type-body-sm-line-height); letter-spacing: var(--type-body-sm-letter-spacing); }
+.site-footer { display: flex; justify-content: center; align-items: baseline; white-space: nowrap; gap: var(--spacing-md); padding: var(--spacing-cta) var(--gutter); border-top: 1px solid var(--colors-glass-border); background: var(--colors-surface-dark); color: var(--colors-on-dark-soft); }
+.site-footer, .site-footer a { font-family: var(--type-body-sm-font-family); font-size: var(--type-body-sm-font-size); font-weight: var(--type-body-sm-font-weight); line-height: var(--type-body-sm-line-height); letter-spacing: var(--type-body-sm-letter-spacing); }
 .site-footer strong { color: var(--colors-on-dark); font-weight: 500; }
 /* The email link takes only the text height; the pseudo-element keeps a 40px click area. */
 .site-footer a { position: relative; display: inline-flex; align-items: center; color: var(--colors-on-dark); }
 .site-footer a::after { content: ""; position: absolute; inset: 50% 0 auto; height: var(--layout-control-height); transform: translateY(-50%); }
-.site-footer p { margin: 0; }
-/* Name, role and email share one line; they wrap only when the screen is too narrow. */
-.footer-brand { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: var(--spacing-sm); }
+/* Name, email and copyright stay on one line (2026-12-17(목) 대표님); phones use the smaller label size so they fit. */
+@media (max-width: 767px) { .site-footer { gap: var(--spacing-xs); } .site-footer, .site-footer a { font-size: var(--type-label-sm-font-size); } }
 img { max-width: 100%; height: auto; }
 @media (min-width: 768px) { :root { --gutter: var(--layout-gutter-tablet); } }
 @media (min-width: 1024px) { :root { --gutter: var(--layout-gutter-desktop); } .grid.projects { grid-template-columns: repeat(var(--layout-project-columns-desktop), minmax(0, 1fr)); } }
 @media (max-width: 767px) {
-  .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: var(--layout-control-height); padding: 0; }
-  .header-controls { display: none; position: absolute; top: var(--layout-header-height); left: 0; right: 0; padding: var(--spacing-lg) var(--gutter); border-bottom: 1px solid var(--colors-glass-border); background: var(--colors-glass-menu);align-items: stretch; flex-direction: column; }
-  .header-controls.is-open { display: flex; }
-  .header-controls nav, .header-controls .nav-links { flex-direction: column; align-items: stretch; gap: var(--spacing-xs); }
-  .language-switch { align-self: flex-start; }
   .hero, .grid, .grid.three, .grid.projects { grid-template-columns: 1fr; }
   h1 { font-family: var(--type-display-xl-mobile-font-family); font-size: var(--type-display-xl-mobile-font-size); font-weight: var(--type-display-xl-mobile-font-weight); line-height: var(--type-display-xl-mobile-line-height); letter-spacing: var(--type-display-xl-mobile-letter-spacing); }
 }
@@ -186,12 +180,22 @@ p.status-message.is-error { border-left-color: var(--colors-error); }
 .project-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-xl); width: min(var(--layout-project-detail-content-max), calc(100% - var(--layout-gutter-mobile) * 2)); margin-inline: auto; padding-block: var(--spacing-xxl) var(--spacing-detail-end-mobile); }
 @media (min-width: 768px) { .project-layout { padding-bottom: var(--spacing-detail-end-tablet); } }
 .project-header, .project-content { min-width: 0; }
-.project-header h1 { overflow-wrap: anywhere; margin-bottom: 0; }
-@media (min-width: 768px) {
-  .project-header h1 { font-family: var(--type-display-md-font-family); font-size: var(--type-display-md-font-size); font-weight: var(--type-display-md-font-weight); line-height: var(--type-display-md-line-height); letter-spacing: var(--type-display-md-letter-spacing); }
-}
-.project-header .lead { margin-top: var(--spacing-lg); margin-bottom: 0; white-space: pre-line; }
-.project-metadata { display: flex; flex-direction: column; gap: var(--spacing-xxs); margin: var(--spacing-lg) 0 0; padding: var(--spacing-lg); border-radius: var(--rounded-lg); color: var(--colors-body-strong); }
+/* The side-panel title and the titles inside the write-up share one role, write-up-title (28px / 36px, Carbon heading-04). */
+.project-header h1 { overflow-wrap: anywhere; margin-bottom: 0; font-family: var(--type-write-up-title-font-family); font-size: var(--type-write-up-title-font-size); font-weight: var(--type-write-up-title-font-weight); line-height: var(--type-write-up-title-line-height); letter-spacing: var(--type-write-up-title-letter-spacing); }
+.project-header .lead { margin-top: calc(var(--spacing-lg) * 2.25); margin-bottom: 0; white-space: pre-line; }
+/* Contents list between the work information and the introduction; same spacing as the other panel groups. */
+.project-toc { display: block; margin-top:calc(var(--spacing-lg) * 2.25); color: var(--colors-body-strong); }
+/* Rows are spaced like the project information above (spacing.xxs between lines). */
+.project-toc h2 { margin: 0 0 var(--spacing-xxs); font: inherit; font-weight: 700; color: var(--colors-ink); }
+.project-toc ul { display: flex; flex-direction: column; gap: var(--spacing-xxs); margin: 0; padding: 0; list-style: none; }
+.project-toc li, .project-toc ul > li + li { margin: 0; }
+.project-toc li.grouped { padding-left: var(--spacing-md); }
+.project-toc button { display: block; width: 100%; padding: 0;border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; text-underline-offset: var(--spacing-xxs); cursor: pointer; }
+/* No underline at rest so the list stays clean; it appears on hover and keyboard focus to show the item can be pressed. */
+.project-toc button:hover, .project-toc button:focus-visible { text-decoration: underline; }
+/* Leave room for the floating header when jumping to a section. */
+.project-content .project-text { scroll-margin-top: calc(var(--layout-header-height) + var(--spacing-xl)); }
+.project-metadata { display: flex; flex-direction: column; gap: var(--spacing-xxs); margin: calc(var(--spacing-lg) * 1.5) 0 0; padding: 0; color: var(--colors-body-strong); }
 .project-metadata > div { min-width: 0; }
 /* Each item is one line, "label: value", in the body font; only the label is bold. */
 .project-metadata dt, .project-metadata dd { display: inline; font: inherit; }
@@ -201,20 +205,37 @@ p.status-message.is-error { border-left-color: var(--colors-error); }
 .project-metadata dd li + li::before { content: ", "; }
 .project-metadata dd { margin: 0; overflow-wrap: anywhere; }
 .project-metadata ul { list-style: none; padding: 0; margin: 0; }
+/* Links to the project's separate pages run on after their label, separated by commas like the other rows. */
+/* The shared text-link adds a 40px height and a top margin; inside this panel the links use the same tight line spacing as the other rows. */
+.project-metadata .project-related .text-link { display: inline; min-height: 0; margin-top: 0; font: inherit; color: var(--colors-body-strong); }
+/* Round glass "back to top" button at the bottom-right of long project pages; on phones it sits above the bottom menu. */
+.scroll-top { position: fixed; z-index: 9; right: var(--gutter); bottom: calc(var(--spacing-sm) * 2 + var(--layout-header-height) + env(safe-area-inset-bottom)); display: inline-flex; align-items: center; justify-content: center; width: calc(var(--layout-control-height) + var(--spacing-xs)); height: calc(var(--layout-control-height) + var(--spacing-xs)); padding: 0; border: 1px solid var(--colors-glass-border); border-radius: var(--rounded-pill); background: color-mix(in srgb, var(--colors-glass-header), var(--colors-ink) 10%); box-shadow: inset 0 1px 0 var(--colors-glass-highlight); -webkit-backdrop-filter: blur(var(--layout-glass-blur)) saturate(140%); backdrop-filter: blur(var(--layout-glass-blur)) saturate(140%); color: var(--colors-ink); cursor: pointer; }
+.scroll-top:focus-visible { outline: 2px solid var(--colors-ink); outline-offset: 2px; }
+@media (min-width: 768px) { .scroll-top { bottom: var(--spacing-xl); } }
 @media (min-width: 1024px) {
   .project-layout { grid-template-columns: var(--layout-project-detail-side) minmax(0, 1fr); gap: var(--spacing-xxl); align-items: start; padding-bottom: var(--spacing-detail-end); width: min(var(--layout-project-detail-content-max), calc(100% - var(--layout-gutter-desktop) * 2)); }
-  /* Stays below the 64px header; scrolls on its own only when the screen is too short for it. */
-  .project-header { position: sticky; top: calc(var(--layout-header-height) + var(--spacing-xxl)); max-height: calc(100vh - var(--layout-header-height) - var(--spacing-xxl) * 2); overflow-y: auto; }
+  /* The side panel scrolls together with the content for now (the pinned panel and its own scrollbar were removed 2026-12-15(화); to be reconsidered). */
 }
 .project-blocks { display: flex; flex-direction: column; gap: var(--spacing-xxl); }
 .project-image { margin: 0; min-width: 0; }
 .project-image img { display: block; box-sizing: border-box; border: 1px solid var(--colors-image-border); background: var(--colors-on-dark);max-width: 100%; height: auto; width: auto; margin-inline: auto; object-fit: contain; }
 .project-image a { display: block; cursor: zoom-in; }
-.project-image-hint { margin: var(--spacing-lg) 0 0; }
-.project-image figcaption { margin-top: var(--spacing-sm); text-align: center; }
+/* Every work detail page uses one width for images and text, with or without text (2026-12-17(목) 대표님). */
+.project-image, .project-image-group { width: 100%; max-width: var(--layout-write-up-content-max); margin-inline: auto; }.project-image figcaption { margin-top: var(--spacing-sm); text-align: center; }
 .project-image-group { display: grid; gap: var(--spacing-lg); align-items: start; }
-.project-text { width: 100%; max-width: var(--layout-reading-content-max); margin-inline: auto; overflow-wrap: anywhere; }
-.project-text h2 { margin-bottom: var(--spacing-lg); }
+.project-text { width: 100%; max-width: var(--layout-write-up-content-max); margin-inline: auto; overflow-wrap: anywhere; }
+/* Section titles inside a write-up (1. Background ...) use title-lg; the write-up's own title uses write-up-title (2026-12-15(화) 대표님: one step smaller each time). */
+.project-text h2 { margin-bottom: var(--spacing-lg); font-family: var(--type-title-lg-font-family); font-size: var(--type-title-lg-font-size); font-weight: var(--type-title-lg-font-weight); line-height: var(--type-title-lg-line-height); letter-spacing: var(--type-title-lg-letter-spacing); }
+.project-title h2 { font-family: var(--type-write-up-title-font-family); font-size: var(--type-write-up-title-font-size); font-weight: var(--type-write-up-title-font-weight); line-height: var(--type-write-up-title-line-height); letter-spacing: var(--type-write-up-title-letter-spacing); }
+/* Carbon lists add no space between items (the line height separates them). */
+.project-text ul > li, .project-text ul > li + li { margin: 0; }
+/* A second write-up title on the same page is set off from the previous one by a divider (2026-12-15(화) 대표님). */
+.project-title:not(:first-child) { margin-top: calc(var(--spacing-xxl) * 2); padding-top: calc(var(--spacing-xxl) * 3); border-top: 1px solid var(--colors-hairline); }
+/* A group title sits one size above the write-up titles it covers, and the first of them follows it without a second divider. */
+.project-group h2 { font-family: var(--type-display-md-font-family); font-size: var(--type-display-md-font-size); font-weight: var(--type-display-md-font-weight); line-height: var(--type-display-md-line-height); letter-spacing: var(--type-display-md-letter-spacing); }
+.project-group + .project-title { margin-top: 0; padding-top: 0; border-top: 0; }
+/* Highlight for the key point of a write-up body (light blue marker; not bold, because bold is already used for numbered titles). */
+.project-text mark { padding: 0 var(--spacing-xxs); border-radius: var(--rounded-xs); background: var(--colors-highlight); color: var(--colors-on-highlight); }
 .project-text p { white-space: pre-line; }
 .project-text p:last-child { margin-bottom: 0; }
 .project-text ul { margin-top: 0; }
@@ -274,7 +295,7 @@ main .cta-band.cta-full { width: 100%; margin: 0; padding-block: var(--spacing-s
 :root { --card-padding: var(--spacing-xxl); }
 @media (max-width: 767px) { :root { --card-padding: var(--spacing-xl); } }
 /* Glass panels: translucent fill, thin light border, top highlight and a blurred backdrop. */
-.services .card, .about-cards .card, .project-metadata, .price-tiers > article {
+.services .card, .about-cards .card, .price-tiers > article {
   border: 1px solid var(--colors-glass-border);
   background-color: var(--colors-glass-surface);
   -webkit-backdrop-filter: blur(var(--layout-glass-blur)) saturate(140%);
@@ -330,17 +351,43 @@ nav a.nav-cta, nav a.nav-cta.active { color: var(--colors-on-primary); text-deco
 .language-switch button, .language-switch button.active, .language-switch button:active { min-width: var(--spacing-xl); padding: 0; border: 0; background: transparent; color: var(--colors-body); }
 .language-switch button.active { color: var(--colors-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 /* Desktop: the page links sit in the center of the header, the button and language switch stay on the right. */
-@media (min-width: 1024px) { .nav-links { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; } }
+/* Tablet and desktop: the pill hugs its content in one row: name, page links, language, inquiry button. */
+@media (min-width: 768px) {
+  .header-controls, .site-header nav { display: contents; }
+  /* The same gap (spacing.xxl) from the name to the links and from the links to the button (2026-12-17(목) 대표님). */
+  .site-header { gap: var(--spacing-xxl); }
+  .site-header .brand { order: 1; }
+  .site-header .nav-links { order: 2; white-space: nowrap; }
+  .site-header .nav-cta { order: 4; }
+}
 /* Desktop: the inquiry button is the right-most control, after the language switch. */
-@media (min-width: 1024px) { .header-controls nav { order: 1; } }
 /* The language switch is a secondary control, so its text is smaller than the menu (40px height kept). */
 .language-switch button { font-size: var(--type-label-sm-font-size); }
-.header-cta { display: none; }
+/* It sits at the top-right corner, level with the header pill, and scrolls away with the page. */
+.language-switch { position: absolute; z-index: 11; top: calc(var(--spacing-sm) + (var(--layout-header-height) - var(--layout-control-height)) / 2); right: var(--gutter); }
+/* Tablet and desktop: the links live inside the header pill, so only the pill is glass. */
+.site-header nav a { justify-content: center; white-space: nowrap; }
+.site-header nav a:not(.nav-cta) { padding-inline: var(--spacing-md); border-radius: var(--rounded-pill); }
+.site-header nav a.active:not(.nav-cta) { background: var(--colors-glass-highlight); text-decoration: none; }
+.site-header .nav-links { gap: var(--spacing-xxs); }
+@media (min-width: 768px) { .site-header nav { gap: var(--spacing-sm); border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+/* Phones: the menu floats above the bottom edge as its own pill; a highlight slides to the current page. */
 @media (max-width: 767px) {
-  .header-cta { display: inline-flex; margin-left: auto; white-space: nowrap; }
-  .site-header { gap: var(--spacing-xs); }
-  .header-controls nav .nav-cta { display: none; }
+  /* The top pill holds only the name, so it needs no gap or side imbalance. */
+  .site-header { gap: 0; padding-inline: var(--spacing-lg); }
+  .header-controls { display: contents; }
+  .site-header nav { position: fixed; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - var(--gutter) * 2); bottom: calc(var(--spacing-sm) + env(safe-area-inset-bottom)); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: stretch; gap: 0; height: var(--layout-header-height); padding: var(--spacing-xs); }
+  .site-header .nav-links { display: contents; }
+  .site-header nav a:not(.nav-cta) { min-height: 0; padding-inline: var(--spacing-xxs); }
+  /* The inquiry button keeps the same 40px height and shape as the other inquiry buttons. */
+  .site-header nav .nav-cta { align-self: center; padding-inline: var(--spacing-xxs); }
+  .site-header nav a.active:not(.nav-cta) { background: none; }
+  .site-header nav::before { content: ""; position: absolute; z-index: -1; top: var(--spacing-xs); bottom: var(--spacing-xs); left: var(--spacing-xs); width: calc((100% - var(--spacing-xs) * 2) / var(--tab-count)); border-radius: var(--rounded-pill); background: var(--colors-glass-highlight); transform: translateX(calc(var(--tab-index) * 100%)); }
+  .site-header nav[data-tab="none"]::before { display: none; }
+  /* Room for the floating menu under the last line of the footer. */
+  .site-footer { padding-bottom: calc(var(--spacing-cta) + var(--header-space)); }
 }
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) { .site-header nav::before { transition: transform 0.3s ease; } }
 /* Phones use a shorter section rhythm; the gap above the footer stays. */
 @media (max-width: 767px) { :root { --spacing-section: var(--spacing-cta); } }
 .more { display: flex; justify-content: center; margin-top: var(--spacing-xxl); }
@@ -450,3 +497,6 @@ nav a.nav-cta, nav a.nav-cta.active { color: var(--colors-on-primary); text-deco
   .price-tiers.columns-3 > article { grid-row: span calc(var(--rows) + 2); }
   .price-tiers.columns-3 dl { grid-row: span var(--rows); }
 }
+/* The hero image runs behind the floating header; its visible height and card position stay the same. */
+.hero { margin-top: calc(var(--header-space) * -1); padding-top: var(--header-space); min-height: calc(var(--layout-hero-height) + var(--header-space)); }
+@media (max-width: 767px) { .hero { min-height: calc(var(--layout-hero-height-mobile) + var(--header-space)); } }

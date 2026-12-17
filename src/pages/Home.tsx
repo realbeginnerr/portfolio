@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 import useScrollReveal from '../hooks/useScrollReveal'
 import { Link } from 'react-router-dom'
 import type { Language } from '../App'
-import InquiryLink from '../components/InquiryLink'
 import portfolio from '../data/portfolio.json'
 import { publishedProjects } from '../data/projects'
 import ProjectCard from '../components/ProjectCard'
@@ -13,8 +12,8 @@ export default function Home({ language }: { language: Language }) {
   const text = portfolio.translations[language]
   const home = text.home
   const slides = home.slides.filter(slide => !slide.hidden)
-  // Home cards follow the section description: detail page, web/app, usability.
-  const kindOrder = ['detail', 'web', 'app']
+  // Home cards follow the section description: usability (kind "app"), web/app, detail page.
+  const kindOrder = ['app', 'web', 'detail']
   const featured = publishedProjects().filter(project => project.featured).sort((a, b) => kindOrder.indexOf(a.kind) - kindOrder.indexOf(b.kind))
   const trackRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
@@ -29,8 +28,6 @@ export default function Home({ language }: { language: Language }) {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     track.scrollTo({ left: index * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' })
   }
-  const inquiryButton =(location: 'home_hero') =>
-    <InquiryLink className="button secondary" language={language} location={location} label={home.contact} />
   return (
     <>
       <section className="hero" style={{ backgroundImage: `linear-gradient(var(--hero-scrim), var(--hero-scrim)), url("${import.meta.env.BASE_URL}images/hero-background.jpg")` }}>
@@ -51,7 +48,7 @@ export default function Home({ language }: { language: Language }) {
               <button type="button" className="hero-arrow" aria-label={home.slideNext} onClick={() => goToSlide(active + 1)} disabled={active === slides.length - 1}>›</button>
             </div>}
           </div>
-          <div className="actions"><Link className="button" to="/work">{home.viewWork}</Link>{inquiryButton('home_hero')}</div>
+          <div className="actions"><Link className="button" to="/work">{home.viewWork}</Link></div>
         </div>
         </div>
       </section>
