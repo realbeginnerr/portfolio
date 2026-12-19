@@ -70,6 +70,8 @@
   --layout-reading-content-max: 760px;
   --layout-write-up-content-max: 724px;
   --layout-service-card-min-height: 186px;
+  --layout-wide-table-min-width: 640px;
+  --layout-slide-table-min-width: 1224px;
   --layout-header-height: 64px;
   --layout-control-height: 40px;
   --layout-chip-height: 28px;

@@ -245,6 +245,65 @@ p.status-message.is-error { border-left-color: var(--colors-error); }
 .project-table thead th { background: var(--colors-surface-soft); color: var(--colors-ink); font-weight: 700; white-space: nowrap; }
 .project-table tbody th { color: var(--colors-ink); font-weight: 500; white-space: nowrap; }
 .project-table .num { text-align: right; }
+/* Many-column tables keep readable columns and scroll sideways instead of squeezing. */
+.project-table th, .project-table td { word-break: keep-all; }
+.project-table table:has(thead th:nth-child(4)) { min-width: var(--layout-wide-table-min-width); }
+/* A sentence that works as a small heading: only the colour changes. */
+.project-blocks p.subhead { color: var(--colors-ink); }
+/* Flow diagram: one box per step, top to bottom, joined by arrows. */
+.project-blocks .project-flow { display: flex; flex-direction: column; gap: var(--spacing-xl); margin: 0; padding: 0; list-style: none; }
+.project-flow > li { position: relative; word-break: keep-all; }
+.project-flow-box { padding: var(--spacing-sm) var(--spacing-md); border: 1px solid var(--colors-hairline); border-radius: var(--rounded-lg); background: var(--colors-surface-soft); color: var(--colors-ink); text-align: center; }
+/* A footnote sits outside its box, directly under it. */
+.project-flow > li > small { display: block; margin-top: var(--spacing-xxs); color: var(--colors-muted); font-size: var(--type-body-sm-font-size); }
+.project-flow > li:not(:last-child)::after { content: '↓'; position: absolute; top: 100%; left: 0; right: 0; line-height: var(--spacing-xl); text-align: center; color: var(--colors-muted); }
+.project-flow ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: var(--spacing-xs); margin: var(--spacing-xs) 0 0; padding: 0; list-style: none; }
+.project-flow ul li { padding: var(--spacing-xxs) var(--spacing-sm); border: 1px solid var(--colors-hairline); border-radius: var(--rounded-pill); color: var(--colors-body); font-size: var(--type-body-sm-font-size); }
+/* A short animation under the list item it illustrates. */
+.project-animation { display: block; max-width: 560px; margin: var(--spacing-sm) 0; }
+.project-animation img { display: block; width: 100%; height: auto; border: 1px solid var(--colors-hairline); border-radius: var(--rounded-lg); }
+/* Comparison: side by side while each picture can stay at least 260px wide, otherwise stacked. */
+.project-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--spacing-md); }
+/* Extra room underneath so the text that follows does not crowd the player. */
+.project-blocks .project-compare { margin-bottom: var(--spacing-xl); }
+.project-compare.single { grid-template-columns: 1fr; max-width: 560px; }
+.project-compare figure { margin: 0; min-width: 0; }
+.project-compare .project-animation { margin: 0; }
+.project-player { position: relative; }
+/* Play, stop and replay share one place, the corner, so the button never covers the picture or jumps. */
+.project-player button { position: absolute; right: var(--spacing-xs); bottom: var(--spacing-xs); padding: var(--spacing-xs) var(--spacing-md); border: 1px solid var(--colors-hairline); border-radius: var(--rounded-pill); background: color-mix(in srgb, var(--colors-canvas) 80%, transparent); color: var(--colors-ink); font: inherit; font-size: var(--type-body-sm-font-size); white-space: nowrap; cursor: pointer; }
+/* Playback position, as on a video: bar first, then elapsed / total time. */
+.project-progress { display: flex; align-items: center; gap: var(--spacing-xs); margin-top: var(--spacing-xs); color: var(--colors-muted); font-size: var(--type-body-sm-font-size); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.project-progress progress { flex: 1; min-width: 0; height: var(--spacing-xxs); appearance: none; border: 0; border-radius: var(--rounded-pill); background: var(--colors-hairline); overflow: hidden; }
+.project-progress progress::-webkit-progress-bar { background: var(--colors-hairline); }
+.project-progress progress::-webkit-progress-value { background: var(--colors-ink); }
+.project-progress progress::-moz-progress-bar { background: var(--colors-ink); }
+.project-compare figcaption { margin-top: var(--spacing-sm); color: var(--colors-ink); text-align: center; word-break: keep-all; }
+/* Sliding table: scrolls sideways on every screen, keeps the first column in place, and uses a thin faint scrollbar. */
+.project-table.slide { scrollbar-width: thin; scrollbar-color: var(--colors-hairline) transparent; }
+.project-table.slide table:has(thead th:nth-child(4)) { min-width: var(--layout-slide-table-min-width); }
+.project-table.slide th:first-child { position: sticky; left: 0; z-index: 1; }
+.project-table.slide table { cursor: grab; }
+.project-table.slide.dragging table { cursor: grabbing; user-select: none; }
+/* Floating "open full screen" button: see-through, so the text behind it stays readable. */
+.project-table-frame { position: relative; }
+.table-expand { position: absolute; top: var(--spacing-xs); right: var(--spacing-xs); z-index: 2; display: grid; place-items: center; width: var(--layout-chip-height); height: var(--layout-chip-height); padding: 0; border: 1px solid var(--colors-glass-border); border-radius: var(--rounded-pill); background: color-mix(in srgb, var(--colors-ink) 12%, transparent); color: var(--colors-ink); cursor: pointer; }
+.table-expand svg { width: 16px; height: 16px; }
+/* A table alone in its own window. From tablet width the columns share the window and the
+   header row stays on top; narrower screens keep readable columns and swipe. */
+.table-window { padding: var(--spacing-lg) var(--spacing-md); }
+.table-window h1 { margin: 0 0 var(--spacing-md); font-size: var(--type-write-up-title-font-size); line-height: var(--type-write-up-title-line-height); }
+.table-window p.subhead { margin: 0 0 var(--spacing-md); color: var(--colors-ink); }
+@media (min-width: 768px) {
+  .table-window .project-table.fit { overflow: visible; }
+  .table-window .project-table.fit table:has(thead th:nth-child(4)) { min-width: 0; width: 100%; table-layout: fixed; }
+  .table-window .project-table.fit th, .table-window .project-table.fit td { white-space: normal; overflow-wrap: anywhere; padding-inline: var(--spacing-xs); }
+  .table-window .project-table.fit thead th { position: sticky; top: 0; z-index: 1; }
+  .table-window .project-table.fit thead th:first-child { width: 12%; }
+}
+/* Even data columns, so one long cell does not stretch its column. */
+.project-table.slide thead th:not(:first-child) { width: 18%; }
+.project-table.slide tbody th { background: var(--colors-canvas); }
 .project-navigation { display: flex; flex-wrap: wrap; gap: var(--spacing-lg); align-items: center; justify-content: space-between; border-top: 1px solid var(--colors-hairline-soft); padding-block: var(--spacing-xl); margin-bottom: var(--spacing-section); }
 .project-navigation > a { min-width: 0; max-width: 100%; }
 /* Work filter and sort: both controls share a 40px row height. */

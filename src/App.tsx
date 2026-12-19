@@ -7,6 +7,7 @@ import About from './pages/About'
 import Pricing from './pages/Pricing'
 import { SHOW_PRICING_NAV } from './data/pricing'
 import Contact from './pages/Contact'
+import TableWindow from './pages/TableWindow'
 import { track } from './analytics'
 import InquiryLink from './components/InquiryLink'
 import { contactDetails } from './data/contact'
@@ -36,7 +37,10 @@ export default function App() {
   const tabIndex = tabs.findIndex(path => pathname === path || pathname.startsWith(`${path}/`))
 
   // Hash routes are tracked here. Filter, sort, and language changes are not new page views.
+  // A table opened in its own window shows only the table and is not counted as a page view.
+  const tableOnly = pathname.startsWith('/table/')
   useEffect(() => {
+    if (tableOnly) return
     const projectId = pathname.match(/^\/work\/([^/]+)\/?$/)?.[1]
     const known = portfolio.projects.some(project => project.id === projectId && project.published)
     const page = known ? 'project_detail' : pageNames[pathname] ?? 'not_found'
@@ -47,6 +51,8 @@ export default function App() {
     document.documentElement.lang = language
     try { localStorage.setItem('portfolioLang', language) } catch { /* Storage is optional. */ }
   }, [language])
+
+  if (tableOnly) return <Routes><Route path="/table/:slug/:sub/:block" element={<TableWindow language={language} />} /></Routes>
 
   return (
     <>

@@ -13,8 +13,19 @@ export interface ProjectImage {
   localized?: Partial<Record<'ko' | 'en', { imageUrl: string; originalWidth: number; originalHeight: number }>>
 }
 export type TextPart = { type: 'text' | 'strong' | 'highlight'; text: Localized } | { type: 'link'; text: Localized; href: string }
-export type TextItem = { type: 'paragraph'; parts: TextPart[] } | { type: 'list'; items: (Localized & { highlight?: Localized })[] }
-  | { type: 'table'; head: Localized[]; rows: Localized[][]; alignRight?: number[] }
+// seconds: length of one run of the GIF, used by the progress bar (update it when the file changes).
+export type Animation = { src: Localized; alt: Localized; seconds: number }
+// Shown under the title of write-up 1 and again under the staging question.
+const grapeDrag: Animation = { seconds: 5, src: { ko: 'images/projects/learning-website/grape-drag.gif', en: 'images/projects/learning-website/grape-drag-en.gif' }, alt: { ko: '비어 있는 포도송이의 1번 자리에 손가락으로 스티커를 끌어 붙이자 색종이가 터지며 ‘1번 미션 성공!’이 뜨는 움직이는 화면', en: 'A finger drags a sticker onto spot 1 of an empty grape bunch, confetti bursts and "Mission 1 complete!" appears' } }
+const grapeConfetti: Animation = { seconds: 4, src: { ko: 'images/projects/learning-website/grape-confetti.gif', en: 'images/projects/learning-website/grape-confetti-en.gif' }, alt: { ko: '비어 있는 포도송이의 1번 자리에 스티커가 저절로 붙고 색종이가 터지며 ‘1번 미션 성공!’이 뜨는 움직이는 화면', en: 'A sticker appears on spot 1 of an empty grape bunch by itself, confetti bursts and "Mission 1 complete!" appears' } }
+export type TextItem =
+  | { type: 'paragraph'; parts: TextPart[]; subhead?: boolean } | { type: 'list'; items: (Localized & { highlight?: Localized })[] }
+  | ({ type: 'animation' } & Animation)
+  // Animations side by side (stacked on narrow screens), each with its caption underneath.
+  | { type: 'compare'; items: (Animation & { caption: Localized })[] }
+  | { type: 'table'; head: Localized[]; rows: (Localized & { highlight?: Localized })[][]; alignRight?: number[]; slide?: boolean }
+  // A top-to-bottom flow diagram; a step may list what it contains.
+  | { type: 'flow'; steps: { title: Localized; details?: Localized[]; note?: Localized }[] }
 export type TextBody = string | TextItem[]
 // Most text blocks use the same structure in both languages; each Localized value carries the translation.
 const both = (items: TextItem[]): { ko: TextItem[]; en: TextItem[] } => ({ ko: items, en: items })
@@ -307,40 +318,129 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         pageTitle: { ko: '프로젝트 대시보드 사용성 개선', en: 'Project Dashboard Usability Improvement' },
         contentBlocks: [
         { id: 'group-common', order: 6.5, type: 'text', heading: { ko: '모든 프로젝트 공통', en: 'Common to all projects' }, body: {}, groupTitle: true },
-        { id: 'title-mission-result', order: -1.15, type: 'text', heading: { ko: '1. 미션 성공/실패 화면', en: '1. Mission success and failure screens' }, body: {} },
-        { id: 'mission-background', order: -1.14, type: 'text', heading: { ko: '배경', en: 'Background' },
-          body: both([
-            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '미션 성공/실패 화면은 이 서비스의 핵심 경험이다. 하루의 정해진 미션을 달성했을 때 기억에 남을 만큼 긍정적인 경험을 하게 해야 한다. 달성에 실패하더라도 작위적이지 않은, 적당한 수준의 긍정적이고 동기부여가 되는 감정을 느끼게 해야 한다.', en: 'The mission success and failure screens are the core experience of this service. Completing the day’s mission should feel good enough to be remembered. Even when the mission fails, the screen should leave a moderately positive, motivating feeling that does not seem forced.' } }] },
-            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '습관 형성 앱은 보통 미션을 달성하면 폭죽을 터뜨리는 정도의 애니메이션 효과를 제공한다. 그보다 더 강력해야 한다고 생각했다.', en: 'Habit apps usually show something like a fireworks animation when a mission is done. I thought this needed to be stronger than that.' } }] },
-          ]) },
-        { id: 'mission-question', order: -1.13, type: 'text', heading: { ko: '고민', en: 'The question' },
-          body: both([
-            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '어떤 경험이어야 기억에 남을지 알기 위해, 내가 노력해서 무언가를 달성한 뒤 기억에 남은 경험을 떠올려 봤다.', en: 'To find out what makes an experience memorable, I looked back at moments after I had worked for something and achieved it.' } }] },
-            { type: 'list', items: [
-              { ko: '수능 결과가 잘 나왔을 때, 나보다 더 기뻐해 주던 부모님의 모습을 본 것', en: 'When my college entrance exam results came out well, seeing my parents even happier than I was' },
-              { ko: '처음 만든 카스테라가 제법 먹음직스럽게 나왔을 때. 엄청 뿌듯해서 사진을 찍어 주변 사람들에게 보여 주거나, 또 만들어 나눠 주고 싶었다.', en: 'When my first castella cake came out looking really tasty. I was so proud that I wanted to take photos to show people, or bake more to share.' },
-              { ko: '악보 없이 처음부터 끝까지 치고 싶던 아주 어려운 피아노곡을 그렇게 칠 수 있었을 때. 다만 실력이 점점 늘었고 명확한 완료 지점이 없어서 기억에 남는 한순간은 없다. 연습하며 표시해 둔 형광펜 투성이 악보를 가끔 들여다볼 때마다 뿌듯했다.', en: 'When I could finally play a very hard piano piece from start to end without the score. My skill grew gradually and there was no clear finish line, so no single moment stands out. I felt proud whenever I looked at the score covered in highlighter marks from practice.' },
+        { id: 'title-mission-result', order: -1.15, type: 'text', heading: { ko: '1. 미션 성공 화면', en: '1. Mission success screen' }, body: {} },
+        // The usual confetti (for comparison) first, then the proposed drag-to-stick.
+        { id: 'mission-preview', order: -1.148, type: 'text', body: both([
+            { type: 'compare', items: [
+              { ...grapeConfetti, caption: { ko: '일반적인 방식: 폭죽만 터뜨림', en: 'The usual way: confetti only' } },
+              { ...grapeDrag, caption: { ko: '제안하는 방식: 직접 끌어 붙이기', en: 'The proposed way: drag it on yourself' } },
             ] },
           ]) },
-        { id: 'mission-insight', order: -1.12, type: 'text', heading: { ko: '인사이트', en: 'Insights' },
+        { id: 'mission-flow', order: -1.145, type: 'text',
           body: both([
-            { type: 'paragraph', parts: [{ type: 'highlight', text: { ko: '특정한 ‘순간’을 생생하게 머릿속에 그릴 수 있도록 만들어 줘야 한다.', en: 'The service has to create a specific "moment" that people can picture vividly in their minds.' } }, { type: 'text', text: { ko: ' 피아노곡의 뿌듯함도 아주 긍정적인 경험이었지만, ‘순간’으로 남지 않아 또렷이 떠오르는 장면이 없다.', en: ' The pride from the piano piece was also very positive, but it did not stay as a moment, so no clear scene comes to mind.' } }] },
-            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '혼자 기뻐하고 마는 것이 아니라 주변 사람과 나누고 싶은 일로 만들어야 한다. 예를 들면 다음과 같다.', en: 'It should be something people want to share with those around them, not just enjoy alone. For example:' } }] },
-            { type: 'list', items: [
-              { ko: '부모님이 좋아할 만한 일', en: 'Something that would make their parents happy' },
-              { ko: '친구들에게 자랑하고 싶은 일', en: 'Something they would want to show off to friends' },
+            { type: 'flow', steps: [
+              { title: { ko: '목표: 리텐션 높이기', en: 'Goal: raise retention' } },
+              { title: { ko: '리텐션과 상관관계 높은 요소 찾아내기', en: 'Find the factors that correlate with retention' }, details: [
+                { ko: '1. 첫날 첫 포도알 스티커 획득하는 것', en: '1. Earning the first grape sticker on day one' },
+                { ko: '2. 내 목표를 직접 정하는 것', en: '2. Setting my own goal' },
+                { ko: '3. 첫 주에 이틀 이상 포도알 획득하는 것', en: '3. Earning grapes on two or more days in the first week' },
+              ], note: { ko: '* 포도알: 미션 성공시 붙여주는 포도알 스티커', en: '* Grape: the sticker given when a mission succeeds' } },
+              { title: { ko: 'Amplitude에 이벤트 만들기', en: 'Add events in Amplitude' } },
+              { title: { ko: '아직 사용자가 없어 일단 1번이라고 가정함', en: 'No users yet, so assume number 1 for now' } },
+              { title: { ko: '포도알을 붙일 때의 감정을 극대화하는 방법', en: 'Ways to maximize the feeling of adding a grape' } },
+              { title: { ko: '어떻게 연출하면 좋을까?', en: 'How should the moment be staged?' }, details: [
+                { ko: '직접 끌어다 붙이기', en: 'Drag it on yourself' },
+                { ko: '완성된 모습 미리 비추기', en: 'Preview the finished bunch' },
+                { ko: '한 일이 알에 남기', en: 'The work stays in the grape' },
+              ] },
+              { title: { ko: '실패감정 최소화 방법', en: 'Ways to minimize the feeling of failure' } },
             ] },
-            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '부모님과 친구 말고 또 누가 있을지도 생각해 봤다. 별로 친하지 않은 사람은 내 기쁜 일을 진심으로 축하해 주지 않고, 그들이 기뻐해도 나까지 크게 기뻐지지 않는다. 다만 예외가 있다. 어려운 상황에 처한 사람에게 내가 도움이 되었을 때는 기분이 좋다.', en: 'I also thought about who else there might be besides parents and friends. People I am not close to do not truly celebrate my good news, and even if they are happy, it does not make me much happier. There is one exception: it feels good when I have helped someone in a difficult situation.' } }] },
+          ]) },
+        { id: 'mission-background', order: -1.14, type: 'text', heading: { ko: '목표: 리텐션 높이기', en: 'Goal: raise retention' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '이 프로젝트의 목표는 리텐션(재방문)을 높이는 것이다.', en: 'The goal of this project is to raise retention.' } }] },
+            { type: 'table', head: [{ ko: '항목', en: 'Item' }, { ko: '내용', en: 'Details' }], rows: [
+              [{ ko: '프로젝트 목표', en: 'Project goal' }, { ko: '리텐션(재방문) 높이기: 성공해도, 못 해도 다시 오고 싶은 경험 주기', en: 'Raise retention: give an experience that makes people want to return whether they succeed or not', highlight: { ko: '리텐션(재방문) 높이기', en: 'Raise retention' } }],
+              [{ ko: '확인 지표', en: 'Metric' }, { ko: '일주일 안에 다시 온 비율', en: 'Share of users who return within a week' }],
+              [{ ko: '타겟 퍼소나', en: 'Target personas' }, { ko: '나(팀장): 팀원이 어디서 멈췄는지 알고 싶음 / 홍길동(직장인): 주말에만 작업해 흐름이 자주 끊김 / 홍길순(비개발자): 설정 단계에서 막히면 혼자 못 풂', en: 'Me (team lead): wants to know where teammates stopped / Hong Gil-dong (office worker): works only on weekends, so momentum often breaks / Hong Gil-sun (non-developer): cannot get past setup problems alone' }],
+              [{ ko: '챌린지 1 (성공시)', en: 'Challenge 1 (on success)' }, { ko: '포도알이 붙는 순간의 감정이 약하다', en: 'The moment a grape is added feels weak' }],
+              [{ ko: '챌린지 2 (실패시)', en: 'Challenge 2 (on failure)' }, { ko: '막히거나 밀리면 다시 올 이유가 없어진다', en: 'Once stuck or behind, there is no reason to come back' }],
+            ] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '위 표의 퍼소나·시나리오·점수는 사용자 조사 없이 세운 가정이다.', en: 'The personas, scenarios, and scores in the table above are assumptions, not based on user research.' } }] },
+          ]) },
+        { id: 'mission-question', order: -1.13, type: 'text', heading: { ko: '상관관계 높은 요소 찾기', en: 'Finding correlated factors' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '미션에 성공했을 때의 긍정적인 경험이 리텐션을 높일 것이라는 가설을 세웠다.', en: 'My hypothesis is that a positive experience on completing a mission will raise retention.' } }] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '먼저 아래 3가지 행동이 리텐션과 상관관계가 있는지 확인해 보려고 했다.', en: 'First, I wanted to check whether these three actions correlate with retention.' } }] },
+            { type: 'list', items: [
+              { ko: '1. 첫날 첫 포도알 스티커 획득하는 것', en: '1. Earning the first grape sticker on day one' },
+              { ko: '2. 내 목표를 직접 정하는 것', en: '2. Setting my own goal' },
+              { ko: '3. 첫 주에 서로 다른 날 이틀 이상 포도알 획득하는 것', en: '3. Earning grapes on two or more different days in the first week' },
+            ] },
+          ]) },
+        { id: 'mission-events', order: -1.128, type: 'text', heading: { ko: 'Amplitude에 이벤트 만들기', en: 'Add events in Amplitude' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '3가지 행동을 확인할 수 있도록 Amplitude에 이벤트를 만들었다.', en: 'I added events in Amplitude so the three actions can be checked.' } }] },
+            { type: 'table', head: [{ ko: '이벤트', en: 'Event' }, { ko: '기록되는 때', en: 'Recorded when' }, { ko: '역할', en: 'Role' }], rows: [
+              [{ ko: 'grape_added', en: 'grape_added' }, { ko: '포도알 스티커를 획득할 때', en: 'A grape sticker is earned' }, { ko: '1번·3번 행동 확인', en: 'Checks actions 1 and 3' }],
+              [{ ko: 'grape_removed', en: 'grape_removed' }, { ko: '붙인 포도알을 뗄 때', en: 'A grape is taken off' }, { ko: '잘못 누른 기록 걸러 내기', en: 'Filters out accidental taps' }],
+              [{ ko: 'goal_saved', en: 'goal_saved' }, { ko: '내 목표를 만들거나 바꿔 저장할 때', en: 'My goal is created or changed and saved' }, { ko: '2번 행동 확인', en: 'Checks action 2' }],
+              [{ ko: 'goal_completed', en: 'goal_completed' }, { ko: '목표의 포도알을 모두 모았을 때', en: 'All grapes of a goal are collected' }, { ko: '목표 달성 확인', en: 'Checks goal completion' }],
+            ] },
+          ]) },
+        { id: 'mission-assumption', order: -1.126, type: 'text', heading: { ko: '아직 사용자가 없어 일단 1번이라고 가정함', en: 'No users yet, so assume number 1 for now' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '아직은 사용자가 없어서 일단 1번이 가장 관련이 클 것이라고 가정했다.', en: 'There are no users yet, so I assumed for now that number 1 matters most.' } }] },
+          ]) },
+        { id: 'mission-success-ideas', order: -1.116, type: 'text', heading: { ko: '성공감정 극대화 방법', en: 'Ways to maximize the feeling of success' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '포도알을 붙일 때의 감정을 극대화하는 방법을 아이데이션했다.', en: 'I ideated ways to maximize the feeling of adding a grape.' } }] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '긍정적 경험을 아이데이션할 때 주의할 점이 있다. 그 감정이 “더 강해야 한다”는 것은 맞지만, 반드시 “화면 안에서 감정을 극대화하기”일 필요는 없다. 화면 연출을 화려하게 키우는 대신, 화면 밖에서 기억에 남을 장면이 생기게 하는 것도 좋다.', en: 'One caution when ideating positive experiences: the feeling should indeed be "stronger", but that does not have to mean "maximizing emotion on the screen". Instead of making the on-screen effects flashier, it can also be good to create a memorable scene outside the screen.' } }] },
+            { type: 'paragraph', subhead: true, parts: [{ type: 'text', text: { ko: '챌린지 1 (성공시): 포도알이 붙는 순간의 감정이 약하다', en: 'Challenge 1 (on success): the moment a grape is added feels weak' } }] },
+            { type: 'table', head: [{ ko: '항목', en: 'Item' }, { ko: '🥇 1. 포도알 스티커 붙이는 순간 연출', en: '🥇 1. The moment the grape sticker goes on' }, { ko: '2. 앱 화면 캡쳐', en: '2. App screen capture' }, { ko: '3. 팀 기여', en: '3. Team contribution' }, { ko: '4. 구간 배지', en: '4. Stage badges' }, { ko: '5. 출시 후 장면', en: '5. After-launch scene' }], slide: true, rows: [
+              [{ ko: '솔루션', en: 'Solution' }, { ko: '미션을 마치면 알이 올라와 송이의 빈자리에 붙고, 붙는 순간 가볍게 튀는 움직임. 이어서 “이제 ○○이 완성됐어요”라고 방금 해낸 일을 이름으로 알려 주고 다음 알의 제목을 보여 주기. 움직임 줄이기를 켠 사람에게는 움직임 없이 바로 표시', en: 'When a mission is done, a grape rises into an empty spot on the bunch with a light bounce. Then "○○ is now complete" names what was just achieved and shows the next grape’s title. People with reduced motion see the result right away, without animation' }, { ko: '첫 화면·중간·출시 전 3번 주간 모임에서 정해진 짝꿍끼리 1:1 피드백(좋은 점 1개, 막힌 점 1개). 각자 그때의 본인 앱 화면을 캡쳐해 남겨, 오랜만에 돌아왔을 때 “2주 전 이 화면에서 시작했어요”로 보여 주고, 마지막 모임에서 첫 화면→출시 화면을 이어 보기', en: '1:1 feedback between assigned buddies at three weekly meetings (first screen, midway, before launch): one good point and one stuck point. Each person captures their own app screen each time, then show "You started from this screen 2 weeks ago" to people returning after a while, and play first screen → launch screen at the last meeting' }, { ko: '내 알이 팀 송이에 더해짐. 내 알은 색 테두리로 표시해 어디에 붙었는지 바로 찾고, 팀 화면에서 팀원이 채운 알과 팀 목표까지 남은 알을 확인. 절반·완성 때는 팀 전원에게 알려 함께 축하하기', en: 'My grape is added to the team bunch. A colored outline shows where mine went, and the team screen shows the grapes teammates filled and how many remain to the team goal. At halfway and completion, everyone is told and celebrates together' }, { ko: '첫 알, 9알, 18알에서 ‘시작·절반·완성’ 배지. 배지를 받을 때 지금까지 채운 알 수와 다음 배지까지 남은 알 수를 함께 표시하고, 받은 배지는 내 화면에 차례로 모아 두어 언제든 다시 보며 얼마나 왔는지 확인하기', en: 'Start, halfway, and complete badges at the 1st, 9th, and 18th grape. Each badge shows the grapes filled so far and how many remain until the next one. Earned badges are kept on my screen so progress can be checked any time' }, { ko: '시작할 때 ‘가족에게 보여 주기’, ‘친구에게 링크 보내기’ 같은 출시 후 장면을 하나 고르기. 18알을 완성하면 고른 장면의 그림과 “이제 보여 줄 차례예요” 문구를 보여 주고, 바로 해 볼 수 있는 공유 버튼 제공', en: 'At the start, pick one after-launch scene, such as showing it to family or sending a friend the link. At 18 grapes, show that scene’s picture with "Now it’s time to show it" and a share button to do it right away' }],
+              [{ ko: '장점·효과', en: 'Strengths' }, { ko: '매번 바로 느끼고, 무엇을 해냈는지 앎', en: 'Felt right away every time, and shows what was achieved' }, { ko: '짝꿍이 내 화면을 구체적으로 짚어 주고, 성장이 장면으로 남음', en: 'My buddy gives specific feedback on my screen, and growth stays as scenes' }, { ko: '팀원과 함께 성장하는 즐거움이 생기고, 혼자 하는 것이 아니라고 느낌', en: 'The joy of growing with teammates, and a sense of not doing it alone' }, { ko: '긴 과정에 중간 목표가 생기고, 지금 어디까지 왔는지 한눈에 알 수 있음', en: 'Adds milestones to a long process and shows at a glance how far they have come' }, { ko: '출시하려는 이유를 다시 떠올리고, 끝까지 가 보려는 마음이 생김', en: 'Reminds people why they want to launch and makes them want to see it through' }],
+              [{ ko: '잘 되는 경우', en: 'When it works' }, { ko: '알이 붙고 결과 문구를 읽은 뒤 다음 알 제목을 확인', en: 'After the grape sticks, they read the result and check the next title' }, { ko: '마지막 모임에서 짝꿍과 서로의 변화를 함께 보며 기억에 남음', en: 'Looking at each other’s change with my buddy at the last meeting makes it memorable' }, { ko: '팀 송이가 늘어난 것을 보고 팀원 카드도 확인', en: 'Seeing the team bunch grow, they also check teammates’ cards' }, { ko: '9알 배지를 보고 절반 왔음을 앎', en: 'The 9-grape badge shows they are halfway' }, { ko: '완성 때 장면을 보고 출시까지 이어 감', en: 'The scene at completion carries them through to launch' }],
+              [{ ko: '단점', en: 'Weaknesses' }, { ko: '반복하면 익숙해짐', en: 'Gets familiar with repetition' }, { ko: '피드백 부담이 있고, 화면이 없는 미션은 남길 것이 없음', en: 'Feedback can feel like a burden, and missions without a screen leave nothing to keep' }, { ko: '참여가 적으면 송이가 안 늘어남', en: 'The bunch does not grow if few take part' }, { ko: '배지 사이가 김', en: 'Long gaps between badges' }, { ko: '오늘 한 일과 연결이 약함', en: 'Weak link to what was done today' }],
+              [{ ko: '잘 안 되는 경우', en: 'When it fails' }, { ko: '연출이 길어 건너뛰고 싶어짐', en: 'The effect is long and people want to skip it' }, { ko: '화면을 안 올리거나 “좋아요”만 남음', en: 'No screens are uploaded, or only "Looks good" is left' }, { ko: '혼자만 하고 있다고 느낌', en: 'They feel they are the only one doing it' }, { ko: '첫 배지 뒤 9알까지 못 감', en: 'They never reach 9 after the first badge' }, { ko: '장면 고르기를 건너뜀', en: 'They skip choosing a scene' }],
+              [{ ko: '필요 조건', en: 'Requirements' }, { ko: '움직임, 알별 문구 18개, 움직임 줄이기 설정 대응', en: 'Animation, 18 messages (one per grape), reduced-motion support' }, { ko: '회원, 짝꿍 지정, 서버, 이미지 저장·공유 (처음엔 디스코드로 시험)', en: 'Accounts, buddy pairing, server, image storage and sharing (tried on Discord first)' }, { ko: '회원, 서버, 팀 합계', en: 'Accounts, server, team totals' }, { ko: '배지 그림 3개, 달성 판정', en: '3 badge images, achievement check' }, { ko: '장면 그림, 선택 화면, 저장', en: 'Scene images, selection screen, saving' }],
+              [{ ko: '검증 방법', en: 'How to verify' }, { ko: '문구를 읽고 무엇을 했는지 말할 수 있나', en: 'Can they say what they did after reading the message?' }, { ko: '화면을 올린 비율, 피드백을 받은 뒤 재방문', en: 'Share who upload a screen, and return visits after feedback' }, { ko: '팀 화면 확인 후 재방문', en: 'Return visits after viewing the team screen' }, { ko: '9알 도달 비율', en: 'Share reaching 9 grapes' }, { ko: '장면을 고른 사람 비율', en: 'Share who chose a scene' }],
+              [{ ko: '챌린지 해결 (5점)', en: 'Solves the challenge (of 5)' }, { ko: '5', en: '5' }, { ko: '5', en: '5' }, { ko: '4', en: '4' }, { ko: '4', en: '4' }, { ko: '2', en: '2' }],
+              [{ ko: '함께 성장 (5점)', en: 'Growing together (of 5)' }, { ko: '2', en: '2' }, { ko: '4', en: '4' }, { ko: '5', en: '5' }, { ko: '1', en: '1' }, { ko: '1', en: '1' }],
+              [{ ko: '만들기 쉬움 (5점)', en: 'Ease of building (of 5)' }, { ko: '5', en: '5' }, { ko: '1', en: '1' }, { ko: '1', en: '1' }, { ko: '4', en: '4' }, { ko: '2', en: '2' }],
+              [{ ko: '합계 / 등수', en: 'Total / rank' }, { ko: '12점 / 1등', en: '12 pts / 1st' }, { ko: '10점 / 공동 2등', en: '10 pts / joint 2nd' }, { ko: '10점 / 공동 2등', en: '10 pts / joint 2nd' }, { ko: '9점 / 4등', en: '9 pts / 4th' }, { ko: '5점 / 5등', en: '5 pts / 5th' }],
+            ] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '팀 목표는 인원수 × 18알. 4명이면 72알, 절반은 36알.', en: 'The team goal is members × 18 grapes: 72 for four people, with halfway at 36.' } }] },
+            { type: 'paragraph', subhead: true, parts: [{ type: 'text', text: { ko: '어떻게 연출하면 좋을까?', en: 'How should the moment be staged?' } }] },
+            { type: 'animation', ...grapeDrag },
+            { type: 'list', items: [
+              { ko: '방법 1. 직접 끌어다 붙이기: 버튼을 누르는 대신 알을 손으로 끌어 송이의 빈자리에 놓는다. 놓는 순간 ‘톡’ 소리와 짧은 진동으로 내가 붙였다는 감각을 준다.', en: 'Method 1. Drag it on yourself: instead of pressing a button, drag the grape into an empty spot. A soft "pop" and a short vibration make it feel like you placed it.' },
+              { ko: '방법 2. 완성된 모습 미리 비추기: 첫 알이 붙으면 빈 송이 전체가 잠깐 빛나고 “여기를 다 채우면 ○○을 출시해요”라고 보여 준다.', en: 'Method 2. Preview the finished bunch: when the first grape lands, the whole empty bunch glows briefly with "Fill this and you launch ○○".' },
+              { ko: '방법 3. 한 일이 알에 남기: 알 위에 방금 해낸 일의 이름이 떠오른 뒤 알 속으로 들어간다. 나중에 알을 누르면 그날 한 일과 날짜를 다시 본다.', en: 'Method 3. The work stays in the grape: the name of what you just did appears above the grape and sinks into it. Tapping the grape later shows that day’s work and date.' },
+            ] },
+          ]) },
+        { id: 'mission-failure-ideas', order: -1.114, type: 'text', heading: { ko: '실패감정 최소화 방법', en: 'Ways to minimize the feeling of failure' },
+          body: both([
+            { type: 'paragraph', subhead: true, parts: [{ type: 'text', text: { ko: '챌린지 2 (실패시): 막히거나 밀리면 다시 올 이유가 없어진다', en: 'Challenge 2 (on failure): once stuck or behind, there is no reason to come back' } }] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '실패 = 막힘, 오래 쉼, 마감일까지 못 채움', en: 'Failure = getting stuck, a long break, or not filling all grapes by the deadline' } }] },
+            { type: 'table', head: [{ ko: '항목', en: 'Item' }, { ko: 'F1 ‘막혔어요’ 버튼', en: 'F1 "I’m stuck" button' }, { ko: 'F2 돌아온 사람 맞이', en: 'F2 Welcoming people back' }, { ko: 'F3 마감 때 한 것 돌아보기', en: 'F3 Looking back at the deadline' }], rows: [
+              [{ ko: '상황', en: 'Situation' }, { ko: '단계에서 막힘', en: 'Stuck on a step' }, { ko: '오래 쉬고 다시 옴', en: 'Back after a long break' }, { ko: '마감일에 알이 남음', en: 'Grapes left on the deadline' }],
+              [{ ko: '솔루션', en: 'Solution' }, { ko: '자주 막히는 곳의 해결법을 보여주고 팀에 도움 요청', en: 'Show fixes for common problems and ask the team for help' }, { ko: '“7알까지 했어요. 다음은 이것” 표시', en: 'Show "You reached 7. This is next"' }, { ko: '해낸 알을 먼저 보여주고 개인 목표일 다시 잡기', en: 'Show finished grapes first, then set a new personal date' }],
+              [{ ko: '장점·효과', en: 'Strengths' }, { ko: '혼자 포기하는 것을 줄임', en: 'Fewer people give up alone' }, { ko: '죄책감 없이 이어 감', en: 'They continue without guilt' }, { ko: '끝이 아니라 다음 계획이 됨', en: 'Becomes the next plan rather than the end' }],
+              [{ ko: '잘 되는 경우', en: 'When it works' }, { ko: '팀원 답을 보고 해결', en: 'A teammate’s answer solves it' }, { ko: '바로 다음 step 페이지로 감', en: 'They go straight to the next step page' }, { ko: '남은 알의 날짜를 다시 정함', en: 'They reschedule the remaining grapes' }],
+              [{ ko: '단점', en: 'Weaknesses' }, { ko: '답할 사람이 없을 수 있음', en: 'There may be no one to answer' }, { ko: '효과가 약할 수 있음', en: 'The effect may be weak' }, { ko: '날짜를 계속 미룰 수 있음', en: 'Dates can keep slipping' }],
+              [{ ko: '잘 안 되는 경우', en: 'When it fails' }, { ko: '요청했는데 답이 없어 더 실망', en: 'No reply to a request adds disappointment' }, { ko: '안내만 보고 닫음', en: 'They read the message and close' }, { ko: '못 끝냈다는 생각에 안 들어옴', en: 'They stay away, feeling they did not finish' }],
+              [{ ko: '필요 조건', en: 'Requirements' }, { ko: '해결법 글, 도움 요청은 회원·서버', en: 'Help articles; help requests need accounts and a server' }, { ko: '마지막 방문일 저장', en: 'Saving the last visit date' }, { ko: '마감일(있음), 개인 목표일 추가', en: 'Deadline (exists), plus a personal target date' }],
+              [{ ko: '검증 방법', en: 'How to verify' }, { ko: '요청 후 그 알을 채운 비율', en: 'Share who fill that grape after asking' }, { ko: '돌아온 날 step을 연 비율', en: 'Share who open a step on the day they return' }, { ko: '날짜를 다시 잡은 비율', en: 'Share who set a new date' }],
+              [{ ko: '실패 대응 (5점)', en: 'Handles failure (of 5)' }, { ko: '4', en: '4' }, { ko: '4', en: '4' }, { ko: '3', en: '3' }],
+              [{ ko: '함께 성장 (5점)', en: 'Growing together (of 5)' }, { ko: '4', en: '4' }, { ko: '1', en: '1' }, { ko: '2', en: '2' }],
+              [{ ko: '만들기 쉬움 (5점)', en: 'Ease of building (of 5)' }, { ko: '2', en: '2' }, { ko: '5', en: '5' }, { ko: '4', en: '4' }],
+              [{ ko: '합계 / 등수', en: 'Total / rank' }, { ko: '10점 / 공동 1등', en: '10 pts / joint 1st' }, { ko: '10점 / 공동 1등', en: '10 pts / joint 1st' }, { ko: '9점 / 3등', en: '9 pts / 3rd' }],
+            ] },
+            { type: 'list', items: [
+              { ko: '만드는 순서: 1번 → F2 → 4번 → F3, 회원 기능이 생기면 2번 → 3번 → F1 (지금 만들 수 있는 것을 앞에 둠)', en: 'Build order: #1 → F2 → #4 → F3, then #2 → #3 → F1 once accounts exist (what can be built now comes first)' },
+              { ko: '마감일에 도달한 팀은 ‘완료’. F3은 팀이 아니라 개인에게 남은 알을 다룸.', en: 'A team that reaches its deadline is "done". F3 deals with an individual’s remaining grapes, not the team’s.' },
+            ] },
           ]) },
         { id: 'title-notification', order: -1.1, type: 'text', heading: { ko: '2. 미션 예약시간 알림', en: '2. Scheduled mission reminders' }, body: {} },
         { id: 'notification-background', order: -1.09, type: 'text', heading: { ko: '배경', en: 'Background' },
           body: both([
-            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '아직 앱으로 만들기 전이라 웹사이트에 해당하는 내용으로 테스트하려고 한다.', en: 'This is not an app yet, so I plan to test it with what a website can do.' } }] },
             { type: 'paragraph', parts: [{ type: 'text', text: { ko: '이런 ‘실천하기’ 서비스에서는 2가지가 중요하다.', en: 'Two things matter in a service built around following through like this.' } }] },
             { type: 'list', items: [
               { ko: '기존 회원이 잊지 않고 들어오게 만드는 ‘트리거’', en: 'A "trigger" that brings members back before they forget' },
               { ko: '계획을 달성했을 때의 긍정적인 경험. 실패하더라도 적당히 긍정적인 감정을 느끼게 해야 한다.', en: 'A positive experience when a plan is achieved. Even a failure should leave a moderately positive feeling.' },
             ] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '아직 앱으로 만들기 전이라 웹사이트에 해당하는 내용으로 테스트하려고 한다.', en: 'This is not an app yet, so I plan to test it with what a website can do.' } }] },
           ]) },
         { id: 'notification-question', order: -1.08, type: 'text', heading: { ko: '고민', en: 'The question' },
           body: both([
@@ -461,6 +561,23 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         { id: 'text-08', order: 9.8, type: 'text', heading: { ko: '배운 점', en: 'What I learned' },
           body: both([
             { type: 'paragraph', parts: [{ type: 'text', text: { ko: '클로드에게 "참고하라"고 말하는 것만으로는 부족했다. 기준 문서를 만들기 전에 읽게 하고, 어긴 것은 웹사이트에 배포하기 전에 기계가 잡게 해야 했다.', en: 'Telling Claude to "refer to" a standard was not enough. It has to read the reference document before building, and a machine has to catch violations before they are deployed to the website.' } }] },
+          ]) },
+        { id: 'title-tokens', order: 10, type: 'text', heading: { ko: 'AI 토큰 사용량 줄이는 방법', en: 'How to reduce AI token usage' }, body: {}, grouped: true },
+        { id: 'tokens-input', order: 10.2, type: 'text', heading: { ko: '1. AI가 읽는 정보의 양 줄이기', en: '1. Reduce how much the AI reads' },
+          body: both([
+            { type: 'list', items: [
+              { ko: '입력 토큰: CLAUDE.md, SKILL.md 등 상시 로딩되는 지침 줄이기', en: 'Input tokens: trim always-loaded instructions such as CLAUDE.md and SKILL.md' },
+              { ko: '컨텍스트: 이전 대화와 불필요한 작업 기록 정리하기', en: 'Context: clear out old conversation and unneeded work logs' },
+              { ko: '파일 읽기: 파일 전체 대신 필요한 부분만 읽게 하기', en: 'File reads: read only the needed part instead of the whole file' },
+            ] },
+          ]) },
+        { id: 'tokens-thinking', order: 10.4, type: 'text', heading: { ko: '2. AI가 생각하는 데 드는 비용 줄이기', en: '2. Reduce the cost of AI thinking' },
+          body: both([
+            { type: 'list', items: [{ ko: '추론: 작업 난이도에 맞게 모델과 추론 수준 선택하기', en: 'Reasoning: choose the model and reasoning level to match the task’s difficulty' }] },
+          ]) },
+        { id: 'tokens-output', order: 10.6, type: 'text', heading: { ko: '3. AI가 답하는 양 줄이기', en: '3. Reduce how much the AI answers' },
+          body: both([
+            { type: 'list', items: [{ ko: '출력 토큰: 불필요한 설명과 반복 제거하기', en: 'Output tokens: remove unnecessary explanation and repetition' }] },
           ]) },
         { id: 'title-usertest', order: 8, type: 'text', heading: { ko: '언제 "실제 사용자" 대상 테스트를 해야 할까?', en: 'When should you test with "real users"?' }, body: {}, grouped: true },
         { id: 'usertest-background', order: 8.1, type: 'text', heading: { ko: '배경', en: 'Background' },
