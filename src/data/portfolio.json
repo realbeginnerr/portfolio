@@ -31,7 +31,7 @@
         "selectedTitle": "작업물",
         "selectedBody": "사용성 개선, 웹/앱 디자인, 상세페이지 등",
         "ctaTitle": "어떤 도움이 필요하신가요?",
-        "ctaBody": "상세페이지 디자인, 웹사이트/모바일앱, 사용성 개선 등 편하게 알려주세요."
+        "ctaBody": "사용성 개선, 웹사이트/모바일앱, 상세페이지 디자인 등 편하게 알려주세요."
       },
       "notFound": {
         "title": "페이지를 찾을 수 없어요.",
@@ -90,7 +90,7 @@
         "selectedTitle": "Work",
         "selectedBody": "Usability improvement, web and app design, product pages, and more",
         "ctaTitle": "What kind of help do you need?",
-        "ctaBody": "Product page design, websites and mobile apps, usability improvement, and more. Feel free to tell me."
+        "ctaBody": "Usability improvement, websites and mobile apps, product page design, and more. Feel free to tell me."
       },
       "notFound": {
         "title": "Page not found.",
@@ -121,19 +121,24 @@
   },
   "services": [
     {
+      "ko": "디자인 AX 컨설팅",
+      "en": "Design AX Consulting",
+      "summary": { "ko": "디자인 업무에 AI를 활용하는 방법을 함께 정리합니다.", "en": "We work out how to use AI in your design work." }
+    },
+    {
       "ko": "사용성 개선",
       "en": "Usability Improvement",
-      "image": "/images/services/mobile-app.jpg"
+      "summary": { "ko": "사용자가 막히는 지점을 찾아 화면과 흐름을 고칩니다.", "en": "I find where users get stuck and fix the screens and flow." }
     },
     {
       "ko": "웹/앱 디자인",
       "en": "Web & App Design",
-      "image": "/images/services/website.jpg"
+      "summary": { "ko": "브랜드의 매력이 화면에 잘 드러나도록 감각적으로 디자인합니다.", "en": "I design with a refined sense so your brand’s appeal comes through on screen." }
     },
     {
       "ko": "상세페이지 디자인",
       "en": "Product Page Design",
-      "image": "/images/services/detail-page.jpg"
+      "summary": { "ko": "상품의 장점이 구매 결정으로 이어지게 보여줍니다.", "en": "I present your product’s strengths so they lead to a purchase." }
     }
   ],
   "projects": [
@@ -146,6 +151,7 @@
       "order": 1,
       "year": "2026",
       "cover": "/images/projects/tower-heater-detail-page/cover.jpg",
+      "coverHover": "/images/projects/tower-heater-detail-page/cover-hover.jpg",
       "title": {
         "ko": "온풍기",
         "en": "Tower Heater"
@@ -164,6 +170,7 @@
       "order": 5,
       "year": "2026",
       "cover": "/images/projects/airbnb-experience-conversion/cover.jpg",
+      "coverHover": "/images/projects/airbnb-experience-conversion/cover-hover.jpg",
       "title": {
         "ko": "에어비앤비",
         "en": "Airbnb"
@@ -182,6 +189,7 @@
       "order": 6,
       "year": "2024",
       "cover": "/images/projects/marketing-agency-website/cover.jpg",
+      "coverHover": "/images/projects/marketing-agency-website/cover-hover.jpg",
       "title": {
         "ko": "마케팅 회사",
         "en": "Marketing Agency"
@@ -200,6 +208,7 @@
       "order": 7,
       "year": "2024",
       "cover": "/images/projects/used-car-website/cover.jpg",
+      "coverHover": "/images/projects/used-car-website/cover-hover.jpg",
       "title": {
         "ko": "중고차",
         "en": "Used Cars"
@@ -218,6 +227,7 @@
       "order": 8,
       "year": "2024",
       "cover": "/images/projects/soymilk-detail-page/cover.jpg",
+      "coverHover": "/images/projects/soymilk-detail-page/cover-hover.jpg",
       "title": {
         "ko": "두유",
         "en": "Soy Milk"
@@ -255,6 +265,7 @@
       "order": 0,
       "year": "2026",
       "cover": "/images/projects/moisturizing-cream-detail-page/cover.jpg",
+      "coverHover": "/images/projects/moisturizing-cream-detail-page/cover-hover.jpg",
       "title": {
         "ko": "수분크림",
         "en": "Moisturizing Cream"
@@ -273,6 +284,7 @@
       "order": 9,
       "year": "2024",
       "cover": "/images/projects/loan-consulting-website/cover.jpg",
+      "coverHover": "/images/projects/loan-consulting-website/cover-hover.jpg",
       "title": {
         "ko": "금융 서비스",
         "en": "Financial Service"
@@ -291,6 +303,7 @@
       "order": 10,
       "year": "2024",
       "cover": "/images/projects/detective-office-website/cover.jpg",
+      "coverHover": "/images/projects/detective-office-website/cover-hover.jpg",
       "title": {
         "ko": "탐정사무소",
         "en": "Detective Office"
@@ -309,6 +322,7 @@
       "order": 2,
       "year": "2026",
       "cover": "/images/projects/learning-website/cover.jpg",
+      "coverHover": "/images/projects/learning-website/cover-hover.jpg",
       "siteUrl": "https://realbeginnerr.github.io/flashcards/",
       "title": {
         "ko": "프로젝트 대시보드",
@@ -347,6 +361,7 @@
       "order": 3,
       "year": "2026",
       "cover": "/images/projects/recipe-website/cover.jpg",
+      "coverHover": "/images/projects/recipe-website/cover-hover.jpg",
       "siteUrl": "https://realbeginnerr.github.io/recipes/",
       "title": {
         "ko": "레시피",
@@ -366,6 +381,7 @@
       "order": 4,
       "year": "2026",
       "cover": "/images/projects/counseling-website/cover.jpg",
+      "coverHover": "/images/projects/counseling-website/cover-hover.jpg",
       "siteUrl": "https://realbeginnerr.github.io/feelings/",
       "title": {
         "ko": "심리상담",

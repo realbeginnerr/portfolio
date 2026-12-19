@@ -308,7 +308,49 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         contentBlocks: [
         { id: 'group-common', order: 6.5, type: 'text', heading: { ko: '모든 프로젝트 공통', en: 'Common to all projects' }, body: {}, groupTitle: true },
         { id: 'title-mission-result', order: -1.15, type: 'text', heading: { ko: '1. 미션 성공/실패 화면', en: '1. Mission success and failure screens' }, body: {} },
-        { id: 'title-notification', order: -1.1, type: 'text', heading: { ko: '2. 앱 푸시 알림', en: '2. App push notifications' }, body: {} },
+        { id: 'mission-background', order: -1.14, type: 'text', heading: { ko: '배경', en: 'Background' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '미션 성공/실패 화면은 이 서비스의 핵심 경험이다. 하루의 정해진 미션을 달성했을 때 기억에 남을 만큼 긍정적인 경험을 하게 해야 한다. 달성에 실패하더라도 작위적이지 않은, 적당한 수준의 긍정적이고 동기부여가 되는 감정을 느끼게 해야 한다.', en: 'The mission success and failure screens are the core experience of this service. Completing the day’s mission should feel good enough to be remembered. Even when the mission fails, the screen should leave a moderately positive, motivating feeling that does not seem forced.' } }] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '습관 형성 앱은 보통 미션을 달성하면 폭죽을 터뜨리는 정도의 애니메이션 효과를 제공한다. 그보다 더 강력해야 한다고 생각했다.', en: 'Habit apps usually show something like a fireworks animation when a mission is done. I thought this needed to be stronger than that.' } }] },
+          ]) },
+        { id: 'mission-question', order: -1.13, type: 'text', heading: { ko: '고민', en: 'The question' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '어떤 경험이어야 기억에 남을지 알기 위해, 내가 노력해서 무언가를 달성한 뒤 기억에 남은 경험을 떠올려 봤다.', en: 'To find out what makes an experience memorable, I looked back at moments after I had worked for something and achieved it.' } }] },
+            { type: 'list', items: [
+              { ko: '수능 결과가 잘 나왔을 때, 나보다 더 기뻐해 주던 부모님의 모습을 본 것', en: 'When my college entrance exam results came out well, seeing my parents even happier than I was' },
+              { ko: '처음 만든 카스테라가 제법 먹음직스럽게 나왔을 때. 엄청 뿌듯해서 사진을 찍어 주변 사람들에게 보여 주거나, 또 만들어 나눠 주고 싶었다.', en: 'When my first castella cake came out looking really tasty. I was so proud that I wanted to take photos to show people, or bake more to share.' },
+              { ko: '악보 없이 처음부터 끝까지 치고 싶던 아주 어려운 피아노곡을 그렇게 칠 수 있었을 때. 다만 실력이 점점 늘었고 명확한 완료 지점이 없어서 기억에 남는 한순간은 없다. 연습하며 표시해 둔 형광펜 투성이 악보를 가끔 들여다볼 때마다 뿌듯했다.', en: 'When I could finally play a very hard piano piece from start to end without the score. My skill grew gradually and there was no clear finish line, so no single moment stands out. I felt proud whenever I looked at the score covered in highlighter marks from practice.' },
+            ] },
+          ]) },
+        { id: 'mission-insight', order: -1.12, type: 'text', heading: { ko: '인사이트', en: 'Insights' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'highlight', text: { ko: '특정한 ‘순간’을 생생하게 머릿속에 그릴 수 있도록 만들어 줘야 한다.', en: 'The service has to create a specific "moment" that people can picture vividly in their minds.' } }, { type: 'text', text: { ko: ' 피아노곡의 뿌듯함도 아주 긍정적인 경험이었지만, ‘순간’으로 남지 않아 또렷이 떠오르는 장면이 없다.', en: ' The pride from the piano piece was also very positive, but it did not stay as a moment, so no clear scene comes to mind.' } }] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '혼자 기뻐하고 마는 것이 아니라 주변 사람과 나누고 싶은 일로 만들어야 한다. 예를 들면 다음과 같다.', en: 'It should be something people want to share with those around them, not just enjoy alone. For example:' } }] },
+            { type: 'list', items: [
+              { ko: '부모님이 좋아할 만한 일', en: 'Something that would make their parents happy' },
+              { ko: '친구들에게 자랑하고 싶은 일', en: 'Something they would want to show off to friends' },
+            ] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '부모님과 친구 말고 또 누가 있을지도 생각해 봤다. 별로 친하지 않은 사람은 내 기쁜 일을 진심으로 축하해 주지 않고, 그들이 기뻐해도 나까지 크게 기뻐지지 않는다. 다만 예외가 있다. 어려운 상황에 처한 사람에게 내가 도움이 되었을 때는 기분이 좋다.', en: 'I also thought about who else there might be besides parents and friends. People I am not close to do not truly celebrate my good news, and even if they are happy, it does not make me much happier. There is one exception: it feels good when I have helped someone in a difficult situation.' } }] },
+          ]) },
+        { id: 'title-notification', order: -1.1, type: 'text', heading: { ko: '2. 미션 예약시간 알림', en: '2. Scheduled mission reminders' }, body: {} },
+        { id: 'notification-background', order: -1.09, type: 'text', heading: { ko: '배경', en: 'Background' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '아직 앱으로 만들기 전이라 웹사이트에 해당하는 내용으로 테스트하려고 한다.', en: 'This is not an app yet, so I plan to test it with what a website can do.' } }] },
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '이런 ‘실천하기’ 서비스에서는 2가지가 중요하다.', en: 'Two things matter in a service built around following through like this.' } }] },
+            { type: 'list', items: [
+              { ko: '기존 회원이 잊지 않고 들어오게 만드는 ‘트리거’', en: 'A "trigger" that brings members back before they forget' },
+              { ko: '계획을 달성했을 때의 긍정적인 경험. 실패하더라도 적당히 긍정적인 감정을 느끼게 해야 한다.', en: 'A positive experience when a plan is achieved. Even a failure should leave a moderately positive feeling.' },
+            ] },
+          ]) },
+        { id: 'notification-question', order: -1.08, type: 'text', heading: { ko: '고민', en: 'The question' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '지금은 앱 푸시 알림을 줄 수 없다. 어떤 트리거가 있어야 각자 잊지 않고 미션을 실천할지 방법을 고민했다.', en: 'App push notifications are not possible for now. I looked for another trigger that would keep each person from forgetting their mission.' } }] },
+          ]) },
+        { id: 'notification-decision', order: -1.07, type: 'text', heading: { ko: '판단, 결정', en: 'Assessment and decision' },
+          body: both([
+            { type: 'paragraph', parts: [{ type: 'text', text: { ko: '목표의 하위 미션, 미션 수행 시각, 데드라인이 있어야 한다. 그래서 프로젝트를 시작할 때부터 각자의 구체적인 미션과 실천을 시작할 시각을 정하게 한다.', en: 'Each goal needs sub-missions, a time to do them, and a deadline. So everyone sets their own concrete mission and start time when the project begins.' } }] },
+            { type: 'paragraph', parts: [{ type: 'highlight', text: { ko: '정해진 시각에 정해진 미션 내용을 디스코드 DM으로 보내기로 했다.', en: 'I decided to send each mission as a Discord DM at its set time.' } }, { type: 'text', text: { ko: ' 봇을 만들어 자동으로 가도록 설정해 둔다.', en: ' A bot will be set up to send them automatically.' } }] },
+          ]) },
         { id: 'title', order: -1, type: 'text', heading: { ko: '3. 선택 상자(selection) VS. 변경 버튼', en: '3. Select box (selection) vs. "Change" button' }, body: {} },
         { id: 'image-01', order: 0, type: 'image', imageUrl: '/images/projects/learning-website/usability-cover.svg', originalWidth: 960, originalHeight: 600,
           altText: { ko: 'A. 선택 상자와 B. 제목 옆 목표 변경 버튼을 나란히 비교한 그림', en: 'Side-by-side comparison of A, a select box, and B, a change button next to the title' } },

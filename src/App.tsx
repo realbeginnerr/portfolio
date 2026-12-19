@@ -90,7 +90,6 @@ export default function App() {
         </Routes>
       </main>
       <footer className="site-footer">
-        <strong>Needesignlab</strong>
         {language === 'ko' && <a href={`mailto:${contactDetails.email}`} onClick={() => track('contact_clicked', { method: 'email', location: 'footer', language })}>{contactDetails.email}</a>}
         <span lang="en">© 2026 Needesignlab</span>
       </footer>

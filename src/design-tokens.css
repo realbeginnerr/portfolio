@@ -69,6 +69,7 @@
   --layout-project-detail-side: 320px;
   --layout-reading-content-max: 760px;
   --layout-write-up-content-max: 724px;
+  --layout-service-card-min-height: 186px;
   --layout-header-height: 64px;
   --layout-control-height: 40px;
   --layout-chip-height: 28px;

@@ -22,7 +22,10 @@ export default function ProjectCard({ project, language, location, eager = false
     <article className="card media project-card-link">
       <Link {...detailLink} tabIndex={-1} aria-hidden="true">
         {project.cover && !failed
-          ? <img className="thumb" src={assetUrl(project.cover)} alt="" width={960} height={600} loading={eager ? 'eager' : 'lazy'} onError={() => setFailed(true)} />
+          ? <span className="thumb-stack">
+              <img className="thumb" src={assetUrl(project.cover)} alt="" width={960} height={600} loading={eager ? 'eager' : 'lazy'} onError={() => setFailed(true)} />
+              {'coverHover' in project && <img className="thumb thumb-hover" src={assetUrl(project.coverHover as string)} alt="" width={960} height={600} loading="lazy" onError={event => event.currentTarget.remove()} />}
+            </span>
           : <div className={failed ? 'thumb status-message is-error' : 'thumb'}>{failed
               ? <><StatusIcon tone="error" />{language === 'ko' ? '이미지를 불러오지 못했어요.' : 'Unable to load this image.'}</>
               : (language === 'ko' ? '작업물 이미지 준비 중' : 'Project image coming soon')}</div>}

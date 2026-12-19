@@ -6,7 +6,6 @@ import portfolio from '../data/portfolio.json'
 import { publishedProjects } from '../data/projects'
 import ProjectCard from '../components/ProjectCard'
 import CtaBand from '../components/CtaBand'
-import { assetUrl } from '../utils/project'
 
 export default function Home({ language }: { language: Language }) {
   const text = portfolio.translations[language]
@@ -59,7 +58,7 @@ export default function Home({ language }: { language: Language }) {
       </section>
       <section className="page section band">
         <div className="section-head"><h2>{home.servicesTitle}</h2><p>{home.servicesBody}</p></div>
-        <div className="grid three services">{portfolio.services.map(service => <article className="card" key={service.en}><img className="thumb" src={assetUrl(service.image)} alt="" width={960} height={600} loading="lazy" /><h3>{service[language]}</h3></article>)}</div>
+        <div className="grid services">{portfolio.services.map(service => <article className="card" key={service.en}><h3>{service[language]}</h3><p>{service.summary[language]}</p></article>)}</div>
       </section>
       <CtaBand language={language} location="home_cta" />
     </>
